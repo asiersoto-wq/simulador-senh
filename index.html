@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulador SENH</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="3"/><path d="M9 8v6l7 4 7-4V8M16 18v6"/><circle cx="9" cy="8" r="2"/><circle cx="23" cy="8" r="2"/><circle cx="16" cy="24" r="2"/></svg>
+    <div><b>Simulador SENH</b><span id="exTitle"></span></div>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="esq" aria-selected="true"><em>1</em> Esquema</button>
+    <button role="tab" data-tab="m3d" aria-selected="false"><em>2</em> Montaje 3D</button>
+    <button role="tab" data-tab="tal" aria-selected="false"><em>3</em> Taller</button>
+  </nav>
+  <div class="actions">
+    <button id="btnNew">Nuevo</button>
+    <button id="btnOpen">Abrir</button>
+    <button id="btnSave">Guardar</button>
+    <button id="btnTeacher" class="teacher">Profesor</button>
+    <select id="langSel" class="langsel" aria-label="Idioma" data-notr><option value="eu">EUS</option><option value="es">ES</option><option value="en">EN</option></select>
+  </div>
+</header>
+
+<main>
+  <section id="view-esq" class="view on">
+    <aside class="palette" id="palette" aria-label="Símbolos"></aside>
+    <div class="stage">
+      <div class="toolbar">
+        <div class="seg" role="group" aria-label="Modo">
+          <button data-smode="edit" aria-pressed="true">Editar</button>
+          <button data-smode="sim" aria-pressed="false">Simular</button>
+        </div>
+        <button id="sUndo" title="Deshacer (Ctrl+Z)">Deshacer</button>
+        <button id="sFit">Ajustar vista</button>
+        <span id="lockNote" class="lock" hidden>Esquema bloqueado por el profesor</span>
+        <span id="schStatus" class="status"></span>
+      </div>
+      <svg id="sch" role="application" aria-label="Lienzo del esquema"></svg>
+      <p id="schHint" class="hint"></p>
+    </div>
+    <aside class="props" id="props"></aside>
+  </section>
+
+  <section id="view-m3d" class="view">
+    <div class="stage">
+      <div class="toolbar">
+        <div class="seg" role="group" aria-label="Modo">
+          <button data-mmode="mount" aria-pressed="true">Montar y cablear</button>
+          <button data-mmode="test" aria-pressed="false">Probar</button>
+        </div>
+        <div class="seg" role="group" aria-label="Vista"><button data-view="all">General</button><button data-view="panel">Armario</button><button data-view="board">Fluidos</button></div>
+        <button id="btnCheck" class="primary">Comprobar</button>
+        <button id="btnHelp" class="help" hidden>Ayuda</button>
+        <button id="btnSch" aria-pressed="true">Esquema</button>
+        <button id="btnVR" title="Meta Quest 2, Pico y otras gafas con WebXR">Gafas VR</button>
+        <span id="simInfo" class="status"></span>
+      </div>
+      <div id="three"></div>
+      <div id="schOv" class="schov"><div class="schov-h" id="schOvH"><span>Esquema</span><button class="mini" id="schOvFit">Ajustar</button><button class="mini" id="schOvX" aria-label="Ocultar esquema">Ocultar</button></div><div class="schov-b" id="schOvB"></div></div>
+      <div id="feedback" class="feedback" role="status"></div>
+      <p class="hint">Arrastra los aparatos de la bandeja a la placa. Clic en un borne o racor y luego en otro para tender un cable o tubo. Botón derecho mueve la vista, rueda acerca.</p>
+    </div>
+    <aside class="props side3d">
+      <h3>Color del cable eléctrico</h3>
+      <div id="colors" class="colors"></div>
+      <h3>Material</h3>
+      <ul id="matList" class="devlist mat"></ul>
+      <p id="cableInfo" class="muted small"></p>
+      <button id="btnClear" class="danger mini">Quitar todos los cables</button>
+      <div id="helpList" class="helpList"></div>
+    </aside>
+  </section>
+  <section id="view-tal" class="view">
+    <div class="stage">
+      <div class="toolbar">
+        <label class="tsel">Máquina <select id="talMachine"><option value="puerta">Puerta del taller</option><option value="cinta">Cinta transportadora</option><option value="prensa">Compresor y prensa</option></select></label>
+        <div class="seg" role="group" aria-label="Qué controla la máquina"><button data-tsrc="esq" aria-pressed="true">Con el esquema</button><button data-tsrc="m3d" aria-pressed="false">Con el montaje 3D</button></div>
+        <div class="seg" role="group" aria-label="Vista"><button data-tview="general">Taller</button><button data-tview="maq">Máquina</button><button data-tview="det">Detalle</button></div>
+        <span id="talAct" class="tact"></span>
+        <button id="talReset">Reiniciar</button>
+        <button id="btnMute" class="mini" aria-pressed="false" title="Sonido de la sirena">Sonido: sí</button>
+        <span id="talInfo" class="status"></span>
+      </div>
+      <div id="tal3d"></div>
+      <p class="hint">Las máquinas del taller funcionan con tu circuito. Elige la máquina, si la controla el esquema (pestaña 1) o tu montaje 3D (pestaña 2) y usa los mandos de la derecha.</p>
+    </div>
+    <aside class="props">
+      <h3>Mandos</h3>
+      <div id="talCtl" class="ctls"></div>
+      <h3 id="talTitle">Puerta del taller</h3>
+      <p class="muted small" id="talDesc"></p>
+      <div id="talReq"></div>
+    </aside>
+  </section>
+</main>
+
+<div id="modal" class="modal" hidden><div class="box" role="dialog" aria-modal="true"><h2></h2><div class="body"></div><div class="btns"></div></div></div>
+<div id="toast" class="toast" role="status"></div>
+<input type="file" id="fileIn" accept=".json,application/json" hidden>
+
+<script src="js/vendor/three.min.js"></script>
+<script src="js/vendor/OrbitControls.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/i18n-data.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/usr10cad.js"></script>
+<script src="js/usr10.js"></script>
+<script src="js/schematic.js"></script>
+<script src="js/scene3d.js"></script>
+<script src="js/taller.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

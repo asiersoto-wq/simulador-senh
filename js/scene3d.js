@@ -1,0 +1,1016 @@
+/* Simulador SENH · entorno 3D de montaje, cableado y entubado (Three.js) */
+(function () {
+  const S = window.SENH;
+  const T = window.THREE;
+  const m3 = { ready: false, mode: 'mount', groups: {}, connMeshes: {}, screwIdx: new Map(), pending: null, selConn: null, st: {}, sim: null, helpObjs: [], color: 'marron' };
+  S.m3 = m3;
+  const RAILS = [14, 0, -14];
+  const PANEL = { x0: -30, x1: 30, y0: -23.5, y1: 23.5 };
+  const BOARD = { x0: -100, x1: -36, y0: -23.5, y1: 23.5 };
+  const TRAY = { x0: 34, x1: 104, y0: -23.5, y1: 23.5 };
+  S.CABLE = { marron: '#7a4a24', negro: '#1d1f21', gris: '#8e959b', azul: '#1f6fd1', rojo: '#d22d2d', 'verde-amarillo': '#5aa02c' };
+  const TUBE = { p: { color: '#3d8fe0', r: 0.2, max: 3 }, h: { color: '#1b1b1b', r: 0.32, max: 3 }, e: { r: 0.15, max: 2 } };
+  const PLACE = { kmaux: 'front', kt_front: 'front', kt_din: 'rail' };
+  const placeOf = b => PLACE[b] || (S.DEV[b] ? S.DEV[b].place : 'free');
+
+  let renderer, scene, camera, controls, ray, mouse, host, preview, planeZ, boardGroup, world, easel;
+  const texCache = new Map();
+
+  // ---------- materiales y piezas ----------
+  const mat = (c, o) => new T.MeshStandardMaterial(Object.assign({ color: c, roughness: 0.55, metalness: 0.05 }, o || {}));
+  const MAT = {
+    white: mat('#eeeeea'), grey: mat('#8f959a'), light: mat('#c9cdd1'), dark: mat('#2f3337'), screw: mat('#b9bec4', { metalness: 0.8, roughness: 0.3 }),
+    rail: mat('#aeb4ba', { metalness: 0.7, roughness: 0.35 }), plate: mat('#b9bdb9', { metalness: 0.2, roughness: 0.8 }), blue: mat('#2a6fd1'),
+    duct: mat('#80878d'), table: mat('#a39a8c', { roughness: 0.9 }), orange: mat('#ec6a1e'), alu: mat('#c3c8cd', { metalness: 0.6, roughness: 0.35 }),
+    chrome: mat('#e4e7ea', { metalness: 0.9, roughness: 0.15 }), brass: mat('#b08d3c', { metalness: 0.7, roughness: 0.4 }), vblue: mat('#3b6ea8'), hred: mat('#b3402e')
+  };
+  function box(w, h, d, m, x, y, z) { const o = new T.Mesh(new T.BoxGeometry(w, h, d), m); o.position.set(x || 0, y || 0, z || 0); return o; }
+  function cyl(r, h, m, x, y, z, axis) {
+    const o = new T.Mesh(new T.CylinderGeometry(r, r, h, 24), m);
+    if (axis === 'z') o.rotation.x = Math.PI / 2; if (axis === 'x') o.rotation.z = Math.PI / 2;
+    o.position.set(x || 0, y || 0, z || 0); return o;
+  }
+  function labelTex(text, opt) {
+    const key = text + JSON.stringify(opt); if (texCache.has(key)) return texCache.get(key);
+    const c = document.createElement('canvas'); const W = opt.pw || 256, H = opt.ph || 128; c.width = W; c.height = H;
+    const g = c.getContext('2d');
+    if (opt.bg) { g.fillStyle = opt.bg; g.fillRect(0, 0, W, H); }
+    g.fillStyle = opt.fg || '#111'; g.font = `700 ${opt.size || 72}px "Barlow Condensed", Arial, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText(S.tr(text), W / 2, H / 2 + 4);
+    const t = new T.CanvasTexture(c); t.anisotropy = 4; texCache.set(key, t); return t;
+  }
+  function label(text, w, h, x, y, z, opt) {
+    const o = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ map: labelTex(String(text), opt || {}), transparent: !(opt && opt.bg) }));
+    o.position.set(x, y, z); return o;
+  }
+  // borne de tornillo (eléctrico) o racor (fluido)
+  function screw(g, term, x, y, z, below, kind) {
+    let s;
+    if (kind === 'p' || kind === 'h') {
+      s = cyl(kind === 'h' ? 0.42 : 0.32, 0.5, (kind === 'h' ? MAT.brass : mat('#2f6fbf')).clone(), x, y, z + 0.25, 'z');
+      s.add(cyl(kind === 'h' ? 0.2 : 0.16, 0.52, MAT.dark, 0, 0, 0));
+    } else {
+      s = cyl(0.27, 0.22, MAT.screw.clone(), x, y, z + 0.11, 'z');
+      s.add(box(0.42, 0.06, 0.07, MAT.dark, 0, 0.11, 0));
+    }
+    s.userData = { screw: term };
+    g.add(s); g.userData.screws[term] = s;
+    g.add(label(term, 0.9, 0.42, x, y + (below ? -0.6 : 0.6), z + 0.01, { size: 80, fg: '#1b1e21' }));
+  }
+
+  // ---------- modelos ----------
+  function breaker(g, top, bot, w) {
+    g.add(box(w, 8.5, 6, MAT.white, 0, 0, 3.75));
+    g.add(box(w - 0.6, 3.2, 1.4, MAT.white, 0, 0, 7.4));
+    top.forEach((t, i) => screw(g, t, (i - (top.length - 1) / 2) * (w / top.length), 3.4, 6.75));
+    bot.forEach((t, i) => screw(g, t, (i - (bot.length - 1) / 2) * (w / bot.length), -3.4, 6.75, true));
+    const lev = box(w - 1.2, 0.9, 1.0, MAT.dark.clone(), 0, 0.6, 8.5); lev.userData.act = true; g.add(lev); g.userData.lever = lev;
+    g.add(label(g.userData.tag, 1.8, 0.7, 0, -1.2, 8.11, { size: 76 }));
+    return { w, h: 8.5 };
+  }
+  function operator(g, tag, terms, kind, color) {
+    g.add(box(3.4, 5.6, 2.6, MAT.dark, 0, 0, 1.3));
+    g.add(cyl(1.4, 0.4, MAT.screw, 0, 0, 2.8, 'z'));
+    let head;
+    if (kind === 'push') head = cyl(1.0, 0.8, mat(S.COLORS[color] || '#2f9e44'), 0, 0, 3.3, 'z');
+    else { head = new T.Group(); head.position.set(0, 0, 3.2); head.add(cyl(1.0, 0.5, MAT.dark, 0, 0, 0, 'z')); head.add(box(0.45, 1.7, 0.7, mat('#111'), 0, 0, 0.4)); }
+    g.add(head); g.userData.head = head;
+    screw(g, terms[0], 0, 2.25, 2.6); screw(g, terms[1], 0, -2.25, 2.6, true);
+    g.add(label(tag, 1.6, 0.7, -1.0, -1.65, 2.61, { size: 76, fg: '#f1f3f5' }));
+    return { w: 3.4, h: 5.6 };
+  }
+  function solenoid(g, side, x, z) { // bobina de electroválvula con sus bornes
+    const sx = side < 0 ? -1 : 1;
+    g.add(box(2.4, 2.6, 2.4, MAT.dark, x, 0, z));
+    const t = side < 0 ? ['A1', 'A2'] : ['B1', 'B2'];
+    screw(g, t[0], x - 0.55 * sx, 0.5, z + 1.2); screw(g, t[1], x + 0.55 * sx, -0.5, z + 1.2, true);
+    const led = box(0.4, 0.25, 0.1, mat('#552', { emissive: '#ffb000', emissiveIntensity: 0 }), x, 1.05, z + 1.22); g.add(led);
+    g.userData['led' + (side < 0 ? 14 : 12)] = led;
+  }
+  function valveActuator(g, kind, x, side, z) { // side -1 izquierda, +1 derecha
+    const d = side;
+    if (kind === 'pulsador') { g.add(cyl(0.35, 1.2, MAT.dark, x + d * 0.6, 0, z, 'x')); const b = cyl(0.8, 0.5, mat('#2f9e44'), x + d * 1.4, 0, z, 'x'); g.add(b); g.userData.btn = b; return 1.7; }
+    if (kind === 'palanca') { g.add(box(1, 1.4, 1.4, MAT.dark, x + d * 0.5, 0, z)); const l = new T.Group(); l.position.set(x + d * 0.5, 0.7, z); l.add(box(0.3, 3, 0.3, MAT.dark, 0, 1.5, 0)); l.add(cyl(0.45, 0.6, mat('#d22d2d'), 0, 3.1, 0)); g.add(l); g.userData.lev = l; return 1; }
+    if (kind === 'rodillo') { g.add(box(1.2, 1, 1, MAT.dark, x + d * 0.6, 0, z)); const l = new T.Group(); l.position.set(x + d * 1.1, 0, z); l.add(box(1.8, 0.3, 0.3, MAT.alu, d * 0.9, 0, 0)); l.add(cyl(0.45, 0.4, MAT.dark, d * 1.8, 0, 0, 'z')); g.add(l); g.userData.roller = l; return 2.8; }
+    if (kind === 'piloto') { g.add(box(1, 2, 2, MAT.alu, x + d * 0.5, 0, z)); return 1; }
+    if (kind === 'solenoide') { solenoid(g, d, x + d * 1.2, z); return 2.4; }
+    if (kind === 'muelle') { g.add(cyl(0.7, 1.2, MAT.alu, x + d * 0.6, 0, z, 'x')); return 1.2; }
+    return 0;
+  }
+  const BUILD = {
+    red(g) {
+      ['L1', 'L2', 'L3', 'N', 'PE'].forEach((t, i) => {
+        const x = -2 + i; g.add(box(0.9, 4.6, 4.2, t === 'N' ? MAT.blue : t === 'PE' ? mat('#5aa02c') : MAT.light, x, 0, 2.5));
+        g.add(box(0.7, 1.2, 0.3, MAT.dark, x, 0.9, 4.7)); screw(g, t, x, 1.5, 4.6);
+        g.add(label(t, 0.85, 0.5, x, -0.9, 4.62, { bg: '#ffffff', size: 70 }));
+      });
+      return { w: 5, h: 5 };
+    },
+    fa(g, tag) { // ABB CP-E 24/5.0 (63,2 × 123,6 × 123,6 mm, medidas de la hoja de datos de ABB)
+      const W = 6.32, H = 12.36, grey = mat('#5d6369'), dark = mat('#3e4348'), term = mat('#2b2f33');
+      g.add(box(W, H, 9.6, grey, 0, 0, 4.8));                       // cuerpo
+      g.add(box(W, 8.2, 2.76, grey, 0, -0.35, 10.98));              // frontal elevado
+      g.add(box(W - 0.2, 7.9, 0.06, dark, 0, -0.35, 12.37));        // placa frontal
+      g.add(box(W - 0.2, 0.55, 0.08, mat('#d22d2d'), 0, 2.7, 12.41)); // franja roja
+      g.add(label('ABB', 1.2, 0.5, -1.9, 2.7, 12.46, { size: 80, fg: '#ffffff', pw: 160, ph: 64 }));
+      g.add(label('CP-E 24/5.0', 2.6, 0.5, 1.4, 2.1, 12.42, { size: 64, fg: '#f1f3f5', pw: 320, ph: 64 }));
+      g.add(label(tag, 1.6, 0.6, 1.5, -1.0, 12.42, { size: 70, fg: '#f1f3f5', pw: 192, ph: 72 }));
+      // bloques de bornes: arriba salida (L- L- L+ L+ 13 14), abajo entrada (PE L N)
+      g.add(box(W - 0.4, 1.9, 1.6, term, 0, 5.15, 10.0)); g.add(box(W - 0.4, 1.9, 1.6, term, 0, -5.15, 10.0));
+      [['L-2', 'L-'], ['L-', 'L-'], ['L+', 'L+'], ['L+2', 'L+'], ['13', '13'], ['14', '14']].forEach(([t, lab], i) => {
+        const x = -2.5 + i; screwSmall(g, t, x, 5.15, 10.8);
+        g.add(label(lab, 0.85, 0.42, x, 6.0, 10.81, { size: 74, fg: '#f1f3f5', pw: 128, ph: 64 }));
+      });
+      [['PE', '⏚'], ['L', 'L'], ['N', 'N']].forEach(([t, lab], i) => {
+        const x = -1.7 + i * 1.7; screwSmall(g, t, x, -5.15, 10.8);
+        g.add(label(lab, 0.9, 0.45, x, -6.0, 10.81, { size: 74, fg: '#f1f3f5', pw: 128, ph: 64 }));
+      });
+      g.add(label('OUTPUT 24 VDC 5.0A', 3.6, 0.38, 0.9, 3.45, 12.43, { size: 48, fg: '#f1f3f5', pw: 512, ph: 56 }));
+      g.add(label('INPUT 115-230 VAC', 3.8, 0.4, 0, -3.9, 12.42, { size: 50, fg: '#f1f3f5', pw: 512, ph: 56 }));
+      // conmutador single / parallel, potenciómetro y LED
+      g.add(box(0.35, 0.7, 0.15, mat('#1b1e21'), -2.65, 3.3, 12.45)); g.add(label('single / parallel', 1.6, 0.26, -1.7, 3.05, 12.43, { size: 40, fg: '#c9cdd1', pw: 384, ph: 56 }));
+      g.add(cyl(0.3, 0.15, mat('#1f6fd1'), -2.2, 1.7, 12.45, 'z')); g.add(label('OUTPUT Adjust', 2, 0.3, -0.5, 1.75, 12.42, { size: 44, fg: '#f1f3f5', pw: 384, ph: 56 }));
+      const low = cyl(0.17, 0.08, mat('#300', { emissive: '#ff2a2a', emissiveIntensity: 0 }), -2.2, 1.0, 12.45, 'z'); g.add(low);
+      g.add(label('OUTPUT LOW', 1.9, 0.3, -0.6, 1.0, 12.42, { size: 44, fg: '#f1f3f5', pw: 384, ph: 56 }));
+      const led = cyl(0.17, 0.08, mat('#030', { emissive: '#2bd94a', emissiveIntensity: 0 }), -2.2, 0.45, 12.45, 'z'); g.add(led); g.userData.led = led;
+      g.add(label('OUTPUT OK', 1.9, 0.3, -0.6, 0.45, 12.42, { size: 44, fg: '#f1f3f5', pw: 384, ph: 56 }));
+      return { w: W, h: H };
+    },
+    tr(g, tag) {
+      g.add(box(7, 4.2, 5, MAT.dark, 0, 0, 2.5));
+      g.add(cyl(1.5, 3.6, mat('#b5651d', { metalness: 0.6, roughness: 0.4 }), -1.7, 0, 3.2)); g.add(cyl(1.5, 3.6, mat('#b5651d', { metalness: 0.6, roughness: 0.4 }), 1.7, 0, 3.2));
+      g.add(box(7, 1.2, 5.4, mat('#9aa1a7'), 0, 2.7, 2.7)); g.add(box(7, 1.2, 5.4, mat('#9aa1a7'), 0, -2.7, 2.7));
+      screw(g, 'L', -2, 2.7, 5.4); screw(g, 'N', 2, 2.7, 5.4); screw(g, 'a', -2, -2.7, 5.4, true); screw(g, 'b', 2, -2.7, 5.4, true);
+      g.add(label(tag + ' 230/24V', 3.4, 0.6, 0, 2.7, 5.41, { size: 50, pw: 384 }));
+      return { w: 7, h: 6.6 };
+    },
+    q2: g => breaker(g, ['1', '3'], ['2', '4'], 3.6),
+    q3: g => breaker(g, ['1', '3', '5'], ['2', '4', '6'], 4.5),
+    q3m(g) { const d = breaker(g, ['1', '3', '5'], ['2', '4', '6'], 5.4); g.add(label('C16', 1.4, 0.6, 1.6, -2.1, 8.11, { size: 70 })); return d; },
+    rcd2(g) { const d = breaker(g, ['1', 'N1'], ['2', 'N2'], 3.6); rcdTest(g, 1.0); return d; },
+    rcd4(g) { const d = breaker(g, ['1', '3', '5', 'N1'], ['2', '4', '6', 'N2'], 7.2); rcdTest(g, 2.6); return d; },
+    xb(g, tag) {
+      S.XB_N.forEach((n, i) => {
+        const x = (i - 5.5) * 0.62;
+        g.add(box(0.56, 5.6, 4.2, i % 2 ? MAT.light : mat('#d6dadd'), x, 0, 2.6));
+        g.add(box(0.56, 1.2, 0.5, mat('#f1f3f5'), x, 0, 4.9)); g.add(label(n, 0.5, 0.5, x, 0, 5.16, { size: 80 }));
+        screwSmall(g, n + 'a', x, 2.1, 4.7); screwSmall(g, n + 'b', x, -2.1, 4.7, true);
+      });
+      g.add(box(0.5, 6.2, 4.6, MAT.dark, -3.9, 0, 2.6)); g.add(box(0.5, 6.2, 4.6, MAT.dark, 3.9, 0, 2.6));
+      g.add(label(tag, 2, 0.6, 0, 3.6, 4.0, { size: 76 }));
+      return { w: 8.4, h: 6.4 };
+    },
+    m6(g, tag) {
+      const body = mat('#3f6e8f');
+      g.add(cyl(2.7, 7, body, 0, 0, 3, 'x'));
+      for (let i = -3; i <= 3; i++) g.add(cyl(2.9, 0.18, body, i * 0.9, 0, 3, 'x'));
+      g.add(box(1.0, 6.2, 6.2, body, -3.6, 0, 3));
+      g.add(cyl(0.35, 2.2, MAT.screw, 4.6, 0, 3, 'x'));
+      const sp = new T.Group(); sp.position.set(4.6, 0, 3); g.add(sp); sp.add(box(0.8, 0.25, 0.25, MAT.orange, 0.4, 0.38, 0)); g.userData.spin = sp;
+      g.add(box(4.2, 3.4, 1.2, body, 0, 0, 6.2)); g.add(box(3.8, 3.0, 0.1, MAT.white, 0, 0, 6.85));
+      ['W2', 'U2', 'V2'].forEach((t, i) => screw(g, t, -1.2 + i * 1.2, 0.75, 6.8));
+      ['U1', 'V1', 'W1'].forEach((t, i) => screw(g, t, -1.2 + i * 1.2, -0.75, 6.8, true));
+      g.add(label(tag + ' · 6 bornes', 3.2, 0.8, 0, -3.6, 5.2, { size: 60, fg: '#1b1e21', bg: '#f1f3f5', pw: 384 }));
+      return { w: 9, h: 6 };
+    },
+    ha(g, tag) {
+      g.add(box(4, 4, 1, MAT.dark, 0, 0, 0.5));
+      g.add(cyl(1.6, 2, mat('#c92a2a'), 0, 0, 2, 'z'));
+      const horn = new T.Mesh(new T.CylinderGeometry(1.9, 0.9, 1.6, 24, 1, true), mat('#e03131', { side: T.DoubleSide, emissive: '#ff6b00', emissiveIntensity: 0 }));
+      horn.rotation.x = Math.PI / 2; horn.position.set(0, 0, 3.8); g.add(horn); g.userData.horn = horn;
+      screw(g, 'X1', -1.4, 1.5, 1.0); screw(g, 'X2', 1.4, 1.5, 1.0);
+      g.add(label(tag, 1.8, 0.6, 0, -1.6, 1.01, { size: 76, fg: '#f1f3f5' }));
+      return { w: 4, h: 4 };
+    },
+    prs(g, tag) {
+      g.add(box(3.4, 4.4, 2.2, mat('#3a3f44'), 0, -0.6, 1.1));
+      g.add(cyl(1.1, 0.4, MAT.white, 0, 2.2, 1.1, 'z')); g.add(cyl(0.3, 1.2, MAT.brass, 0, 2.2, 0.3));
+      g.add(label('bar', 0.8, 0.4, 0, 2.2, 1.32, { size: 60 }));
+      ['11', '13'].forEach((t, i) => screw(g, t, -0.8 + i * 1.6, 0.5, 2.2)); ['12', '14'].forEach((t, i) => screw(g, t, -0.8 + i * 1.6, -1.9, 2.2, true));
+      g.add(label(tag, 1.6, 0.6, 0, -0.7, 2.21, { size: 70, fg: '#f1f3f5' }));
+      return { w: 3.4, h: 6.6 };
+    },
+    usr(g, tag) { return usr10(g, tag); },
+    pse(g, tag) {
+      g.add(box(4.4, 6.4, 3.4, mat('#f2c200'), 0, 0, 1.7));
+      g.add(cyl(1.5, 0.3, mat('#f2c200'), 0, 0.4, 3.5, 'z'));
+      const head = new T.Group(); head.position.set(0, 0.4, 3.9); g.add(head);
+      head.add(cyl(0.5, 0.6, MAT.dark, 0, 0, 0, 'z')); const m = new T.Mesh(new T.SphereGeometry(1.3, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), mat('#d22d2d')); m.rotation.x = Math.PI / 2; m.position.z = 0.3; head.add(m);
+      g.userData.head = head;
+      screw(g, '11', -1.2, 2.5, 3.4); screw(g, '21', 1.2, 2.5, 3.4); screw(g, '12', -1.2, -2.5, 3.4, true); screw(g, '22', 1.2, -2.5, 3.4, true);
+      g.add(label(tag, 1.6, 0.6, 0, -1.5, 3.41, { size: 70 }));
+      return { w: 4.4, h: 6.4 };
+    },
+    sfe: (g, tag) => sensorBody(g, tag, 'fe'),
+    sin: (g, tag) => sensorBody(g, tag, 'in'),
+    sca: (g, tag) => sensorBody(g, tag, 'ca'),
+    km(g, tag) {
+      g.add(box(5.4, 8.5, 6.5, MAT.grey, 0, 0, 4.0));
+      g.add(box(4.6, 5.0, 2.6, MAT.light, 0, -0.2, 8.05));
+      ['A1', '1', '3', '5', '13', '21'].forEach((t, i) => screw(g, t, -2.25 + i * 0.9, 3.55, 7.25));
+      ['A2', '2', '4', '6', '14', '22'].forEach((t, i) => screw(g, t, -2.25 + i * 0.9, -3.55, 7.25, true));
+      g.add(box(1.4, 1.0, 0.1, MAT.dark, 0, 1.3, 9.4));
+      const flag = box(1.1, 0.45, 0.2, MAT.white.clone(), 0, 1.5, 9.45); g.add(flag); g.userData.flag = flag;
+      g.add(label(tag, 3.4, 1.2, 0, -0.8, 9.37, { bg: '#f7f7f5', size: 76 }));
+      g.add(label('CONTACTOR', 3.4, 0.5, 0, -1.8, 9.37, { size: 44, fg: '#555' }));
+      return { w: 5.4, h: 8.5 };
+    },
+    kmaux(g, tag) {
+      g.add(box(4.4, 4.8, 2.2, MAT.light, 0, 0, 1.1));
+      ['53', '61', '71', '83'].forEach((t, i) => screw(g, t, -1.5 + i, 1.75, 2.2));
+      ['54', '62', '72', '84'].forEach((t, i) => screw(g, t, -1.5 + i, -1.75, 2.2, true));
+      g.add(label(tag + ' · aux', 3.4, 0.8, 0, 0, 2.21, { bg: '#f7f7f5', size: 60 }));
+      return { w: 4.4, h: 4.8 };
+    },
+    kt_front(g, tag, p) {
+      g.add(box(4.4, 4.8, 2.6, mat('#9aa1a7'), 0, 0, 1.3));
+      g.add(cyl(1.0, 0.5, MAT.orange, 0.9, 0, 2.8, 'z'));
+      ['55', '67'].forEach((t, i) => screw(g, t, -1.3 + i * 1.3, 1.75, 2.6));
+      ['56', '68'].forEach((t, i) => screw(g, t, -1.3 + i * 1.3, -1.75, 2.6, true));
+      g.add(label(`${tag} ${p.mode === 'TONOFF' ? 'ON/OFF' : p.mode} ${p.T}s`, 2.6, 0.7, -1.0, 0, 2.61, { bg: '#f7f7f5', size: 54, pw: 384 }));
+      const led = box(0.35, 0.35, 0.1, mat('#333', { emissive: '#2bd94a', emissiveIntensity: 0 }), 1.8, 1.7, 2.62); g.add(led); g.userData.led = led;
+      return { w: 4.4, h: 4.8 };
+    },
+    kt_din(g, tag, p) {
+      g.add(box(3.6, 8.5, 6, mat('#7f878e'), 0, 0, 3.75));
+      g.add(box(3.0, 4.6, 1.0, MAT.light, 0, 0, 7.2));
+      ['A1', '55', '67'].forEach((t, i) => screw(g, t, -1.15 + i * 1.15, 3.4, 6.75));
+      ['A2', '56', '68'].forEach((t, i) => screw(g, t, -1.15 + i * 1.15, -3.4, 6.75, true));
+      g.add(cyl(0.8, 0.4, MAT.orange, 0, 0.9, 7.8, 'z'));
+      g.add(label(`${tag} ${p.mode === 'TONOFF' ? 'ON/OFF' : p.mode} ${p.T}s`, 2.8, 0.6, 0, -1.2, 7.71, { size: 54, pw: 384 }));
+      const led = box(0.35, 0.35, 0.1, mat('#333', { emissive: '#2bd94a', emissiveIntensity: 0 }), -1.0, 2.0, 7.72); g.add(led); g.userData.led = led;
+      return { w: 3.6, h: 8.5 };
+    },
+    ft(g, tag) {
+      g.add(box(4.5, 7.2, 6, MAT.grey, 0, 0, 3.75));
+      g.add(box(4.1, 4.0, 1.2, MAT.light, 0, 0, 7.3));
+      ['1', '3', '5'].forEach((t, i) => screw(g, t, -1.4 + i * 1.4, 3.0, 6.75));
+      ['2', '4', '6'].forEach((t, i) => screw(g, t, -1.4 + i * 1.4, -3.0, 6.75, true));
+      ['95', '96', '97', '98'].forEach((t, i) => screw(g, t, -1.5 + i * 1.0, -1.1, 7.9, true));
+      g.add(label(tag, 2.2, 0.9, -0.8, 1.2, 7.92, { bg: '#f7f7f5', size: 76 }));
+      const b = cyl(0.42, 0.5, mat('#d22d2d'), 1.4, 1.2, 8.1, 'z'); g.add(b); g.userData.btn = b;
+      return { w: 4.5, h: 7.2 };
+    },
+    pna: (g, tag, p) => operator(g, tag, ['13', '14'], 'push', p.color),
+    pnc: (g, tag, p) => operator(g, tag, ['11', '12'], 'push', p.color),
+    sel: (g, tag) => operator(g, tag, ['13', '14'], 'sel'),
+    fc(g, tag) {
+      g.add(box(3, 4.6, 2.4, mat('#d9a400'), 0, 0, 1.2));
+      const l = new T.Group(); l.position.set(0, 2.3, 2.0); l.add(box(0.3, 2.2, 0.3, MAT.alu, 0, 1.1, 0)); l.add(cyl(0.5, 0.4, MAT.dark, 0, 2.3, 0, 'z')); g.add(l); g.userData.roller = l;
+      ['13', '21'].forEach((t, i) => screw(g, t, -0.7 + i * 1.4, 1.0, 2.4)); ['14', '22'].forEach((t, i) => screw(g, t, -0.7 + i * 1.4, -1.4, 2.4, true));
+      g.add(label(tag, 2, 0.6, 0, -0.2, 2.41, { size: 70 }));
+      return { w: 3, h: 7 };
+    },
+    h(g, tag, p) {
+      g.add(box(3.4, 5.6, 2.6, MAT.dark, 0, 0, 1.3));
+      g.add(cyl(1.35, 0.4, MAT.screw, 0, 0, 2.8, 'z'));
+      const c = S.COLORS[p.color || 'verde'];
+      const lens = cyl(1.1, 0.6, new T.MeshStandardMaterial({ color: c, transparent: true, opacity: 0.85, emissive: c, emissiveIntensity: 0.05 }), 0, 0, 3.2, 'z');
+      g.add(lens); g.userData.lens = lens;
+      screw(g, 'X1', 0, 2.25, 2.6); screw(g, 'X2', 0, -2.25, 2.6, true);
+      g.add(label(tag, 1.6, 0.7, -1.0, -1.65, 2.61, { size: 76, fg: '#f1f3f5' }));
+      return { w: 3.4, h: 5.6 };
+    },
+    m3(g, tag) {
+      const body = mat('#3f6e8f');
+      g.add(cyl(2.7, 7, body, 0, 0, 3, 'x'));
+      for (let i = -3; i <= 3; i++) g.add(cyl(2.9, 0.18, body, i * 0.9, 0, 3, 'x'));
+      g.add(box(1.0, 6.2, 6.2, body, -3.6, 0, 3));
+      g.add(cyl(0.35, 2.2, MAT.screw, 4.6, 0, 3, 'x'));
+      const sp = new T.Group(); sp.position.set(4.6, 0, 3); g.add(sp); sp.add(box(0.8, 0.25, 0.25, MAT.orange, 0.4, 0.38, 0)); g.userData.spin = sp;
+      g.add(box(3.4, 2.4, 1.2, body, 0, 0, 6.2));
+      ['U', 'V', 'W'].forEach((t, i) => screw(g, t, -1 + i, 0.3, 6.8));
+      g.add(label(tag, 1.8, 0.8, 0, -3.6, 5.2, { size: 76, fg: '#1b1e21', bg: '#f1f3f5' }));
+      return { w: 9, h: 6 };
+    },
+    // ----- neumática e hidráulica -----
+    src_p(g, tag) {
+      g.add(box(5, 9, 0.6, MAT.alu, 0, 0, 0.3));
+      g.add(cyl(1.1, 3.2, new T.MeshStandardMaterial({ color: '#cfe3f2', transparent: true, opacity: 0.6 }), -1.2, -2.2, 2.2));
+      g.add(box(2.2, 2.4, 2.4, MAT.vblue, -1.2, 1.2, 2.2));
+      g.add(cyl(1.0, 0.4, MAT.white, 1.4, 2.4, 1.6, 'z')); g.add(label('6 bar', 1.4, 0.5, 1.4, 2.4, 1.81, { size: 60 }));
+      screw(g, '1', 1.4, -1.4, 0.6, false, 'p');
+      g.add(label(tag, 2, 0.7, 1.2, -3.6, 0.61, { size: 70 }));
+      return { w: 5, h: 9 };
+    },
+    v32(g, tag, p) {
+      g.add(box(5, 3.2, 2.6, MAT.vblue, 0, 0, 1.3));
+      screw(g, '2', -0.6, 0.85, 2.6, false, 'p'); screw(g, '1', -0.6, -0.85, 2.6, true, 'p');
+      g.add(cyl(0.35, 1, MAT.brass, 1.2, -1.9, 1.3));
+      const m = p.mando || 'pulsador';
+      valveActuator(g, m, -2.5, -1, 1.3); valveActuator(g, 'muelle', 2.5, 1, 1.3);
+      if (m === 'piloto') screw(g, '12', -3.0, -0.1, 2.3, true, 'p');
+      g.add(label(tag, 1.6, 0.6, 1.2, 0.6, 2.61, { size: 70, fg: '#fff' }));
+      return { w: 9, h: 4.2 };
+    },
+    v52(g, tag, p) {
+      g.add(box(7, 3.2, 2.6, MAT.vblue, 0, 0, 1.3));
+      screw(g, '4', -1.4, 0.85, 2.6, false, 'p'); screw(g, '2', 1.4, 0.85, 2.6, false, 'p'); screw(g, '1', 0, -0.85, 2.6, true, 'p');
+      g.add(cyl(0.35, 1, MAT.brass, -1.4, -1.9, 1.3)); g.add(cyl(0.35, 1, MAT.brass, 1.4, -1.9, 1.3));
+      const m = p.mando || 'piloto';
+      const l = { 'biestable-piloto': 'piloto', 'biestable-solenoide': 'solenoide' }[m] || m;
+      const r = m === 'biestable-piloto' ? 'piloto' : m === 'biestable-solenoide' ? 'solenoide' : 'muelle';
+      valveActuator(g, l, -3.5, -1, 1.3); valveActuator(g, r, 3.5, 1, 1.3);
+      if (l === 'piloto') screw(g, '14', -4.0, -0.1, 2.3, true, 'p');
+      if (r === 'piloto') screw(g, '12', 4.0, -0.1, 2.3, true, 'p');
+      g.add(label(tag, 1.6, 0.6, 0, 0.6, 2.61, { size: 70, fg: '#fff' }));
+      return { w: 12, h: 4.2 };
+    },
+    vor(g, tag) { g.add(box(3.4, 2.4, 2, MAT.alu, 0, 0, 1)); screw(g, '2', 0, 0.5, 2, false, 'p'); screw(g, 'X', -1.1, -0.5, 2, true, 'p'); screw(g, 'Y', 1.1, -0.5, 2, true, 'p'); g.add(label(tag + ' O', 1.6, 0.5, -1.0, 0.9, 2.01, { size: 60 })); return { w: 3.4, h: 3.4 }; },
+    vand(g, tag) { g.add(box(3.4, 2.4, 2, mat('#9aa1a7'), 0, 0, 1)); screw(g, '2', 0, 0.5, 2, false, 'p'); screw(g, 'X', -1.1, -0.5, 2, true, 'p'); screw(g, 'Y', 1.1, -0.5, 2, true, 'p'); g.add(label(tag + ' Y', 1.6, 0.5, -1.0, 0.9, 2.01, { size: 60 })); return { w: 3.4, h: 3.4 }; },
+    vrc(g, tag) { g.add(box(2, 3.6, 2, MAT.alu, 0, 0, 1)); const kn = cyl(0.6, 0.8, MAT.dark, 0.9, 0, 1.3, 'x'); kn.add(box(0.85, 0.12, 1.25, mat('#f2c200'), 0, 0, 0)); g.add(kn); g.userData.knob = kn; screw(g, '2', 0, 1.0, 2, false, 'p'); screw(g, '1', 0, -1.0, 2, true, 'p'); g.add(label(tag, 1.4, 0.5, 0, 1.9, 0.1, { size: 60 })); return { w: 3, h: 4.6 }; },
+    cse: (g, tag) => cylinder(g, tag, false, 'p'),
+    cda: (g, tag) => cylinder(g, tag, true, 'p'),
+    hcd: (g, tag) => cylinder(g, tag, true, 'h'),
+    src_h(g, tag) {
+      g.add(box(10, 6, 5, mat('#4c5a66'), 0, -1.5, 2.5));
+      g.add(cyl(1.6, 4, mat('#3f6e8f'), -1.5, 3, 2.5, 'x'));
+      g.add(box(2.4, 2.4, 2, MAT.dark, 2.2, 2.6, 2.5));
+      screw(g, 'P', -2, -0.6, 5, false, 'h'); screw(g, 'T', 2, -0.6, 5, false, 'h');
+      g.add(label(tag + ' · grupo hidráulico', 6, 0.8, 0, -3.2, 5.01, { size: 54, fg: '#fff', pw: 512 }));
+      return { w: 10, h: 9 };
+    },
+    v42: (g, tag, p) => hvalve(g, tag, p, false),
+    v43: (g, tag, p) => hvalve(g, tag, p, true),
+    hcv(g, tag) { g.add(box(2.2, 3.6, 2.2, MAT.alu, 0, 0, 1.1)); screw(g, '2', 0, 1.0, 2.2, false, 'h'); screw(g, '1', 0, -1.0, 2.2, true, 'h'); g.add(label(tag, 1.4, 0.5, 0, 0, 2.21, { size: 60 })); return { w: 2.2, h: 4.6 }; },
+    hlp(g, tag) { g.add(box(2.6, 3.6, 2.6, MAT.hred, 0, 0, 1.3)); g.add(cyl(0.5, 1.6, MAT.dark, 0, 2.4, 1.3)); screw(g, 'T', -0.6, 0.8, 2.6, false, 'h'); screw(g, 'P', -0.6, -1.0, 2.6, true, 'h'); g.add(label(tag, 1.2, 0.5, 0.7, 0, 2.61, { size: 60, fg: '#fff' })); return { w: 2.6, h: 6 }; }
+  };
+  // ---------- ABB Sentry USR10 a partir del modelo CAD del fabricante (mm → cm) ----------
+  let usrGeos = null;
+  function usrGeometries() {
+    if (usrGeos) return usrGeos;
+    const M = S.USR10_CAD; if (!M) return (usrGeos = []);
+    const parts = M.parts.map(p => {
+      const geo = new T.BufferGeometry(); geo.setAttribute('position', new T.Float32BufferAttribute(p.p, 3)); geo.setIndex(p.f);
+      const g2 = geo.toNonIndexed(), ntri = p.f.length / 3, c = new Float32Array(ntri * 9), cmap = {};
+      for (let i = 0; i < p.cf.length; i += 2) cmap[p.cf[i]] = p.cf[i + 1];
+      const base = p.c[0] + p.c[1] + p.c[2] === 0 ? [0.11, 0.12, 0.13] : p.c.map(v => v / 255);
+      for (let t = 0; t < ntri; t++) {
+        let cc = base; if (cmap[t] != null) { const v = p.cols[cmap[t]]; cc = [(v & 255) / 255, (v >> 8 & 255) / 255, (v >> 16 & 255) / 255]; }
+        for (let k = 0; k < 3; k++) c.set(cc, t * 9 + k * 3);
+      }
+      g2.setAttribute('color', new T.BufferAttribute(c, 3)); g2.computeVertexNormals(); return g2;
+    });
+    usrGeos = M.inst.map(a => {
+      const R = a.slice(1, 10), t = a.slice(10, 13), m = new T.Matrix4();
+      m.set(R[0], R[3], R[6], t[0], R[1], R[4], R[7], t[1], R[2], R[5], R[8], t[2], 0, 0, 0, 1);
+      return { geo: parts[a[0]], m };
+    });
+    return usrGeos;
+  }
+  const USR_MAT = mat('#ffffff', { vertexColors: true, roughness: 0.6 });
+  // bornes tal y como están impresos en el aparato (de izquierda a derecha)
+  const USR_TERMS = [['13', 'A1', 'A2', '23', 1, 'r'], ['33', 'X4', 'X1', '41', 1, 'f'], ['34', 'T1', 'R1', '42', -1, 'f'], ['14', 'T2', 'R2', '24', -1, 'r']];
+  function usr10(g, tag) {
+    const body = new T.Group(); body.scale.setScalar(0.1); body.position.z = 0.67; g.add(body);
+    const geos = usrGeometries();
+    if (geos.length) geos.forEach(({ geo, m }) => { const o = new T.Mesh(geo, USR_MAT); o.applyMatrix4(m); body.add(o); });
+    else g.add(box(2.25, 11, 12, mat('#d6d12e'), 0, 0, 6.67));
+    USR_TERMS.forEach(([a, b, c, d, sy, row]) => [a, b, c, d].forEach((t, i) => {
+      const x = -0.75 + i * 0.5, y = 5.6 * sy, z = row === 'f' ? 8.87 : 6.47;
+      const s = cyl(0.19, 0.14, MAT.screw.clone(), x, y + 0.05 * sy, z); s.rotation.x = sy > 0 ? -0.5 : Math.PI + 0.5;
+      s.add(box(0.3, 0.05, 0.05, MAT.dark, 0, 0.075, 0));
+      s.userData = { screw: t }; g.add(s); g.userData.screws[t] = s;
+      const l = label(t, 0.46, 0.26, x, y + 0.42 * sy, z + 0.25, { size: 92, fg: '#1b1e21', bg: '#f1f3f5', pw: 160, ph: 90 });
+      l.rotation.x = sy > 0 ? -0.9 : 0.9; g.add(l);
+    }));
+    // pantalla de 3 cifras, botones ▲ y SEL, y los LED CH1 / MODE / CH2
+    const can = document.createElement('canvas'); can.width = 192; can.height = 96;
+    const tex = new T.CanvasTexture(can);
+    const disp = new T.Mesh(new T.PlaneGeometry(1.7, 0.85), new T.MeshBasicMaterial({ map: tex })); disp.position.set(0, 3.55, 12.04); g.add(disp);
+    g.userData.usrDisp = { can, tex, last: null };
+    g.add(label('ABB Sentry USR10', 1.7, 0.28, 0, 2.55, 12.04, { size: 48, pw: 384, ph: 60, fg: '#e9ecef' }));
+    g.add(label(tag, 1.2, 0.42, 0, -4.2, 12.04, { size: 76, fg: '#1b1e21' }));
+    const btn = (kind, y, txt) => {
+      const b = cyl(0.3, 0.22, mat('#3a3f44'), 0, y, 12.1, 'z'); b.userData.usrBtn = kind; g.add(b);
+      g.add(label(txt, 0.7, 0.36, 0.72, y, 12.04, { size: 72, fg: '#1b1e21' })); return b;
+    };
+    g.userData.usrBtns = { inc: btn('inc', 0.7, '▲'), sel: btn('sel', -0.65, 'SEL') };
+    g.userData.usrLeds = ['CH1', 'MODE', 'CH2'].map((n, i) => {
+      const y = [-1.97, -2.65, -3.32][i];
+      const l = cyl(0.17, 0.1, mat('#15171a', { emissive: '#2bd94a', emissiveIntensity: 0 }), -0.5, y, 12.08, 'z'); g.add(l);
+      g.add(label(n, 0.85, 0.3, 0.42, y, 12.09, { size: 56, fg: '#1b1e21', bg: '#d6d12e', pw: 192, ph: 64 })); return l;
+    });
+    return { w: 2.25, h: 12 };
+  }
+  function drawUsrDisplay(u, d, now) {
+    const D = u.usrDisp, on = !(d.blink && Math.floor(now * 2.5) % 2), key = JSON.stringify([d.text, on, d.cur, d.label]);
+    if (D.last === key) return; D.last = key;
+    const g = D.can.getContext('2d'); g.fillStyle = '#16191b'; g.fillRect(0, 0, 192, 96);
+    if (d.text && on) {
+      g.font = '700 58px "DejaVu Sans Mono", Consolas, monospace'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.shadowColor = '#ff3020'; g.shadowBlur = 10; g.fillStyle = '#ff4a30'; g.fillText(d.text, 96, 52);
+    }
+    if (d.label) { g.shadowBlur = 0; g.font = '600 15px Arial, sans-serif'; g.textAlign = 'left'; g.fillStyle = '#9aa3ab'; g.fillText(S.tr(d.label), 6, 12); }
+    if (d.cur >= 0) { g.shadowBlur = 0; g.fillStyle = '#ff4a30'; g.fillRect(96 + (d.cur - 1) * 37 - 15, 84, 30, 6); }
+    D.tex.needsUpdate = true;
+  }
+  function screwSmall(g, term, x, y, z, below) {
+    const s = cyl(0.22, 0.2, MAT.screw.clone(), x, y, z + 0.1, 'z'); s.add(box(0.34, 0.05, 0.06, MAT.dark, 0, 0.1, 0));
+    s.userData = { screw: term }; g.add(s); g.userData.screws[term] = s;
+  }
+  function rcdTest(g, x) {
+    const b = box(0.7, 0.7, 0.5, mat('#f2b705'), x, -1.6, 7.4); g.add(b);
+    g.add(label('T', 0.5, 0.5, x, -1.6, 7.66, { size: 80 })); g.add(label('IΔ 30mA', 2.2, 0.5, -0.4, -2.4, 6.76, { size: 54, pw: 384 }));
+  }
+  // sensor cilíndrico M18 con su caja de conexión (BN +, BU −, BK salida)
+  function sensorBody(g, tag, kind) {
+    g.add(box(4.2, 3.2, 1.6, MAT.dark, 0, -1.2, 0.8));
+    const col = kind === 'fe' ? '#7a7f84' : kind === 'in' ? '#b08d3c' : '#5c6bc0';
+    if (kind === 'fe') { g.add(box(2.4, 2.6, 2.6, mat('#495057'), 0, 1.8, 1.3)); g.add(box(1.6, 1.6, 0.2, mat('#1b1e21', { metalness: 0.4, roughness: 0.1 }), 0, 1.8, 2.65)); }
+    else { g.add(cyl(0.9, 3.2, mat(col, { metalness: 0.7, roughness: 0.3 }), 0, 2.2, 1.0)); g.add(cyl(0.95, 0.4, mat('#2b8a3e'), 0, 3.9, 1.0)); }
+    const led = box(0.45, 0.3, 0.1, mat('#333', { emissive: '#ffb000', emissiveIntensity: 0 }), 1.4, -0.2, 1.65); g.add(led); g.userData.led = led;
+    [['BN', '#7a4a24'], ['BU', '#1f6fd1'], ['BK', '#1d1f21']].forEach(([t, c], i) => { screw(g, t, -1.3 + i * 1.3, -1.9, 1.6, true); g.add(box(0.5, 0.2, 0.05, mat(c), -1.3 + i * 1.3, -1.25, 1.62)); });
+    g.add(label(tag, 1.6, 0.55, -0.9, -0.35, 1.61, { size: 76, fg: '#f1f3f5' }));
+    return { w: 4.2, h: 6.4 };
+  }
+  function cylinder(g, tag, double, dom) {
+    const R = dom === 'h' ? 1.7 : 1.3, L = 14, body = dom === 'h' ? MAT.hred : MAT.alu;
+    g.add(cyl(R, L, body, -2, 0, R + 0.3, 'x'));
+    g.add(box(1.2, R * 2 + 0.4, R * 2 + 0.4, MAT.dark, -2 - L / 2, 0, R + 0.3)); g.add(box(1.2, R * 2 + 0.4, R * 2 + 0.4, MAT.dark, -2 + L / 2, 0, R + 0.3));
+    const rod = new T.Group(); rod.position.set(-2 + L / 2, 0, R + 0.3); g.add(rod);
+    rod.add(cyl(dom === 'h' ? 0.55 : 0.4, 9, MAT.chrome, -3.5 + 0.0, 0, 0, 'x')); rod.add(cyl(0.7, 0.8, MAT.dark, 1.2, 0, 0, 'x'));
+    g.userData.rod = rod;
+    screw(g, 'A', -2 - L / 2 + 1.6, 0, R * 2 + 0.6, false, dom);
+    if (double) screw(g, 'B', -2 + L / 2 - 1.6, 0, R * 2 + 0.6, false, dom);
+    g.add(label(tag, 2, 0.8, -2, -R - 0.9, 0.05, { size: 70 }));
+    return { w: 20, h: 4.4 };
+  }
+  function hvalve(g, tag, p, three) {
+    const w = three ? 6 : 5;
+    g.add(box(w, 4, 3, mat('#5d6b76'), 0, 0, 1.5));
+    screw(g, 'A', -0.9, 1.1, 3, false, 'h'); screw(g, 'B', 0.9, 1.1, 3, false, 'h'); screw(g, 'P', -0.9, -1.1, 3, true, 'h'); screw(g, 'T', 0.9, -1.1, 3, true, 'h');
+    if (p.mando === 'solenoide') { solenoid(g, -1, -w / 2 - 1.2, 1.5); if (three) solenoid(g, 1, w / 2 + 1.2, 1.5); else valveActuator(g, 'muelle', w / 2, 1, 1.5); }
+    else { valveActuator(g, 'palanca', -w / 2 - 0.2, -1, 1.5); valveActuator(g, 'muelle', w / 2, 1, 1.5); }
+    g.add(label(tag, 1.6, 0.6, 0, 0, 3.01, { size: 70, fg: '#fff' }));
+    return { w: w + 5, h: 6 };
+  }
+
+  // ---------- escena ----------
+  function initScene() {
+    host = document.getElementById('three');
+    renderer = new T.WebGLRenderer({ antialias: true });
+    renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+    renderer.xr.enabled = true; renderer.xr.setReferenceSpaceType('local-floor');
+    host.appendChild(renderer.domElement);
+    scene = new T.Scene(); scene.background = new T.Color('#e7e9eb');
+    camera = new T.PerspectiveCamera(30, 1, 0.5, 1200);
+    scene.add(new T.HemisphereLight('#ffffff', '#8a939b', 0.55));
+    const sun = new T.DirectionalLight('#ffffff', 0.6); sun.position.set(-30, 50, 80); scene.add(sun);
+    const fill = new T.DirectionalLight('#ffffff', 0.25); fill.position.set(40, -20, 30); scene.add(fill);
+    world = new T.Group(); scene.add(world);
+    // armario eléctrico
+    world.add(box(PANEL.x1 - PANEL.x0 + 2, PANEL.y1 - PANEL.y0 + 2, 0.4, MAT.plate, 0, 0, -0.2));
+    world.add(box(PANEL.x1 - PANEL.x0 + 6, PANEL.y1 - PANEL.y0 + 6, 3, mat('#b9bfc4'), 0, 0, -1.9));
+    RAILS.forEach(y => { world.add(box(58, 3.5, 0.3, MAT.rail, 0, y, 0.15)); world.add(box(58, 2.5, 0.75, MAT.rail, 0, y, 0.4)); });
+    [21.2, -21.2].forEach(y => world.add(box(58, 3.4, 4, MAT.duct, 0, y, 2)));
+    world.add(label('ARMARIO ELÉCTRICO', 14, 1.6, 0, 26.3, -0.38, { size: 60, fg: '#4a5056', pw: 1024 }));
+    // panel de fluidos (perfil ranurado de aluminio)
+    boardGroup = new T.Group(); world.add(boardGroup);
+    const bw = BOARD.x1 - BOARD.x0, bx = (BOARD.x0 + BOARD.x1) / 2;
+    boardGroup.add(box(bw + 2, BOARD.y1 - BOARD.y0 + 2, 1, MAT.alu, bx, 0, -0.5));
+    for (let y = BOARD.y0 + 1.5; y < BOARD.y1; y += 2.5) boardGroup.add(box(bw + 1.6, 0.35, 0.1, mat('#7d848a'), bx, y, 0.02));
+    boardGroup.add(label('PANEL DE NEUMÁTICA E HIDRÁULICA', 24, 1.6, bx, 26.3, -0.38, { size: 60, fg: '#4a5056', pw: 1536 }));
+    // bandeja
+    world.add(box(TRAY.x1 - TRAY.x0, TRAY.y1 - TRAY.y0 + 2, 0.4, MAT.table, (TRAY.x0 + TRAY.x1) / 2, (TRAY.y0 + TRAY.y1) / 2, -0.6));
+    world.add(label('BANDEJA DE MATERIAL', 16, 1.6, (TRAY.x0 + TRAY.x1) / 2, TRAY.y1 + 2.3, -0.38, { size: 60, fg: '#5b554c', pw: 1024 }));
+    planeZ = new T.Plane(new T.Vector3(0, 0, 1), 0);
+    ray = new T.Raycaster(); mouse = new T.Vector2();
+    const el = renderer.domElement;
+    el.addEventListener('pointerdown', onDown, true);
+    el.addEventListener('pointermove', onMove);
+    el.addEventListener('pointerup', onUp);
+    el.addEventListener('pointerleave', () => hover(null));
+    controls = new T.OrbitControls(camera, el);
+    controls.mouseButtons = { LEFT: T.MOUSE.ROTATE, MIDDLE: T.MOUSE.DOLLY, RIGHT: T.MOUSE.PAN };
+    controls.enableDamping = true; controls.minDistance = 12; controls.maxDistance = 400;
+    new ResizeObserver(resize).observe(host); resize();
+    window.addEventListener('keydown', e => {
+      if (S.activeTab !== 'm3d' || e.target.closest('input,select,textarea') || !document.getElementById('modal').hidden) return;
+      if (e.key === 'Escape') cancelPending();
+      if ((e.key === 'Delete' || e.key === 'Backspace') && m3.selConn) { e.preventDefault(); m3.deleteConn(m3.selConn); }
+    });
+    m3.ready = true;
+    initEasel(); initXR();
+    renderer.setAnimationLoop(loop);
+  }
+  function resize() { const r = host.getBoundingClientRect(); if (!r.width) return; renderer.setSize(r.width, r.height); camera.aspect = r.width / r.height; camera.updateProjectionMatrix(); }
+  m3.view = which => {
+    if (which === 'easel' && easel) { const v = new T.Vector3(0, 0, 0); easel.getWorldPosition(v); const d = new T.Vector3(Math.sin(0.6), 0, Math.cos(0.6)).multiplyScalar(110); camera.position.copy(v).add(d); controls.target.copy(v); camera.lookAt(v); return; }
+    const fluids = boardGroup && boardGroup.visible;
+    let x0 = fluids ? BOARD.x0 : PANEL.x0, x1 = TRAY.x1, y0 = TRAY.y0, y1 = 27;
+    if (which === 'panel') { x0 = PANEL.x0 - 2; x1 = PANEL.x1 + 2; y0 = PANEL.y0 - 2; y1 = 27; }
+    if (which === 'board') { x0 = BOARD.x0 - 2; x1 = BOARD.x1 + 2; y0 = BOARD.y0 - 2; y1 = 27; }
+    const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, a = camera.aspect || 1.6, f = Math.tan(15 * Math.PI / 180);
+    const d = Math.max((x1 - x0) / 2 / (f * a), (y1 - y0) / 2 / f) * 1.08 + 8;
+    camera.position.set(cx, cy - d * 0.05, d); controls.target.set(cx, cy, 0); camera.lookAt(cx, cy, 0);
+  };
+  m3.front = () => m3.view('all');
+  let lastT = performance.now(), simAcc = 0;
+  function loop() {
+    const xr = renderer.xr.isPresenting;
+    if (S.activeTab !== 'm3d' && !xr) { lastT = performance.now(); return; }
+    if (!xr) controls.update();
+    const now = performance.now(), dt = Math.min(0.2, (now - lastT) / 1000); lastT = now;
+    if (xr) xrFrame(dt);
+    if (m3.mode === 'test' && m3.sim && m3.sim.pending) { simAcc += dt; if (simAcc > 0.05) { refreshState(simAcc); simAcc = 0; } }
+    const t = now / 1000;
+    Object.entries(m3.groups).forEach(([key, g]) => { if (g.userData.spin && m3.sim && m3.sim.run[g.userData.tag]) g.userData.spin.rotation.x += 0.18 * m3.sim.run[g.userData.tag]; });
+    if (m3.mode === 'test') Object.values(m3.groups).forEach(g => { const u = g.userData; if (u.usrDisp) drawUsrDisplay(u, S.usrFw.display(u.tag, stOf(u.tag, 'usr'), (now - (m3.t0 || 0)) / 1000), (now - (m3.t0 || 0)) / 1000); });
+    m3.helpObjs.forEach(o => { if (o.userData.blink) o.material.emissiveIntensity = 0.6 + 0.4 * Math.sin(t * 6); });
+    renderer.render(scene, camera);
+  }
+
+  // ---------- lámina del esquema dentro de la escena ----------
+  function initEasel() {
+    easel = new T.Group(); easel.position.set(BOARD.x0 - 30, 0, 18); easel.rotation.y = 0.6; world.add(easel);
+    easel.add(box(1.2, 70, 1.2, MAT.dark, -24, -12, -1.5)); easel.add(box(1.2, 70, 1.2, MAT.dark, 24, -12, -1.5));
+    const plane = new T.Mesh(new T.PlaneGeometry(1, 1), new T.MeshBasicMaterial({ color: '#ffffff' }));
+    easel.add(plane); easel.userData.plane = plane;
+    easel.add(label('ESQUEMA', 12, 1.6, 0, 26, 0.1, { size: 60, fg: '#4a5056', pw: 1024 }));
+  }
+  let easelT;
+  m3.updateEasel = function () {
+    clearTimeout(easelT);
+    easelT = setTimeout(() => {
+      const ex = S.exportSVG && S.exportSVG(true); if (!ex) { easel.visible = false; return; }
+      easel.visible = true;
+      const img = new Image();
+      img.onload = () => {
+        const W = 2048, H = Math.round(W * ex.vb[3] / ex.vb[2]);
+        const c = document.createElement('canvas'); c.width = W; c.height = Math.min(H, 2048);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        const tex = new T.CanvasTexture(c); tex.anisotropy = 8;
+        const pl = easel.userData.plane; if (pl.material.map) pl.material.map.dispose();
+        pl.material.map = tex; pl.material.needsUpdate = true;
+        const w = 50, h = Math.min(46, w * ex.vb[3] / ex.vb[2]);
+        pl.scale.set(h < w * ex.vb[3] / ex.vb[2] ? h * ex.vb[2] / ex.vb[3] : w, h, 1); pl.position.y = 23 - h / 2;
+      };
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(ex.svg);
+    }, 250);
+  };
+
+  // ---------- realidad virtual (WebXR: Meta Quest, Pico) ----------
+  const xr = { ctrls: [], menu: null, canvas: null, btns: [], text: 'Bienvenido. Apunta con el mando y pulsa el gatillo.' };
+  const tmpM = new T.Matrix4();
+  function initXR() {
+    // menú flotante
+    xr.canvas = document.createElement('canvas'); xr.canvas.width = 1280; xr.canvas.height = 360;
+    xr.menu = new T.Mesh(new T.PlaneGeometry(64, 18), new T.MeshBasicMaterial({ map: new T.CanvasTexture(xr.canvas) }));
+    xr.menu.position.set(0, -36, 16); xr.menu.rotation.x = -0.7; xr.menu.visible = false; world.add(xr.menu);
+    for (let i = 0; i < 2; i++) {
+      const c = renderer.xr.getController(i);
+      const line = new T.Line(new T.BufferGeometry().setFromPoints([new T.Vector3(0, 0, 0), new T.Vector3(0, 0, -1)]), new T.LineBasicMaterial({ color: '#ff8a1f' }));
+      line.scale.z = 3; c.add(line); c.add(new T.Mesh(new T.SphereGeometry(0.01, 12, 8), new T.MeshBasicMaterial({ color: '#ff8a1f' })));
+      c.addEventListener('connected', e => { c.userData.gp = e.data && e.data.gamepad; });
+      c.addEventListener('selectstart', () => { m3.activeCtrl = c; rayFromCtrl(c); if (!menuHit(true)) downAt(); c.userData.sel = true; });
+      c.addEventListener('selectend', () => { rayFromCtrl(c); upAt(); c.userData.sel = false; });
+      c.addEventListener('squeezestart', () => { cancelPending(); m3.vrSay('Conexión cancelada.'); });
+      scene.add(c); xr.ctrls.push(c);
+    }
+    renderer.xr.addEventListener('sessionstart', () => {
+      S.setTab && S.setTab('m3d');
+      world.scale.setScalar(0.01); world.position.set(0, 1.2, -0.85); xr.menu.visible = true; drawMenu();
+    });
+    renderer.xr.addEventListener('sessionend', () => { world.scale.setScalar(1); world.position.set(0, 0, 0); xr.menu.visible = false; resize(); m3.front(); });
+  }
+  function rayFromCtrl(c) {
+    tmpM.identity().extractRotation(c.matrixWorld);
+    ray.ray.origin.setFromMatrixPosition(c.matrixWorld); ray.ray.direction.set(0, 0, -1).applyMatrix4(tmpM);
+  }
+  function drawMenu() {
+    if (!xr.canvas) return;
+    const g = xr.canvas.getContext('2d'), W = 1280;
+    g.fillStyle = '#23272b'; g.fillRect(0, 0, W, 360);
+    xr.btns = [];
+    const btn = (id, label, x, y, w, h, on, color) => {
+      g.fillStyle = color || (on ? '#e8590c' : '#3a4046'); g.fillRect(x, y, w, h);
+      if (color && on) { g.strokeStyle = '#ff8a1f'; g.lineWidth = 8; g.strokeRect(x + 4, y + 4, w - 8, h - 8); }
+      g.fillStyle = color ? (['negro', 'azul', 'marron'].includes(id.slice(4)) ? '#fff' : '#111') : '#fff';
+      g.font = '700 44px Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(S.tr(label), x + w / 2, y + h / 2 + 2);
+      xr.btns.push({ id, x, y, w, h });
+    };
+    btn('mount', 'Montar', 10, 10, 220, 110, m3.mode === 'mount'); btn('test', 'Probar', 240, 10, 220, 110, m3.mode === 'test');
+    btn('check', 'Comprobar', 470, 10, 280, 110, false);
+    if (S.teacher || S.settings.helpEnabled) btn('help', 'Ayuda', 760, 10, 200, 110, false);
+    btn('exit', 'Salir VR', 1050, 10, 220, 110, false);
+    Object.entries(S.CABLE).forEach(([k, c], i) => btn('col:' + k, k.split('-')[0], 10 + i * 170, 135, 160, 90, m3.color === k, c));
+    btn('del', 'Borrar cable', 1040, 135, 230, 90, !!m3.selConn);
+    g.fillStyle = '#f1f3f5'; g.font = '500 38px Arial'; g.textAlign = 'left'; g.textBaseline = 'middle';
+    const xt = String(S.tr(xr.text)); g.fillText(xt.slice(0, 62), 16, 290); if (xt.length > 62) g.fillText(xt.slice(62, 124), 16, 335);
+    xr.menu.material.map.needsUpdate = true;
+  }
+  m3.vrSay = t => { xr.text = t; if (renderer && renderer.xr.isPresenting) drawMenu(); };
+  function menuHit(click) {
+    if (!xr.menu.visible) return false;
+    const h = ray.intersectObject(xr.menu)[0]; if (!h) return false;
+    if (!click) return true;
+    const px = h.uv.x * 1280, py = (1 - h.uv.y) * 360;
+    const b = xr.btns.find(b => px >= b.x && px <= b.x + b.w && py >= b.y && py <= b.y + b.h); if (!b) return true;
+    const el = id => document.getElementById(id);
+    if (b.id === 'mount' || b.id === 'test') m3.setMode(b.id);
+    else if (b.id === 'check') { el('btnCheck').click(); m3.vrSay(el('feedback').textContent.trim()); }
+    else if (b.id === 'help') { el('btnHelp').click(); m3.vrSay(m3.last ? `${m3.last.wrong.length} conexiones mal (en rojo), ${m3.last.missing.length} que faltan (en naranja), ${m3.last.unmounted.length} aparatos sin montar.` : ''); }
+    else if (b.id === 'exit') { const s = renderer.xr.getSession(); if (s) s.end(); }
+    else if (b.id === 'del') { if (m3.selConn) m3.deleteConn(m3.selConn); }
+    else if (b.id.startsWith('col:')) { m3.color = b.id.slice(4); document.querySelectorAll('[data-color]').forEach(x => x.setAttribute('aria-pressed', x.dataset.color === m3.color)); }
+    drawMenu(); return true;
+  }
+  function xrFrame(dt) {
+    xr.ctrls.forEach(c => {
+      const gp = c.userData.gp; if (!gp || !gp.axes) return;
+      const ax = gp.axes.length >= 4 ? [gp.axes[2], gp.axes[3]] : [gp.axes[0], gp.axes[1]];
+      if (Math.abs(ax[0]) > 0.15) world.position.x -= ax[0] * dt * 0.8;
+      if (Math.abs(ax[1]) > 0.15) world.position.z -= ax[1] * dt * 0.8;
+    });
+    const c = m3.activeCtrl || xr.ctrls[1] || xr.ctrls[0]; if (!c) return;
+    rayFromCtrl(c);
+    if (!c.userData.sel && menuHit(false)) { hover(null); return; }
+    moveAt();
+  }
+  m3._xrTest = { show: () => { xr.menu.visible = true; drawMenu(); }, click: (cx, cy) => { rayFromMouse({ clientX: cx, clientY: cy }); return menuHit(true); }, text: () => xr.text, menuPos: () => { const v = new T.Vector3(); xr.menu.getWorldPosition(v); return v; } };
+  S.xrSupported = () => navigator.xr ? navigator.xr.isSessionSupported('immersive-vr').catch(() => false) : Promise.resolve(false);
+  S.enterVR = async () => {
+    if (!m3.ready) S.init3D();
+    const session = await navigator.xr.requestSession('immersive-vr', { optionalFeatures: ['local-floor', 'bounded-floor'] });
+    await renderer.xr.setSession(session);
+  };
+
+  // ---------- piezas a partir del esquema ----------
+  S.asm = S.asm || { pos: {}, cables: [], variant: {} };
+  function pieces() {
+    const { devs } = S.devicesFromDoc(); const out = [];
+    Object.entries(devs).forEach(([tag, d]) => {
+      let build = d.type;
+      if (d.type === 'kt') build = (S.asm.variant || {})[tag] === 'front' ? 'kt_front' : 'kt_din';
+      out.push({ key: tag, tag, type: d.type, build, p: d.p });
+      if (d.type === 'km' && S.doc.symbols.some(s => s.tag === tag && s.p && s.p.pair && !['13-14', '21-22'].includes(s.p.pair)))
+        out.push({ key: tag + '+aux', tag, type: 'km', build: 'kmaux', p: {} });
+    });
+    return out;
+  }
+  m3.pieces = pieces;
+  const simP = pc => pc.type === 'usr' && S.usrFw ? S.usrFw.props(pc.tag) : pc.p;
+  m3.simP = simP;
+  m3.sync = function () {
+    if (!m3.ready) return;
+    S.asm.variant = S.asm.variant || {};
+    const list = pieces(), keys = new Set(list.map(p => p.key));
+    Object.keys(m3.groups).forEach(k => {
+      const g = m3.groups[k], pc = list.find(p => p.key === k);
+      if (!pc || pc.build !== g.userData.build || JSON.stringify(pc.p) !== g.userData.sig) { world.remove(g); delete m3.groups[k]; }
+    });
+    Object.keys(S.asm.pos).forEach(k => { const pc = list.find(p => p.key === k); if (!pc || pc.build !== S.asm.pos[k].build) delete S.asm.pos[k]; });
+    const validNode = new Set();
+    list.forEach(pc => {
+      if (!m3.groups[pc.key]) {
+        const g = new T.Group(); g.userData = { key: pc.key, tag: pc.tag, type: pc.type, build: pc.build, sig: JSON.stringify(pc.p), screws: {} };
+        g.userData.dim = BUILD[pc.build](g, pc.tag, pc.p);
+        g.traverse(o => { o.userData.dev = pc.key; });
+        world.add(g); m3.groups[pc.key] = g;
+      }
+      Object.keys(m3.groups[pc.key].userData.screws).forEach(t => validNode.add(pc.tag + ':' + t));
+    });
+    list.forEach(pc => { if (!S.asm.pos[pc.key]) { const p = trayPos(pc.key); S.asm.pos[pc.key] = { build: pc.build, x: p.x, y: p.y }; } });
+    Object.values(S.asm.pos).forEach(p => { if (p.host && !keys.has(p.host)) delete p.host; });
+    S.asm.cables = S.asm.cables.filter(c => validNode.has(c.a) && validNode.has(c.b));
+    boardGroup.visible = list.some(pc => placeOf(pc.build) === 'board');
+    placeAll(); rebuildConns(); refreshState(); m3.renderSide(); m3.updateEasel();
+  };
+  function placeAll() {
+    Object.entries(m3.groups).forEach(([k, g]) => {
+      const p = S.asm.pos[k]; if (!p) return;
+      if (p.host && S.asm.pos[p.host]) { const h = S.asm.pos[p.host]; g.position.set(h.x, h.y - 0.2, 9.35); }
+      else g.position.set(p.x, p.y, 0);
+    });
+    scene.updateMatrixWorld();
+    m3.screwIdx = new Map();
+    Object.values(m3.groups).forEach(g => Object.entries(g.userData.screws).forEach(([t, s]) => m3.screwIdx.set(g.userData.tag + ':' + t, s)));
+  }
+  function dimOf(k) { return m3.groups[k] ? m3.groups[k].userData.dim : { w: 4, h: 4 }; }
+  function overlaps(key, x, y, dim) {
+    if (placeOf(m3.groups[key] ? m3.groups[key].userData.build : '') === 'front' && S.asm.pos[key] && S.asm.pos[key].host) return false;
+    return Object.entries(S.asm.pos).some(([k, p]) => {
+      if (k === key || !m3.groups[k] || p.host) return false; const d = dimOf(k);
+      return Math.abs(p.x - x) < (d.w + dim.w) / 2 + 0.1 && Math.abs(p.y - y) < (d.h + dim.h) / 2 + 0.1;
+    });
+  }
+  function trayPos(key) {
+    const dim = dimOf(key);
+    for (let y = TRAY.y1 - dim.h / 2 - 0.5; y > TRAY.y0 + dim.h / 2; y -= 1) for (let x = TRAY.x0 + dim.w / 2 + 0.5; x < TRAY.x1 - dim.w / 2; x += 1)
+      if (!overlaps(key, x, y, dim)) return { x, y };
+    return { x: TRAY.x1 + 6, y: 0 };
+  }
+  function inside(r, p, d) { return p.x - d.w / 2 >= r.x0 - 0.01 && p.x + d.w / 2 <= r.x1 + 0.01 && p.y - d.h / 2 >= r.y0 - 0.01 && p.y + d.h / 2 <= r.y1 + 0.01; }
+  function mounted(key) {
+    const p = S.asm.pos[key], g = m3.groups[key]; if (!p || !g) return false;
+    const place = placeOf(g.userData.build), d = g.userData.dim;
+    if (place === 'free') return true;
+    if (place === 'front') return !!(p.host && m3.groups[p.host] && mounted(p.host));
+    if (place === 'board') return inside(BOARD, p, d);
+    return place === 'rail' ? inside(PANEL, p, d) && RAILS.includes(p.y) : inside(PANEL, p, d);
+  }
+  m3.mounted = mounted;
+  function virtualConns() {
+    const v = [];
+    Object.entries(S.asm.pos).forEach(([k, p]) => {
+      const g = m3.groups[k]; if (!g || g.userData.build !== 'kt_front' || !p.host) return;
+      const ht = m3.groups[p.host].userData.tag;
+      v.push({ id: 'v' + k + '1', a: g.userData.tag + ':A1', b: ht + ':A1', virtual: k, host: ht }, { id: 'v' + k + '2', a: g.userData.tag + ':A2', b: ht + ':A2', virtual: k, host: ht });
+    });
+    return v;
+  }
+
+  // ---------- conexiones ----------
+  const domOfNode = n => { const [tag, t] = n.split(':'); const g = Object.values(m3.groups).find(g => g.userData.tag === tag && g.userData.screws[t]); return g ? S.termDom(g.userData.type, t) : 'e'; };
+  // nodo del esquema al que corresponde un borne (los bornes repetidos, como L+ y L+, son el mismo)
+  const normNode = n => { const i = n.indexOf(':'), tag = n.slice(0, i), t = n.slice(i + 1); const g = Object.values(m3.groups).find(g => g.userData.tag === tag && g.userData.screws[t]); const al = g && S.TERM_ALIAS[g.userData.type]; return al && al[t] ? tag + ':' + al[t] : n; };
+  m3.normNode = normNode;
+  function screwWorld(node) { const s = m3.screwIdx.get(node); if (!s) return null; const v = new T.Vector3(); s.getWorldPosition(v); world.worldToLocal(v); v.z += 0.2; return v; }
+  function connCurve(a, b, k) {
+    const d = a.distanceTo(b), lift = 1.2 + d * 0.12 + (k || 0) * 0.6;
+    const m = a.clone().add(b).multiplyScalar(0.5); m.z += lift;
+    return new T.CatmullRomCurve3([a, a.clone().add(new T.Vector3(0, 0, lift * 0.55)), m, b.clone().add(new T.Vector3(0, 0, lift * 0.55)), b]);
+  }
+  function rebuildConns() {
+    Object.values(m3.connMeshes).forEach(m => { world.remove(m); m.geometry.dispose(); });
+    m3.connMeshes = {};
+    const count = {};
+    S.asm.cables.forEach(c => {
+      const a = screwWorld(c.a), b = screwWorld(c.b); if (!a || !b) return;
+      const k = (count[c.a] = (count[c.a] || 0) + 1) + (count[c.b] = (count[c.b] || 0) + 1);
+      const dom = c.dom || 'e', tb = TUBE[dom];
+      const color = dom === 'e' ? (S.CABLE[c.color] || '#333') : tb.color;
+      const mesh = new T.Mesh(new T.TubeGeometry(connCurve(a, b, k - 2), 40, tb.r, 8), mat(color, { roughness: 0.45, transparent: dom === 'p', opacity: dom === 'p' ? 0.85 : 1 }));
+      mesh.userData.conn = c.id; world.add(mesh); m3.connMeshes[c.id] = mesh;
+      if (m3.selConn === c.id) { mesh.material.emissive = new T.Color('#ffb020'); mesh.material.emissiveIntensity = 0.5; }
+    });
+  }
+  const afterConn = () => { clearHelp(); rebuildConns(); refreshState(); S.emit('asm'); m3.renderSide(); };
+  m3.deleteConn = id => { S.asm.cables = S.asm.cables.filter(c => c.id !== id); m3.selConn = null; afterConn(); };
+  m3.clearCables = () => { S.asm.cables = []; m3.selConn = null; afterConn(); };
+  function cancelPending() { m3.pending = null; if (preview) { world.remove(preview); preview = null; } hover(null); }
+
+  // ---------- estado y prueba ----------
+  function stOf(tag, type) { if (!m3.st[tag]) m3.st[tag] = Object.assign({}, (S.DEV[type] && S.DEV[type].init) || {}); return m3.st[tag]; }
+  function refreshState(dt) {
+    if (!m3.ready) return;
+    const list = pieces();
+    if (m3.mode === 'test') {
+      const d = {};
+      list.forEach(pc => { if (pc.build !== 'kmaux') d[pc.tag] = { type: pc.type, st: stOf(pc.tag, pc.type), p: simP(pc) }; });
+      const pw0 = {}; list.forEach(pc => { if (pc.type === 'usr') pw0[pc.tag] = !!stOf(pc.tag).pw; });
+      Object.entries(d).forEach(([tag, v]) => { if (v.type === 'km') v.st.noAux = !(S.asm.pos[tag + '+aux'] && mounted(tag + '+aux')); });
+      m3.sim = S.simulate(d, S.asm.cables.concat(virtualConns()).map(c => [normNode(c.a), normNode(c.b)]), (performance.now() - (m3.t0 || 0)) / 1000, dt || 0);
+      // un USR10 que se acaba de guardar arranca con la nueva configuración al volver a darle tensión
+      if (Object.keys(pw0).filter(tag => { const now = !!stOf(tag).pw; if (now !== pw0[tag]) { S.usrFw.power(tag, now); return true; } }).length) setTimeout(() => m3.renderSide());
+    } else m3.sim = null;
+    if (S.siren) S.siren('m3d', !!m3.sim && list.some(pc => pc.type === 'ha' && m3.sim.lit[pc.tag]));
+    Object.values(m3.groups).forEach(g => {
+      const u = g.userData, st = m3.mode === 'test' ? stOf(u.tag, u.type) : {};
+      const p = (list.find(pc => pc.key === u.key) || {}).p || {};
+      if (u.lever) u.lever.position.y = (m3.mode === 'test' ? st.on : true) ? 0.6 : -0.6;
+      if (u.head && u.type === 'pse') u.head.position.z = st.on ? 3.6 : 3.9;
+      else if (u.head && u.type !== 'sel') u.head.position.z = st.pressed ? 2.95 : 3.3;
+      if (u.usrLeds) {
+        const now = (performance.now() - (m3.t0 || 0)) / 1000, on = m3.mode === 'test' && st.pw;
+        u.usrLeds[0].material.emissiveIntensity = on && st.ch1 ? 1.6 : 0; u.usrLeds[2].material.emissiveIntensity = on && st.ch2 ? 1.6 : 0;
+        u.usrLeds[1].material.emissive.set(st.out ? '#2bd94a' : '#2f7bff'); u.usrLeds[1].material.emissiveIntensity = on ? 1.6 : 0;
+        drawUsrDisplay(u, m3.mode === 'test' ? S.usrFw.display(u.tag, st, now) : { text: '' }, now);
+        const b = u.usrBtns; b.inc.position.z = m3.usrDown && m3.usrDown.key === u.key && m3.usrDown.btn === 'inc' ? 12.0 : 12.1; b.sel.position.z = m3.usrDown && m3.usrDown.key === u.key && m3.usrDown.btn === 'sel' ? 12.0 : 12.1;
+      }
+      if (u.knob) u.knob.rotation.x = ((m3.mode === 'test' && st.ap != null ? st.ap : +(p.ap != null ? p.ap : 100)) / 100) * Math.PI * 1.5;
+      if (u.leds3) { u.leds3[0].material.emissiveIntensity = st.ch1 ? 1.5 : 0; u.leds3[2].material.emissiveIntensity = st.ch2 ? 1.5 : 0; u.leds3[1].material.emissive.set(st.fault ? '#ff3030' : '#2bd94a'); u.leds3[1].material.emissiveIntensity = st.out || st.fault ? 1.5 : st.pw ? 0.4 : 0; }
+      if (u.head && u.type === 'sel') u.head.rotation.z = st.on ? -Math.PI / 4 : Math.PI / 4;
+      if (u.btn && u.type === 'ft') u.btn.material.color.set(st.trip ? '#1f6fd1' : '#d22d2d');
+      if (u.btn && u.type !== 'ft') u.btn.position.x = (u.btn.userData.x0 = u.btn.userData.x0 || u.btn.position.x) + (st.pressed ? 0.5 : 0);
+      if (u.lev) u.lev.rotation.z = u.type === 'v43' ? -(st.pos || 0) * 0.5 : (st.act ? -0.5 : 0.3);
+      if (u.roller) u.roller.rotation.z = st.act ? 0.35 : 0;
+      const en = m3.sim && m3.sim.en[u.tag];
+      if (u.flag) { u.flag.position.y = en ? 1.05 : 1.5; u.flag.material.color.set(en ? '#e03131' : '#eeeeea'); }
+      if (u.led) u.led.material.emissiveIntensity = st.out || (u.type === 'fa' && st.on) || (S.DEV[u.type].sensor && st.pw && st.det) ? 1.5 : 0;
+      if (u.horn) u.horn.material.emissiveIntensity = m3.sim && m3.sim.lit[u.tag] ? 1.2 : 0;
+      if (u.led14) u.led14.material.emissiveIntensity = st.y14 ? 1.5 : 0;
+      if (u.led12) u.led12.material.emissiveIntensity = st.y12 ? 1.5 : 0;
+      if (u.lens) u.lens.material.emissiveIntensity = m3.sim && m3.sim.lit[u.tag] ? 1.6 : 0.05;
+      if (u.rod) u.rod.position.x = (u.rod.userData.x0 = u.rod.userData.x0 != null ? u.rod.userData.x0 : u.rod.position.x) + 8 * (st.x || 0);
+    });
+    const fb = document.getElementById('simInfo');
+    if (fb) {
+      if (!m3.sim) fb.textContent = '';
+      else if (m3.sim.short) fb.innerHTML = `<b class="bad">Cortocircuito</b> en ${S.esc(m3.sim.short)}. Revisa el cableado.`;
+      else {
+        const on = Object.entries(m3.sim.en).filter(([, v]) => v).map(([k]) => k);
+        const mot = Object.entries(m3.sim.run).filter(([, v]) => v).map(([k, v]) => `${k} ${v > 0 ? 'gira a derechas' : 'gira a izquierdas'}${m3.sim.conn && m3.sim.conn[k] ? (m3.sim.conn[k] === 'Y' ? ' (estrella)' : ' (triángulo)') : ''}`);
+        fb.textContent = [on.length ? 'Activados: ' + on.join(', ') : 'Probando', ...mot, ...m3.sim.notes].join(' · ');
+      }
+    }
+  }
+  // entradas para simular el montaje en otro sitio (taller): aparatos con su estado propio y cables reales
+  m3.simInput = stFn => {
+    const list = pieces(), d = {};
+    list.forEach(pc => { if (pc.build !== 'kmaux') d[pc.tag] = { type: pc.type, st: stFn(pc.tag, pc.type), p: simP(pc) }; });
+    Object.entries(d).forEach(([tag, v]) => { if (v.type === 'km') v.st.noAux = !(m3.ready && S.asm.pos[tag + '+aux'] && mounted(tag + '+aux')); });
+    const unmounted = m3.ready ? list.filter(pc => !mounted(pc.key)).map(pc => pc.key) : [];
+    return { devs: d, wires: S.asm.cables.concat(m3.ready ? virtualConns() : []).map(c => [m3.ready ? normNode(c.a) : c.a, m3.ready ? normNode(c.b) : c.b]), unmounted, ready: m3.ready };
+  };
+  m3.setMode = mode => {
+    m3.mode = mode; if (renderer && renderer.xr.isPresenting) setTimeout(drawMenu); m3.st = {}; m3.t0 = performance.now(); cancelPending();
+    document.querySelectorAll('[data-mmode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mmode === mode));
+    refreshState();
+  };
+
+  // ---------- interacción ----------
+  function rayFromMouse(e) {
+    const r = renderer.domElement.getBoundingClientRect();
+    m3.lastPt = [e.clientX, e.clientY];
+    mouse.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    ray.setFromCamera(mouse, camera);
+  }
+  function pick() {
+    const hits = ray.intersectObjects([...Object.values(m3.groups), ...Object.values(m3.connMeshes)], true);
+    if (!hits.length) return null;
+    const up = o => (!o.userData.screw && o.parent && o.parent.userData.screw ? o.parent : o);
+    // un borne con cables encima sigue siendo seleccionable: se prefiere el borne si está justo detrás
+    if (m3.mode === 'test') { const d = hits.find(h => h.object.userData.dev); return d ? d.object : null; }
+    const sc = hits.find(h => up(h.object).userData.screw && h.distance - hits[0].distance < 2.5);
+    return up((sc || hits[0]).object);
+  }
+  function planePoint() { const v = new T.Vector3(), pl = planeZ.clone().applyMatrix4(world.matrixWorld); return ray.ray.intersectPlane(pl, v) ? world.worldToLocal(v) : null; }
+  let hovered = null;
+  function hover(o) {
+    if (hovered === o) return;
+    if (hovered && hovered.material && hovered.userData.screw) hovered.material.emissive.set('#000');
+    hovered = o;
+    if (o && o.material && o.userData.screw) o.material.emissive.set('#ff8a1f');
+    if (!renderer.xr.isPresenting) renderer.domElement.style.cursor = o ? 'pointer' : '';
+  }
+  function actionOf(key) {
+    const g = m3.groups[key]; if (!g) return null;
+    const pc = pieces().find(p => p.key === key); return pc && pc.build !== 'kmaux' ? S.DEV[g.userData.type].action(pc.p) : null;
+  }
+  function onDown(e) { if (e.button !== 0) return; rayFromMouse(e); if (downAt()) controls.enabled = false; }
+  function onMove(e) { rayFromMouse(e); moveAt(); }
+  function onUp() { upAt(); controls.enabled = true; }
+  // acciones comunes a ratón y mandos de realidad virtual (el rayo ya está puesto)
+  function downAt() {
+    const o = pick(); if (!o) { if (m3.pending) cancelPending(); return false; }
+    const key = o.userData.dev;
+    if (m3.mode === 'test') {
+      if (!key) return false;
+      if (o.userData.usrBtn) { m3.usrDown = { key, tag: m3.groups[key].userData.tag, btn: o.userData.usrBtn, t: performance.now() }; refreshState(); return true; }
+      const a = actionOf(key); if (!a) return false;
+      const u = m3.groups[key].userData, st = stOf(u.tag, u.type);
+      if (a === 'press') { st.pressed = true; m3.pressed = u.tag; }
+      else if (a === 'adjust' && !renderer.xr.isPresenting && m3.lastPt) { if (st.ap == null) { const pc = pieces().find(q => q.key === key); st.ap = +((pc && pc.p.ap) != null ? pc.p.ap : 100); } S.adjustPop(u.tag, st, m3.lastPt[0], m3.lastPt[1], () => refreshState()); }
+      else S.applyAction(a, st, true);
+      if (a === 'adjust' && renderer.xr.isPresenting && m3.vrSay) m3.vrSay(`${u.tag}: apertura ${st.ap} %`);
+      refreshState(); return true;
+    }
+    if (o.userData.screw) {
+      const tag = m3.groups[key].userData.tag, node = `${tag}:${o.userData.screw}`;
+      if (!m3.pending) { m3.pending = node; S.m3.vrSay && renderer.xr.isPresenting && m3.vrSay('Borne ' + node + ': elige el otro extremo'); return true; }
+      if (m3.pending === node) { cancelPending(); return true; }
+      const da = domOfNode(m3.pending), db = domOfNode(node);
+      if (da !== db) { S.toast(da === 'e' || db === 'e' ? 'Un cable eléctrico solo puede ir a bornes eléctricos.' : 'No se puede unir un tubo neumático con uno hidráulico.'); cancelPending(); return true; }
+      const n = nd => S.asm.cables.filter(c => c.a === nd || c.b === nd).length, max = TUBE[da].max;
+      if (n(node) >= max || n(m3.pending) >= max) { S.toast(da === 'e' ? 'Ese borne ya tiene dos cables: no caben más.' : 'Esa vía ya tiene tres tubos (con una T): no caben más.'); cancelPending(); return true; }
+      if (S.asm.cables.some(c => (c.a === node && c.b === m3.pending) || (c.b === node && c.a === m3.pending))) { S.toast('Esos dos puntos ya están unidos.'); cancelPending(); return true; }
+      S.asm.cables.push({ id: 'c' + Math.random().toString(36).slice(2, 8), a: m3.pending, b: node, color: m3.color, dom: da });
+      cancelPending(); afterConn(); return true;
+    }
+    if (o.userData.conn) { m3.selConn = o.userData.conn; rebuildConns(); m3.renderSide(); return true; }
+    if (key) {
+      const p = planePoint(), pos = S.asm.pos[key];
+      const ref = pos.host ? S.asm.pos[pos.host] : pos;
+      m3.drag = { key, ox: p ? p.x - ref.x : 0, oy: p ? p.y - ref.y : 0, moved: false };
+      if (m3.selConn) { m3.selConn = null; rebuildConns(); m3.renderSide(); }
+    }
+    return true;
+  }
+  function moveAt() {
+    const o = pick();
+    if (m3.mode === 'test') { hover(o && o.userData.dev && actionOf(o.userData.dev) ? o : null); return; }
+    if (m3.drag) {
+      const p = planePoint(); if (!p) return;
+      const key = m3.drag.key, g = m3.groups[key], dim = g.userData.dim, place = placeOf(g.userData.build), pos = S.asm.pos[key];
+      let x = Math.round((p.x - m3.drag.ox) / 0.9) * 0.9, y = p.y - m3.drag.oy;
+      if (place === 'front') {
+        const hostKey = Object.keys(m3.groups).find(k => m3.groups[k].userData.build === 'km' && Math.abs(S.asm.pos[k].x - x) < 3 && Math.abs(S.asm.pos[k].y - y) < 4 &&
+          !Object.entries(S.asm.pos).some(([k2, p2]) => k2 !== key && p2.host === k));
+        if (hostKey) { pos.host = hostKey; pos.x = S.asm.pos[hostKey].x; pos.y = S.asm.pos[hostKey].y; }
+        else { delete pos.host; y = Math.round(y * 2) / 2; if (overlaps(key, x, y, dim)) return; pos.x = +x.toFixed(2); pos.y = y; }
+      } else {
+        if (place === 'rail') { const r = RAILS.find(r => Math.abs(r - y) < 3.5); if (r !== undefined && x < PANEL.x1 && x > PANEL.x0) y = r; else y = Math.round(y * 2) / 2; }
+        else if (place === 'board' && x < BOARD.x1 + 3) y = Math.round((y - BOARD.y0 - 1.5) / 2.5) * 2.5 + BOARD.y0 + 1.5;
+        else y = Math.round(y * 2) / 2;
+        x = +x.toFixed(2);
+        if (overlaps(key, x, y, dim)) return;
+        pos.x = x; pos.y = y;
+      }
+      m3.drag.moved = true; placeAll(); rebuildConns();
+      return;
+    }
+    hover(o && o.userData.screw ? o : null);
+    if (m3.pending) {
+      const a = screwWorld(m3.pending), p = planePoint(); if (!a || !p) return;
+      p.z = a.z;
+      if (preview) { world.remove(preview); preview.geometry.dispose(); }
+      const dom = domOfNode(m3.pending);
+      preview = new T.Line(new T.BufferGeometry().setFromPoints(connCurve(a, p).getPoints(30)), new T.LineDashedMaterial({ color: dom === 'e' ? S.CABLE[m3.color] : TUBE[dom].color, dashSize: 0.5, gapSize: 0.3 }));
+      preview.computeLineDistances(); world.add(preview);
+    }
+  }
+  // pulsación de los botones del USR10: corta (< 0,5 s) o larga (> 0,5 s), como en el aparato real
+  m3.usrPress = (tag, btn, long) => {
+    const st = stOf(tag, 'usr');
+    if (!st.pw) { S.toast(`${tag}: el relé no tiene tensión. Aliméntalo entre A1 y A2 para poder programarlo.`); return; }
+    const msg = S.usrFw.press(tag, btn, long, (performance.now() - (m3.t0 || 0)) / 1000);
+    if (msg) S.toast(`${tag}: ${msg}`);
+    refreshState(); m3.renderSide();
+  };
+  function upAt() {
+    if (m3.usrDown) { const u = m3.usrDown; m3.usrDown = null; m3.usrPress(u.tag, u.btn, performance.now() - u.t > 500); }
+    if (m3.pressed) { stOf(m3.pressed).pressed = false; m3.pressed = null; refreshState(); }
+    if (m3.drag && m3.drag.moved) { S.emit('asm'); m3.renderSide(); }
+    m3.drag = null;
+  }
+
+  // ---------- comprobar y ayuda ----------
+  function clearHelp() { m3.helpObjs.forEach(o => { if (o.parent) o.parent.remove(o); if (o.geometry) o.geometry.dispose(); }); m3.helpObjs = []; const h = document.getElementById('helpList'); if (h) h.innerHTML = ''; }
+  m3.check = function () {
+    clearHelp();
+    const { errors } = S.devicesFromDoc();
+    const unmounted = Object.keys(m3.groups).filter(k => !mounted(k));
+    const r = S.compare(S.schemWires(), S.asm.cables.concat(virtualConns()).map(c => Object.assign({}, c, { a: normNode(c.a), b: normNode(c.b) })));
+    r.unmounted = unmounted; r.schemErrors = errors;
+    r.cfg = pieces().filter(pc => pc.type === 'usr').map(pc => [pc.tag, S.usrFw.diff(pc.tag, pc.p)]).filter(x => x[1]);
+    r.total = r.wrong.length + r.missing.length + unmounted.length + r.cfg.length;
+    r.ok = r.total === 0 && !errors.length && S.schemWires().length > 0;
+    m3.last = r;
+    return r;
+  };
+  const pieceName = k => { const g = m3.groups[k]; if (!g) return k; const b = g.userData.build; return b === 'kmaux' ? `Bloque auxiliar de ${g.userData.tag}` : b === 'kt_front' ? `Bloque temporizador ${g.userData.tag}` : `${g.userData.tag} (${S.DEV[g.userData.type].name})`; };
+  const whereTo = k => ({ rail: 'colócalo sobre un carril DIN del armario', panel: 'colócalo dentro del armario', board: 'colócalo en el panel de neumática e hidráulica', front: 'encájalo en la parte frontal de un contactor' }[placeOf(m3.groups[k].userData.build)] || 'colócalo en su sitio');
+  m3.showHelp = function (r) {
+    clearHelp();
+    r.wrong.forEach(c => {
+      const a = screwWorld(c.a), b = screwWorld(c.b); if (!a || !b) return;
+      const m = new T.Mesh(new T.TubeGeometry(connCurve(a, b, 0), 40, 0.34, 8), new T.MeshStandardMaterial({ color: '#ff2a2a', emissive: '#ff0000', emissiveIntensity: 0.8, transparent: true, opacity: 0.45 }));
+      m.userData.blink = true; world.add(m); m3.helpObjs.push(m);
+    });
+    r.missing.forEach(([na, nb]) => {
+      const a = screwWorld(na), b = screwWorld(nb); if (!a || !b) return;
+      const l = new T.Line(new T.BufferGeometry().setFromPoints(connCurve(a, b, 2).getPoints(40)), new T.LineDashedMaterial({ color: '#ff8a00', dashSize: 0.6, gapSize: 0.4 }));
+      l.computeLineDistances(); world.add(l); m3.helpObjs.push(l);
+      [a, b].forEach(p => { const s = new T.Mesh(new T.SphereGeometry(0.45, 16, 12), new T.MeshStandardMaterial({ color: '#ff8a00', emissive: '#ff8a00', emissiveIntensity: 0.8 })); s.position.copy(p); s.userData.blink = true; world.add(s); m3.helpObjs.push(s); });
+    });
+    r.unmounted.forEach(k => { const g = m3.groups[k]; if (!g) return; const bh = new T.BoxHelper(g, '#ff2a2a'); scene.add(bh); m3.helpObjs.push(bh); });
+    const E = S.esc;
+    const col = c => c.virtual ? '' : `<i class="sw" style="background:${c.dom && c.dom !== 'e' ? TUBE[c.dom].color : S.CABLE[c.color]}"></i>`;
+    const wrongTxt = c => c.virtual ? `${E(c.a.split(':')[0])} va montado sobre ${E(c.host)}, pero en el esquema su bobina no está en paralelo con la de ${E(c.host)}. Usa un temporizador independiente o móntalo en otro contactor.` : `${E(c.a)} ↔ ${E(c.b)}`;
+    document.getElementById('helpList').innerHTML =
+      (r.wrong.length ? `<h4>Conexiones mal hechas (${r.wrong.length})</h4><ul>${r.wrong.map(c => `<li>${col(c)}<span>${wrongTxt(c)}</span>${c.virtual ? '' : `<button class="mini" data-del="${c.id}">Quitar</button>`}</li>`).join('')}</ul>` : '') +
+      (r.missing.length ? `<h4>Conexiones que faltan (${r.missing.length})</h4><ul>${r.missing.map(([a, b]) => `<li>${E(a)} ↔ ${E(b)}</li>`).join('')}</ul><p class="muted small">Basta con unir cualquier punto que esté al mismo potencial o presión.</p>` : '') +
+      (r.unmounted.length ? `<h4>Aparatos sin montar (${r.unmounted.length})</h4><ul>${r.unmounted.map(k => `<li>${E(pieceName(k))}: ${whereTo(k)}</li>`).join('')}</ul>` : '') +
+      (r.cfg && r.cfg.length ? `<h4>Relés de seguridad mal programados (${r.cfg.length})</h4><ul>${r.cfg.map(([t, m]) => { const p = (pieces().find(pc => pc.tag === t) || {}).p || {}; return `<li>${E(t)} ${E(m)}. El esquema pide ${E(S.usrPresetOf(p))}: ${E(p.ucfg || 'C.01')} ${E(p.ucfg === 'C.04' ? 'r.02' : p.ureset || 'r.01')} ${E(p.udelay || 'd.--')}${(p.udelay || 'd.--') !== 'd.--' ? ' t = ' + Math.round(+p.T || 0) + ' s' : ''}.</li>`; }).join('')}</ul><p class="muted small">Se programa en modo Probar con sus dos botones (▲ cambia, SEL corto pasa, SEL largo guarda).</p>` : '') +
+      (!r.total ? '<p>No hay diferencias con el esquema.</p>' : '');
+    document.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { m3.deleteConn(b.dataset.del); m3.showHelp(m3.check()); });
+  };
+  m3.clearHelp = clearHelp;
+  m3._project = (x, y, z) => { const v = new T.Vector3(x, y, z).applyMatrix4(world.matrixWorld).project(camera); const r = renderer.domElement.getBoundingClientRect(); return { x: r.left + (v.x + 1) / 2 * r.width, y: r.top + (1 - v.y) / 2 * r.height }; };
+  m3._screw = n => screwWorld(n);
+
+  // ---------- panel lateral ----------
+  m3.renderSide = function () {
+    const el = document.getElementById('matList'); if (!el) return;
+    const keys = Object.keys(m3.groups).sort();
+    el.innerHTML = keys.length ? keys.map(k => {
+      const g = m3.groups[k], ok = mounted(k), u = g.userData;
+      const name = u.build === 'kmaux' ? 'Bloque aux. frontal' : u.build === 'kt_front' ? 'Temporizador frontal' : u.build === 'kt_din' ? 'Temporizador independiente' : S.DEV[u.type].name;
+      const varSel = u.type === 'kt' ? `<select class="variant" data-var="${S.esc(u.tag)}" aria-label="Tipo de temporizador"><option value="din" ${u.build === 'kt_din' ? 'selected' : ''}>Independiente (carril)</option><option value="front" ${u.build === 'kt_front' ? 'selected' : ''}>Bloque sobre contactor</option></select>` : '';
+      let usrInfo = '';
+      if (u.type === 'usr') {
+        const c = S.usrFw.cfg(u.tag);
+        usrInfo = `<small class="usrcfg">${c.state === 'ok' ? `Programado: ${S.esc(c.pre)} · ${S.esc(c.p.ucfg)} ${S.esc(c.p.ureset)} ${S.esc(c.p.udelay)}${c.p.udelay !== 'd.--' ? ' ' + c.p.T + ' s' : ''}` : c.state === 'saved' ? 'Guardado: quita y da tensión' : 'Sin configurar: prográmalo en modo Probar (▲ cambia, SEL pasa, SEL largo guarda)'}</small>` +
+          (c.state !== 'new' ? `<button class="mini" data-usrreset="${S.esc(u.tag)}" title="Equivale a mantener los dos botones 5 s">Valores de fábrica</button>` : '');
+      }
+      return `<li class="${ok ? 'ok' : ''}"><b>${S.esc(u.build === 'kmaux' ? u.tag + '+' : u.tag)}</b><span>${S.esc(name)}${varSel}${usrInfo}</span><em>${ok ? 'montado' : 'sin montar'}</em></li>`;
+    }).join('') : '<li class="muted">Dibuja primero el esquema: sus aparatos aparecerán aquí.</li>';
+    el.querySelectorAll('[data-usrreset]').forEach(b => b.onclick = () => { S.usrFw.reset(b.dataset.usrreset); S.toast(`${b.dataset.usrreset}: valores de fábrica. La pantalla vuelve a P.01 parpadeando.`); refreshState(); S.emit('asm'); m3.renderSide(); });
+    el.querySelectorAll('[data-var]').forEach(s => s.onchange = () => {
+      const tag = s.dataset.var; S.asm.variant[tag] = s.value;
+      S.asm.cables = S.asm.cables.filter(c => !c.a.startsWith(tag + ':') && !c.b.startsWith(tag + ':'));
+      delete S.asm.pos[tag]; m3.sync(); S.emit('asm');
+      S.toast(s.value === 'front' ? `${tag}: arrastra el bloque hasta la parte frontal de un contactor. Su bobina será la del contactor.` : `${tag}: colócalo en un carril y cablea su bobina A1-A2.`);
+    });
+    const n = { e: 0, p: 0, h: 0 }; S.asm.cables.forEach(c => n[c.dom || 'e']++);
+    document.getElementById('cableInfo').innerHTML = `${n.e} cables${n.p ? ` · ${n.p} tubos de aire` : ''}${n.h ? ` · ${n.h} latiguillos` : ''}` + (m3.selConn ? ' · <button id="delCable" class="danger mini">Borrar seleccionado</button>' : '');
+    const d = document.getElementById('delCable'); if (d) d.onclick = () => m3.deleteConn(m3.selConn);
+  };
+
+  S.init3D = function () {
+    if (!window.THREE || !T.OrbitControls) { document.getElementById('three').innerHTML = '<p class="pad">No se ha podido cargar el motor 3D.</p>'; return; }
+    initScene(); m3.sync(); m3.front();
+  };
+})();

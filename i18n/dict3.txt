@@ -1,0 +1,177 @@
+ARMARIO ELÉCTRICO ||| ARMAIRU ELEKTRIKOA ||| ELECTRICAL CABINET
+PANEL DE NEUMÁTICA E HIDRÁULICA ||| PNEUMATIKA ETA HIDRAULIKA PANELA ||| PNEUMATICS AND HYDRAULICS PANEL
+BANDEJA DE MATERIAL ||| MATERIAL-ERRETILUA ||| MATERIAL TRAY
+ESQUEMA ||| ESKEMA ||| DIAGRAM
+Bienvenido. Apunta con el mando y pulsa el gatillo. ||| Ongi etorri. Apuntatu agintearekin eta sakatu katua. ||| Welcome. Point with the controller and pull the trigger.
+Conexión cancelada. ||| Konexioa bertan behera utzi da. ||| Connection cancelled.
+Salir VR ||| Irten VRtik ||| Exit VR
+Borrar cable ||| Ezabatu kablea ||| Delete cable
+Borrar seleccionado ||| Ezabatu hautatua ||| Delete selected
+{0} conexiones mal (en rojo), {1} que faltan (en naranja), {2} aparatos sin montar. ||| {0} konexio oker (gorriz), {1} falta direnak (laranjaz), {2} aparatu muntatu gabe. ||| {0} wrong connections (in red), {1} missing (in orange), {2} devices not assembled.
+Cortocircuito en {0}. Revisa el cableado. ||| Zirkuitulaburra {0}-n. Berrikusi kableatua. ||| Short circuit at {0}. Check the wiring.
+en {0}. Revisa el cableado. ||| {0}-n. Berrikusi kableatua. ||| at {0}. Check the wiring.
+Borne {0}: elige el otro extremo ||| {0} borna: aukeratu beste muturra ||| Terminal {0}: choose the other end
+Un cable eléctrico solo puede ir a bornes eléctricos. ||| Kable elektriko bat born elektrikoetara bakarrik joan daiteke. ||| An electrical cable can only go to electrical terminals.
+No se puede unir un tubo neumático con uno hidráulico. ||| Ezin da hodi pneumatiko bat hidrauliko batekin lotu. ||| A pneumatic tube cannot be joined to a hydraulic one.
+Ese borne ya tiene dos cables: no caben más. ||| Borna horrek bi kable ditu jada: ez da gehiago sartzen. ||| That terminal already has two cables: no more fit.
+Esa vía ya tiene tres tubos (con una T): no caben más. ||| Bide horrek hiru hodi ditu jada (T batekin): ez da gehiago sartzen. ||| That port already has three tubes (with a T): no more fit.
+Esos dos puntos ya están unidos. ||| Bi puntu horiek lotuta daude jada. ||| Those two points are already joined.
+{0}: el relé no tiene tensión. Aliméntalo entre A1 y A2 para poder programarlo. ||| {0}: erreleak ez du tentsiorik. Elikatu A1 eta A2 artean programatu ahal izateko. ||| {0}: the relay has no power. Supply it between A1 and A2 to be able to program it.
+Bloque auxiliar de {0} ||| {0}-ren bloke laguntzailea ||| Auxiliary block of {0}
+Bloque temporizador {0} ||| {0} tenporizadore-blokea ||| Timer block {0}
+{0} · aux ||| {0} · lag. ||| {0} · aux
+{0} ({1}): colócalo sobre un carril DIN del armario ||| {0} ({1}): jarri armairuko DIN errail baten gainean ||| {0} ({1}): place it on a DIN rail in the cabinet
+{0} ({1}): colócalo dentro del armario ||| {0} ({1}): jarri armairuaren barruan ||| {0} ({1}): place it inside the cabinet
+{0} ({1}): colócalo en el panel de neumática e hidráulica ||| {0} ({1}): jarri pneumatika eta hidraulika panelean ||| {0} ({1}): place it on the pneumatics and hydraulics panel
+{0} ({1}): encájalo en la parte frontal de un contactor ||| {0} ({1}): txertatu kontaktore baten aurrealdean ||| {0} ({1}): clip it onto the front of a contactor
+{0} ({1}): colócalo en su sitio ||| {0} ({1}): jarri bere lekuan ||| {0} ({1}): put it in its place
+{0}: colócalo sobre un carril DIN del armario ||| {0}: jarri armairuko DIN errail baten gainean ||| {0}: place it on a DIN rail in the cabinet
+{0}: colócalo dentro del armario ||| {0}: jarri armairuaren barruan ||| {0}: place it inside the cabinet
+{0}: colócalo en el panel de neumática e hidráulica ||| {0}: jarri pneumatika eta hidraulika panelean ||| {0}: place it on the pneumatics and hydraulics panel
+{0}: encájalo en la parte frontal de un contactor ||| {0}: txertatu kontaktore baten aurrealdean ||| {0}: clip it onto the front of a contactor
+{0} va montado sobre {1}, pero en el esquema su bobina no está en paralelo con la de {2}. Usa un temporizador independiente o móntalo en otro contactor. ||| {0} {1}-ren gainean muntatuta dago, baina eskeman haren bobina ez dago {2}-renarekin paraleloan. Erabili tenporizadore independente bat edo muntatu beste kontaktore batean. ||| {0} is mounted on {1}, but in the diagram its coil is not in parallel with that of {2}. Use a standalone timer or mount it on another contactor.
+Conexiones mal hechas ({0}) ||| Gaizki egindako konexioak ({0}) ||| Wrong connections ({0})
+Quitar ||| Kendu ||| Remove
+Conexiones que faltan ({0}) ||| Falta diren konexioak ({0}) ||| Missing connections ({0})
+Basta con unir cualquier punto que esté al mismo potencial o presión. ||| Nahikoa da potentzial edo presio bereko edozein puntu lotzea. ||| It is enough to join any point at the same potential or pressure.
+Aparatos sin montar ({0}) ||| Muntatu gabeko aparatuak ({0}) ||| Devices not assembled ({0})
+Relés de seguridad mal programados ({0}) ||| Gaizki programatutako segurtasun-erreleak ({0}) ||| Wrongly programmed safety relays ({0})
+Se programa en modo Probar con sus dos botones (▲ cambia, SEL corto pasa, SEL largo guarda). ||| Probatu moduan programatzen da bere bi botoiekin (▲ aldatzen du, SEL laburrak aurrera egiten du, SEL luzeak gordetzen du). ||| It is programmed in Test mode with its two buttons (▲ changes, short SEL moves on, long SEL saves).
+No hay diferencias con el esquema. ||| Ez dago desberdintasunik eskemarekin. ||| There are no differences with the diagram.
+Bloque aux. frontal ||| Aurreko bloke lag. ||| Front aux. block
+Temporizador frontal ||| Aurreko tenporizadorea ||| Front timer
+Temporizador independiente ||| Tenporizadore independentea ||| Standalone timer
+Independiente (carril) ||| Independentea (errail) ||| Standalone (rail)
+Bloque sobre contactor ||| Blokea kontaktorearen gainean ||| Block on contactor
+sin montar ||| muntatu gabe ||| not assembled
+montado ||| muntatuta ||| assembled
+{0} cables ||| {0} kable ||| {0} cables
+{0} tubos de aire ||| {0} aire-hodi ||| {0} air tubes
+{0} latiguillos ||| {0} latiguillo ||| {0} hoses
+Guardado: quita y da tensión ||| Gordeta: kendu eta eman tentsioa ||| Saved: switch power off and on
+Sin configurar: prográmalo en modo Probar (▲ cambia, SEL pasa, SEL largo guarda) ||| Konfiguratu gabe: programatu Probatu moduan (▲ aldatzen du, SEL aurrera, SEL luzeak gordetzen du) ||| Not configured: program it in Test mode (▲ changes, SEL moves on, long SEL saves)
+Programado: {0} ||| Programatuta: {0} ||| Programmed: {0}
+Valores de fábrica ||| Fabrikako balioak ||| Factory settings
+Equivale a mantener los dos botones 5 s ||| Bi botoiak 5 s sakatuta edukitzearen baliokidea ||| Same as holding both buttons for 5 s
+Dibuja primero el esquema: sus aparatos aparecerán aquí. ||| Marraztu lehenik eskema: haren aparatuak hemen agertuko dira. ||| Draw the diagram first: its devices will appear here.
+{0}: valores de fábrica. La pantalla vuelve a P.01 parpadeando. ||| {0}: fabrikako balioak. Pantailak P.01 erakusten du berriro keinuka. ||| {0}: factory settings. The display goes back to a blinking P.01.
+{0}: arrastra el bloque hasta la parte frontal de un contactor. Su bobina será la del contactor. ||| {0}: arrastatu blokea kontaktore baten aurrealderaino. Haren bobina kontaktorearena izango da. ||| {0}: drag the block onto the front of a contactor. Its coil will be the contactor's.
+{0}: colócalo en un carril y cablea su bobina A1-A2. ||| {0}: jarri errail batean eta kableatu haren A1-A2 bobina. ||| {0}: place it on a rail and wire its A1-A2 coil.
+No se ha podido cargar el motor 3D. ||| Ezin izan da 3D motorra kargatu. ||| The 3D engine could not be loaded.
+modo ||| modua ||| mode
+config. ||| konfig. ||| config.
+rearme ||| berrarm. ||| reset
+retardo ||| atzerapena ||| delay
+tiempo (s) ||| denbora (s) ||| time (s)
+contraseña ||| pasahitza ||| password
+guardar: SEL largo ||| gorde: SEL luzea ||| save: long SEL
+Configuración guardada. Quita y vuelve a dar tensión (A1-A2) para que el relé la use. ||| Konfigurazioa gorde da. Kendu eta eman berriro tentsioa (A1-A2) erreleak erabil dezan. ||| Configuration saved. Switch the power (A1-A2) off and on again so that the relay uses it.
+El relé ya está configurado. Para cambiarlo hay que volver a los valores de fábrica (los dos botones 5 s). ||| Errelea konfiguratuta dago jada. Aldatzeko fabrikako balioetara itzuli behar da (bi botoiak 5 s). ||| The relay is already configured. To change it, restore the factory settings (both buttons for 5 s).
+{0} está guardado pero falta quitar y volver a dar tensión. El esquema pide {1}: {2}. ||| {0} gordeta dago, baina tentsioa kendu eta berriro eman behar zaio. Eskemak {1} eskatzen du: {2}. ||| {0} is saved but the power still has to be switched off and on. The diagram asks for {1}: {2}.
+{0} no está configurado. El esquema pide {1}: {2}. ||| {0} ez dago konfiguratuta. Eskemak {1} eskatzen du: {2}. ||| {0} is not configured. The diagram asks for {1}: {2}.
+{0} está programado con {1}. El esquema pide {2}: {3}. ||| {0} {1}-rekin programatuta dago. Eskemak {2} eskatzen du: {3}. ||| {0} is programmed with {1}. The diagram asks for {2}: {3}.
+{0} en vez de {1} ||| {0}, {1} beharrean ||| {0} instead of {1}
+Cuadro eléctrico ||| Koadro elektrikoa ||| Electrical panel
+Mando a dos manos ||| Bi eskuko agintea ||| Two-hand control
+Prensa neumática ||| Prentsa pneumatikoa ||| Pneumatic press
+Compresor ||| Konpresorea ||| Compressor
+Botonera ||| Botoi-kutxa ||| Push-button station
+B1 emisor ||| B1 igorlea ||| B1 emitter
+B inicio ||| B hasiera ||| B start
+B final ||| B amaiera ||| B end
+motor ? ||| motorra ? ||| motor ?
+cilindro ? ||| zilindroa ? ||| cylinder ?
+conectado ||| konektatuta ||| connected
+rearmado ||| berrarmatuta ||| reset
+centro ||| erdia ||| centre
+parada ||| geldirik ||| stopped
+bar ||| bar ||| bar
+El motor sigue subiendo con la puerta arriba del todo: el final de carrera de puerta abierta no lo para. ||| Motorrak igotzen jarraitzen du atea goraino iritsita: ate irekiaren ibilbide-amaierak ez du gelditzen. ||| The motor keeps raising with the door fully up: the door-open limit switch does not stop it.
+El motor sigue bajando con la puerta cerrada: el final de carrera de puerta cerrada no lo para. ||| Motorrak jaisten jarraitzen du atea itxita: ate itxiaren ibilbide-amaierak ez du gelditzen. ||| The motor keeps lowering with the door closed: the door-closed limit switch does not stop it.
+¡La puerta ha golpeado el obstáculo! La fotocélula tiene que parar o invertir el cierre. ||| Ateak oztopoa jo du! Fotozelulak ixtea gelditu edo alderantzikatu behar du. ||| The door has hit the obstacle! The photocell must stop or reverse the closing.
+¡Una caja se ha caído al final de la cinta! El sensor del final tiene que parar el motor. ||| Kutxa bat erori da zintaren amaieran! Amaierako sentsoreak motorra gelditu behar du. ||| A box has fallen off the end of the belt! The end sensor must stop the motor.
+La cinta gira al revés: cambia dos fases del motor. ||| Zinta alderantziz biratzen ari da: trukatu motorraren bi fase. ||| The belt runs backwards: swap two motor phases.
+El calderín ha llegado a 10 bar y salta la válvula de seguridad: el presostato no para el compresor. ||| Depositua 10 bar-era iritsi da eta segurtasun-balbula ireki da: presostatoak ez du konpresorea gelditzen. ||| The air tank has reached 10 bar and the safety valve blows: the pressure switch does not stop the compressor.
+No hay aire suficiente en el calderín: pon en marcha el compresor. ||| Ez dago aire nahikorik deposituan: abiarazi konpresorea. ||| There is not enough air in the tank: start the compressor.
+Automatiza la puerta enrollable: S1 abre, S2 cierra y S0 para. Los finales de carrera paran el motor arriba y abajo, la fotocélula impide cerrar con un obstáculo y la baliza y la sirena avisan mientras se mueve. ||| Automatizatu ate bilbagarria: S1-ek irekitzen du, S2-k ixten du eta S0-k gelditzen du. Ibilbide-amaierek motorra gelditzen dute goian eta behean, fotozelulak oztopo bat dagoenean ixtea eragozten du, eta argi-balizak eta sirenak abisatzen dute mugitzen den bitartean. ||| Automate the roller door: S1 opens, S2 closes and S0 stops. The limit switches stop the motor at the top and bottom, the photocell prevents closing with an obstacle, and the beacon and siren warn while it moves.
+Quitar obstáculo ||| Kendu oztopoa ||| Remove obstacle
+Poner obstáculo ||| Jarri oztopoa ||| Place obstacle
+Pon cajas al principio de la cinta. Con la marcha, la cinta las lleva hasta el final; el sensor del final debe parar el motor hasta que el operario retire la caja. Si no para, la caja se cae. ||| Jarri kutxak zintaren hasieran. Martxan, zintak amaieraraino eramaten ditu; amaierako sentsoreak motorra gelditu behar du langileak kutxa kendu arte. Gelditzen ez bada, kutxa erori egiten da. ||| Put boxes at the start of the belt. When running, the belt carries them to the end; the end sensor must stop the motor until the operator removes the box. If it does not stop, the box falls off.
+Poner caja ||| Jarri kutxa ||| Add box
+Ya hay una caja al principio de la cinta. ||| Badago kutxa bat zintaren hasieran. ||| There is already a box at the start of the belt.
+Retirar caja del final ||| Kendu amaierako kutxa ||| Remove box at the end
+No hay ninguna caja al final de la cinta. ||| Ez dago kutxarik zintaren amaieran. ||| There is no box at the end of the belt.
+El compresor llena el calderín y el presostato lo para a 8 bar (vuelve a arrancar a 6 bar). La prensa baja con el mando a dos manos (pulsar a la vez los dos pulsadores) y sube sola al llegar abajo, con el final de carrera del cilindro. Sin aire en el calderín la prensa no se mueve. ||| Konpresoreak depositua betetzen du eta presostatoak 8 bar-etan gelditzen du (6 bar-etan berriro abiatzen da). Prentsa bi eskuko aginteaz jaisten da (bi sakagailuak batera sakatu) eta bera bakarrik igotzen da behera iristean, zilindroaren ibilbide-amaierari esker. Deposituan airerik gabe prentsa ez da mugitzen. ||| The compressor fills the air tank and the pressure switch stops it at 8 bar (it starts again at 6 bar). The press goes down with the two-hand control (press both buttons at once) and returns up by itself when it reaches the bottom, thanks to the cylinder limit switch. Without air in the tank the press does not move.
+Vaciar calderín ||| Hustu depositua ||| Empty air tank
+El esquema no tiene pulsadores ni interruptores. ||| Eskemak ez du sakagailurik ez etengailurik. ||| The diagram has no push buttons or switches.
+mantén pulsado ||| mantendu sakatuta ||| hold pressed
+sin pulsar ||| sakatu gabe ||| not pressed
+posición 1 ||| 1. posizioa ||| position 1
+posición 2 ||| 2. posizioa ||| position 2
+Falta: en sus propiedades elige "Lo acciona: Taller: {0}". ||| Falta da: haren propietateetan aukeratu "Eragilea: Tailerra: {0}". ||| Missing: in its properties choose "Operated by: Workshop: {0}".
+Motor de la puerta ||| Atearen motorra ||| Door motor
+{0} · giro a derechas sube, a izquierdas baja ||| {0} · eskuinera biratuz igotzen da, ezkerrera jaisten da ||| {0} · clockwise raises, anticlockwise lowers
+Falta: añade un motor trifásico al esquema (de 3 o de 6 bornes). ||| Falta da: gehitu motor trifasiko bat eskemari (3 edo 6 bornakoa). ||| Missing: add a three-phase motor to the diagram (3 or 6 terminals).
+Final de carrera de puerta abierta ||| Ate irekiaren ibilbide-amaiera ||| Door-open limit switch
+Falta: en un final de carrera elige "Lo acciona: Taller: puerta abierta". ||| Falta da: ibilbide-amaiera batean aukeratu "Eragilea: Tailerra: atea irekita". ||| Missing: on a limit switch choose "Operated by: Workshop: door open".
+Final de carrera de puerta cerrada ||| Ate itxiaren ibilbide-amaiera ||| Door-closed limit switch
+Falta: en un final de carrera elige "Lo acciona: Taller: puerta cerrada". ||| Falta da: ibilbide-amaiera batean aukeratu "Eragilea: Tailerra: atea itxita". ||| Missing: on a limit switch choose "Operated by: Workshop: door closed".
+Fotocélula de seguridad ||| Segurtasun-fotozelula ||| Safety photocell
+{0} · detecta el obstáculo (salida BK activa) ||| {0} · oztopoa detektatzen du (BK irteera aktibo) ||| {0} · detects the obstacle (BK output active)
+Falta: añade un sensor fotoeléctrico y elige "Lo acciona: Taller: obstáculo bajo la puerta". ||| Falta da: gehitu sentsore fotoelektriko bat eta aukeratu "Eragilea: Tailerra: oztopoa atearen azpian". ||| Missing: add a photoelectric sensor and choose "Operated by: Workshop: obstacle under the door".
+Baliza (opcional) ||| Argi-baliza (aukerakoa) ||| Beacon (optional)
+Sirena (opcional) ||| Sirena (aukerakoa) ||| Siren (optional)
+Sin baliza: puedes usar un piloto. ||| Balizarik gabe: argi pilotu bat erabil dezakezu. ||| No beacon: you can use an indicator lamp.
+Sin sirena. ||| Sirenarik gabe. ||| No siren.
+Motor de la cinta ||| Zintaren motorra ||| Belt motor
+{0} · debe girar a derechas ||| {0} · eskuinera biratu behar du ||| {0} · must turn clockwise
+Falta: añade un motor trifásico al esquema. ||| Falta da: gehitu motor trifasiko bat eskemari. ||| Missing: add a three-phase motor to the diagram.
+Sensor del final de la cinta ||| Zintaren amaierako sentsorea ||| Belt end sensor
+{0} · detecta la caja que llega al final ||| {0} · amaierara iristen den kutxa detektatzen du ||| {0} · detects the box reaching the end
+Sirve un sensor o un final de carrera. ||| Sentsore bat edo ibilbide-amaiera bat balio du. ||| A sensor or a limit switch will do.
+Sensor del principio (opcional) ||| Hasierako sentsorea (aukerakoa) ||| Start sensor (optional)
+Para arrancar la cinta al poner una caja, por ejemplo. ||| Kutxa bat jartzean zinta abiarazteko, adibidez. ||| To start the belt when a box is placed, for example.
+Piloto de la columna (opcional) ||| Zutabeko argia (aukerakoa) ||| Signal tower lamp (optional)
+Sin piloto. ||| Argirik gabe. ||| No lamp.
+Motor del compresor ||| Konpresorearen motorra ||| Compressor motor
+Presostato del calderín ||| Deposituaren presostatoa ||| Air tank pressure switch
+{0} · actúa a 8 bar y se rearma a 6 bar ||| {0} · 8 bar-etan eragiten du eta 6 bar-etan berrarmatzen da ||| {0} · trips at 8 bar and resets at 6 bar
+Cilindro de la prensa ||| Prentsaren zilindroa ||| Press cylinder
+{0} · baja al salir el vástago (+) ||| {0} · zurtoina ateratzean jaisten da (+) ||| {0} · goes down when the rod extends (+)
+Falta: añade un cilindro con su electroválvula. ||| Falta da: gehitu zilindro bat bere elektrobalbularekin. ||| Missing: add a cylinder with its solenoid valve.
+Final de carrera de prensa abajo ||| Prentsa beheko ibilbide-amaiera ||| Press-down limit switch
+Un final de carrera con "Lo acciona: Cilindro {0} fuera (+)" hace que suba sola. ||| "Eragilea: {0} zilindroa kanpoan (+)" duen ibilbide-amaiera batek bera bakarrik igoarazten du. ||| A limit switch with "Operated by: Cylinder {0} out (+)" makes it go up by itself.
+Puerta: ||| Atea: ||| Door:
+{0} % abierta ||| % {0} irekita ||| {0} % open
+· subiendo ||| · igotzen ||| · rising
+· bajando ||| · jaisten ||| · lowering
+subiendo ||| igotzen ||| rising
+bajando ||| jaisten ||| lowering
+Cinta: ||| Zinta: ||| Belt:
+Calderín: ||| Depositua: ||| Air tank:
+{0} bar ||| {0} bar ||| {0} bar
+Revisa el esquema: ||| Berrikusi eskema: ||| Check the diagram:
+El montaje 3D no tiene cables. ||| 3D muntaketak ez du kablerik. ||| The 3D assembly has no cables.
+Sin montar: {0} ||| Muntatu gabe: {0} ||| Not assembled: {0}
+Bornes y vías de {0}: {1} ||| {0}-ren bornak eta bideak: {1} ||| Terminals and ports of {0}: {1}
+giro a derechas sube, a izquierdas baja ||| eskuinera biratuz igotzen da, ezkerrera jaisten da ||| clockwise raises, anticlockwise lowers
+detecta el obstáculo (salida BK activa) ||| oztopoa detektatzen du (BK irteera aktibo) ||| detects the obstacle (BK output active)
+debe girar a derechas ||| eskuinera biratu behar du ||| must turn clockwise
+detecta la caja que llega al final ||| amaierara iristen den kutxa detektatzen du ||| detects the box reaching the end
+actúa a 8 bar y se rearma a 6 bar ||| 8 bar-etan eragiten du eta 6 bar-etan berrarmatzen da ||| trips at 8 bar and resets at 6 bar
+baja al salir el vástago (+) ||| zurtoina ateratzean jaisten da (+) ||| goes down when the rod extends (+)
+en marcha ||| martxan ||| running
+parado ||| geldirik ||| stopped
+cajas en la cinta {0} ||| kutxak zintan: {0} ||| boxes on the belt {0}
+retiradas {0} ||| kendutakoak: {0} ||| removed {0}
+caídas {0} ||| erorritakoak: {0} ||| fallen {0}
+compresor {0} ||| konpresorea {0} ||| compressor {0}
+piezas prensadas {0} ||| prentsatutako piezak: {0} ||| pressed parts {0}
+{0},{1} bar ||| {0},{1} bar ||| {0}.{1} bar
+Apertura del regulador ||| Erregulagailuaren irekiera ||| Flow control opening
+100 % (abierto del todo) ||| % 100 (guztiz irekita) ||| 100 % (fully open)
+0 % (cerrado) ||| % 0 (itxita) ||| 0 % (closed)
+{0}: apertura {1} % ||| {0}: irekiera % {1} ||| {0}: opening {1} %
+Apertura del regulador (%) ||| Erregulagailuaren irekiera (%) ||| Flow control opening (%)
+Apertura ||| Irekiera ||| Opening
+Apertura (%) ||| Irekiera (%) ||| Opening (%)

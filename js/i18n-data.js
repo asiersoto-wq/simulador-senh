@@ -1,0 +1,2191 @@
+/* Simulador SENH · diccionario castellano → euskera / inglés (generado desde i18n/dict*.txt) */
+window.SENH=window.SENH||{};SENH.i18nLoad({
+"Simulador SENH": {
+"eu": "SENH simulagailua",
+"en": "SENH Simulator"
+},
+"Esquema": {
+"eu": "Eskema",
+"en": "Diagram"
+},
+"Montaje 3D": {
+"eu": "3D muntaketa",
+"en": "3D assembly"
+},
+"Taller": {
+"eu": "Tailerra",
+"en": "Workshop"
+},
+"Nuevo": {
+"eu": "Berria",
+"en": "New"
+},
+"Abrir": {
+"eu": "Ireki",
+"en": "Open"
+},
+"Guardar": {
+"eu": "Gorde",
+"en": "Save"
+},
+"Profesor": {
+"eu": "Irakaslea",
+"en": "Teacher"
+},
+"Profesor: activo": {
+"eu": "Irakaslea: aktibo",
+"en": "Teacher: on"
+},
+"Idioma": {
+"eu": "Hizkuntza",
+"en": "Language"
+},
+"Editar": {
+"eu": "Editatu",
+"en": "Edit"
+},
+"Simular": {
+"eu": "Simulatu",
+"en": "Simulate"
+},
+"Deshacer": {
+"eu": "Desegin",
+"en": "Undo"
+},
+"Deshacer (Ctrl+Z)": {
+"eu": "Desegin (Ctrl+Z)",
+"en": "Undo (Ctrl+Z)"
+},
+"Ajustar vista": {
+"eu": "Doitu ikuspegia",
+"en": "Fit view"
+},
+"Esquema bloqueado por el profesor": {
+"eu": "Irakasleak blokeatutako eskema",
+"en": "Diagram locked by the teacher"
+},
+"Montar y cablear": {
+"eu": "Muntatu eta kableatu",
+"en": "Assemble and wire"
+},
+"Montar": {
+"eu": "Muntatu",
+"en": "Assemble"
+},
+"Probar": {
+"eu": "Probatu",
+"en": "Test"
+},
+"Probando": {
+"eu": "Probatzen",
+"en": "Testing"
+},
+"Simulando": {
+"eu": "Simulatzen",
+"en": "Simulating"
+},
+"General": {
+"eu": "Orokorra",
+"en": "Overview"
+},
+"Armario": {
+"eu": "Armairua",
+"en": "Cabinet"
+},
+"Fluidos": {
+"eu": "Fluidoak",
+"en": "Fluids"
+},
+"Comprobar": {
+"eu": "Egiaztatu",
+"en": "Check"
+},
+"Ayuda": {
+"eu": "Laguntza",
+"en": "Help"
+},
+"Gafas VR": {
+"eu": "VR betaurrekoak",
+"en": "VR headset"
+},
+"Ajustar": {
+"eu": "Doitu",
+"en": "Fit"
+},
+"Ocultar": {
+"eu": "Ezkutatu",
+"en": "Hide"
+},
+"Ocultar esquema": {
+"eu": "Ezkutatu eskema",
+"en": "Hide diagram"
+},
+"Arrastra los aparatos de la bandeja a la placa. Clic en un borne o racor y luego en otro para tender un cable o tubo. Botón derecho mueve la vista, rueda acerca.": {
+"eu": "Arrastatu aparatuak erretilutik plakara. Egin klik borna edo konektore batean eta gero beste batean kable edo hodi bat jartzeko. Eskuineko botoiak ikuspegia mugitzen du, gurpilak hurbiltzen du.",
+"en": "Drag the devices from the tray onto the panel. Click a terminal or fitting and then another one to lay a cable or tube. Right button moves the view, the wheel zooms."
+},
+"Color del cable eléctrico": {
+"eu": "Kable elektrikoaren kolorea",
+"en": "Electrical cable colour"
+},
+"Material": {
+"eu": "Materiala",
+"en": "Material"
+},
+"Quitar todos los cables": {
+"eu": "Kendu kable guztiak",
+"en": "Remove all cables"
+},
+"Máquina": {
+"eu": "Makina",
+"en": "Machine"
+},
+"Puerta del taller": {
+"eu": "Tailerreko atea",
+"en": "Workshop door"
+},
+"Cinta transportadora": {
+"eu": "Garraio-zinta",
+"en": "Conveyor belt"
+},
+"Compresor y prensa": {
+"eu": "Konpresorea eta prentsa",
+"en": "Compressor and press"
+},
+"Con el esquema": {
+"eu": "Eskemarekin",
+"en": "With the diagram"
+},
+"Con el montaje 3D": {
+"eu": "3D muntaketarekin",
+"en": "With the 3D assembly"
+},
+"Detalle": {
+"eu": "Xehetasuna",
+"en": "Detail"
+},
+"Reiniciar": {
+"eu": "Berrabiarazi",
+"en": "Reset"
+},
+"Sonido: sí": {
+"eu": "Soinua: bai",
+"en": "Sound: on"
+},
+"Sonido: no": {
+"eu": "Soinua: ez",
+"en": "Sound: off"
+},
+"Sonido de la sirena": {
+"eu": "Sirenaren soinua",
+"en": "Siren sound"
+},
+"Las máquinas del taller funcionan con tu circuito. Elige la máquina, si la controla el esquema (pestaña 1) o tu montaje 3D (pestaña 2) y usa los mandos de la derecha.": {
+"eu": "Tailerreko makinek zure zirkuituarekin funtzionatzen dute. Aukeratu makina, eskemak (1. fitxa) edo zure 3D muntaketak (2. fitxa) kontrolatzen duen, eta erabili eskuineko aginteak.",
+"en": "The workshop machines run on your circuit. Choose the machine, whether the diagram (tab 1) or your 3D assembly (tab 2) controls it, and use the controls on the right."
+},
+"Mandos": {
+"eu": "Aginteak",
+"en": "Controls"
+},
+"Símbolos": {
+"eu": "Ikurrak",
+"en": "Symbols"
+},
+"Modo": {
+"eu": "Modua",
+"en": "Mode"
+},
+"Lienzo del esquema": {
+"eu": "Eskemaren oihala",
+"en": "Diagram canvas"
+},
+"Vista": {
+"eu": "Ikuspegia",
+"en": "View"
+},
+"Meta Quest 2, Pico y otras gafas con WebXR": {
+"eu": "Meta Quest 2, Pico eta WebXR duten beste betaurreko batzuk",
+"en": "Meta Quest 2, Pico and other WebXR headsets"
+},
+"Qué controla la máquina": {
+"eu": "Zerk kontrolatzen du makina",
+"en": "What controls the machine"
+},
+"Arranque directo con marcha-paro": {
+"eu": "Zuzeneko abiaraztea martxa-geldialdiarekin",
+"en": "Direct-on-line start with start-stop"
+},
+"Temporizador TON y bloque auxiliar": {
+"eu": "TON tenporizadorea eta bloke laguntzailea",
+"en": "TON timer and auxiliary block"
+},
+"Marcha con temporizador TON y bloque auxiliar": {
+"eu": "Martxa TON tenporizadorearekin eta bloke laguntzailearekin",
+"en": "Start with TON timer and auxiliary block"
+},
+"Neumática: cilindro con 5/2 biestable": {
+"eu": "Pneumatika: zilindroa 5/2 egonkortasun bikoitzekoarekin",
+"en": "Pneumatics: cylinder with bistable 5/2"
+},
+"Mando directo de cilindro de doble efecto": {
+"eu": "Efektu bikoitzeko zilindroaren agintze zuzena",
+"en": "Direct control of a double-acting cylinder"
+},
+"Electroneumática: electroválvula y final de carrera": {
+"eu": "Elektropneumatika: elektrobalbula eta ibilbide-amaiera",
+"en": "Electropneumatics: solenoid valve and limit switch"
+},
+"Cilindro con electroválvula 5/2 y final de carrera": {
+"eu": "Zilindroa 5/2 elektrobalbularekin eta ibilbide-amaierarekin",
+"en": "Cylinder with 5/2 solenoid valve and limit switch"
+},
+"Hidráulica: cilindro con 4/3": {
+"eu": "Hidraulika: zilindroa 4/3rekin",
+"en": "Hydraulics: cylinder with 4/3"
+},
+"Cilindro hidráulico con válvula 4/3 de palanca": {
+"eu": "Zilindro hidraulikoa palankadun 4/3 balbularekin",
+"en": "Hydraulic cylinder with lever-operated 4/3 valve"
+},
+"Taller: puerta automática (solución)": {
+"eu": "Tailerra: ate automatikoa (soluzioa)",
+"en": "Workshop: automatic door (solution)"
+},
+"Puerta del taller: inversor de giro con finales de carrera y fotocélula": {
+"eu": "Tailerreko atea: biraketa-alderanzgailua ibilbide-amaierekin eta fotozelularekin",
+"en": "Workshop door: reversing starter with limit switches and photocell"
+},
+"Taller: cinta transportadora (solución)": {
+"eu": "Tailerra: garraio-zinta (soluzioa)",
+"en": "Workshop: conveyor belt (solution)"
+},
+"Cinta transportadora: marcha-paro y parada con sensor al final": {
+"eu": "Garraio-zinta: martxa-geldialdia eta geldialdia amaierako sentsorearekin",
+"en": "Conveyor belt: start-stop and stop with a sensor at the end"
+},
+"Taller: compresor y prensa (solución)": {
+"eu": "Tailerra: konpresorea eta prentsa (soluzioa)",
+"en": "Workshop: compressor and press (solution)"
+},
+"Compresor con presostato y prensa con mando a dos manos": {
+"eu": "Konpresorea presostatoarekin eta prentsa bi eskuko aginteaz",
+"en": "Compressor with pressure switch and press with two-hand control"
+},
+"Seguridad: parada de emergencia con relé USR10": {
+"eu": "Segurtasuna: larrialdi-geldialdia USR10 errelearekin",
+"en": "Safety: emergency stop with USR10 relay"
+},
+"Parada de emergencia de 2 canales con relé de seguridad USR10 y dos contactores": {
+"eu": "2 kanaleko larrialdi-geldialdia USR10 segurtasun-errelearekin eta bi kontaktorerekin",
+"en": "2-channel emergency stop with USR10 safety relay and two contactors"
+},
+"El archivo no es un ejercicio del simulador.": {
+"eu": "Fitxategia ez da simulagailuaren ariketa bat.",
+"en": "The file is not a simulator exercise."
+},
+"No hay esquema.": {
+"eu": "Ez dago eskemarik.",
+"en": "There is no diagram."
+},
+"En las gafas (Meta Quest 2 o Pico), abre el simulador en su navegador desde una dirección https propia (por ejemplo, la web del centro o GitHub Pages) y pulsa \"Gafas VR\". Dentro de la VR: gatillo para coger aparatos y unir bornes, botón de agarre para cancelar, joystick para acercar o alejar el armario, y el menú flotante bajo el armario para Montar, Probar, Comprobar y elegir color.": {
+"eu": "Betaurrekoetan (Meta Quest 2 edo Pico), ireki simulagailua haien nabigatzailean zure https helbide batetik (adibidez, ikastetxearen webgunea edo GitHub Pages) eta sakatu \"VR betaurrekoak\". VR barruan: katua aparatuak hartzeko eta bornak lotzeko, heltzeko botoia ezeztatzeko, joystick-a armairua hurbildu edo urruntzeko, eta armairuaren azpiko menu flotagarria Muntatu, Probatu, Egiaztatu eta kolorea aukeratzeko.",
+"en": "On the headset (Meta Quest 2 or Pico), open the simulator in its browser from your own https address (for example, the school website or GitHub Pages) and press \"VR headset\". Inside VR: trigger to grab devices and join terminals, grip button to cancel, joystick to move the cabinet closer or further, and the floating menu below the cabinet to Assemble, Test, Check and choose a colour."
+},
+"No se ha podido entrar en VR:": {
+"eu": "Ezin izan da VRn sartu:",
+"en": "Could not enter VR:"
+},
+"Este navegador no puede abrir la realidad virtual aquí.": {
+"eu": "Nabigatzaile honek ezin du errealitate birtuala hemen ireki.",
+"en": "This browser cannot open virtual reality here."
+},
+"Ocurre en ordenadores sin gafas conectadas y cuando el simulador está incrustado en otra página, como la vista previa de Claude.": {
+"eu": "Betaurrekorik konektatu gabeko ordenagailuetan gertatzen da, eta simulagailua beste orri batean txertatuta dagoenean, Clauderen aurrebistan bezala.",
+"en": "It happens on computers without a headset connected and when the simulator is embedded in another page, like the Claude preview."
+},
+"Modo profesor": {
+"eu": "Irakasle modua",
+"en": "Teacher mode"
+},
+"Contraseña": {
+"eu": "Pasahitza",
+"en": "Password"
+},
+"Si es la primera vez, la contraseña es": {
+"eu": "Lehen aldia bada, pasahitza hau da:",
+"en": "If this is the first time, the password is"
+},
+"profesor": {
+"eu": "profesor",
+"en": "profesor"
+},
+". Cámbiala después.": {
+"eu": ". Aldatu gero.",
+"en": ". Change it afterwards."
+},
+"Contraseña incorrecta.": {
+"eu": "Pasahitz okerra.",
+"en": "Wrong password."
+},
+"Permitir a los alumnos ver la ayuda (qué cables están mal)": {
+"eu": "Utzi ikasleei laguntza ikusten (zein kable dauden gaizki)",
+"en": "Let students see the help (which cables are wrong)"
+},
+"Decir al alumno cuántas diferencias hay al comprobar": {
+"eu": "Esan ikasleari zenbat desberdintasun dauden egiaztatzean",
+"en": "Tell the student how many differences there are when checking"
+},
+"Bloquear la edición del esquema para los alumnos": {
+"eu": "Blokeatu eskemaren edizioa ikasleentzat",
+"en": "Lock diagram editing for students"
+},
+"Título del ejercicio": {
+"eu": "Ariketaren izenburua",
+"en": "Exercise title"
+},
+"Nueva contraseña (opcional)": {
+"eu": "Pasahitz berria (aukerakoa)",
+"en": "New password (optional)"
+},
+"Prepara el esquema, guarda el ejercicio y repártelo. Al abrirlo, los alumnos tendrán estos ajustes. Mientras el modo profesor está activo, la ayuda siempre está disponible.": {
+"eu": "Prestatu eskema, gorde ariketa eta banatu. Irekitzean, ikasleek ezarpen hauek izango dituzte. Irakasle modua aktibo dagoen bitartean, laguntza beti dago eskuragarri.",
+"en": "Prepare the diagram, save the exercise and hand it out. When they open it, students will get these settings. While teacher mode is on, help is always available."
+},
+"Salir del modo profesor": {
+"eu": "Irten irakasle modutik",
+"en": "Leave teacher mode"
+},
+"Guardar ajustes": {
+"eu": "Gorde ezarpenak",
+"en": "Save settings"
+},
+"Contraseña cambiada.": {
+"eu": "Pasahitza aldatu da.",
+"en": "Password changed."
+},
+"Guardar ejercicio": {
+"eu": "Gorde ariketa",
+"en": "Save exercise"
+},
+"Se ha intentado descargar": {
+"eu": "Deskargatzen saiatu da:",
+"en": "We tried to download"
+},
+". Si tu navegador no ha descargado nada, copia este texto y pégalo en un archivo de texto con extensión": {
+"eu": ". Zure nabigatzaileak ezer deskargatu ez badu, kopiatu testu hau eta itsatsi luzapen hau duen testu-fitxategi batean:",
+"en": ". If your browser has not downloaded anything, copy this text and paste it into a text file with the extension"
+},
+"Si tu navegador no ha descargado nada, copia este texto y pégalo en un archivo de texto con extensión": {
+"eu": "Zure nabigatzaileak ezer deskargatu ez badu, kopiatu testu hau eta itsatsi luzapen hau duen testu-fitxategi batean:",
+"en": "If your browser has not downloaded anything, copy this text and paste it into a text file with the extension"
+},
+"El archivo incluye el esquema, el montaje 3D y los ajustes del profesor. Sirve tanto para repartir el ejercicio como para entregar el trabajo del alumno.": {
+"eu": "Fitxategiak eskema, 3D muntaketa eta irakaslearen ezarpenak ditu. Ariketa banatzeko zein ikaslearen lana entregatzeko balio du.",
+"en": "The file includes the diagram, the 3D assembly and the teacher settings. Use it both to hand out the exercise and to submit the student's work."
+},
+"Abrir ejercicio": {
+"eu": "Ireki ariketa",
+"en": "Open exercise"
+},
+"Elige un archivo": {
+"eu": "Aukeratu fitxategi bat",
+"en": "Choose a file"
+},
+"o pega aquí su contenido.": {
+"eu": "edo itsatsi hemen haren edukia.",
+"en": "or paste its content here."
+},
+"Elegir archivo…": {
+"eu": "Aukeratu fitxategia…",
+"en": "Choose file…"
+},
+"Abrir texto pegado": {
+"eu": "Ireki itsatsitako testua",
+"en": "Open pasted text"
+},
+"No se ha podido abrir:": {
+"eu": "Ezin izan da ireki:",
+"en": "Could not open:"
+},
+"Ejercicio abierto.": {
+"eu": "Ariketa irekita.",
+"en": "Exercise opened."
+},
+"Solo el profesor puede crear un esquema nuevo.": {
+"eu": "Irakasleak bakarrik sor dezake eskema berri bat.",
+"en": "Only the teacher can create a new diagram."
+},
+"Empieza con un esquema en blanco o con un ejemplo.": {
+"eu": "Hasi eskema huts batekin edo adibide batekin.",
+"en": "Start with a blank diagram or with an example."
+},
+"Esquema en blanco": {
+"eu": "Eskema hutsa",
+"en": "Blank diagram"
+},
+"No hay esquema con el que comparar.": {
+"eu": "Ez dago alderatzeko eskemarik.",
+"en": "There is no diagram to compare with."
+},
+"Dibuja o abre un esquema en la pestaña 1.": {
+"eu": "Marraztu edo ireki eskema bat 1. fitxan.",
+"en": "Draw or open a diagram in tab 1."
+},
+"El esquema tiene errores.": {
+"eu": "Eskemak akatsak ditu.",
+"en": "The diagram has errors."
+},
+"Correcto.": {
+"eu": "Zuzena.",
+"en": "Correct."
+},
+"El montaje coincide con el esquema.": {
+"eu": "Muntaketa eskemarekin bat dator.",
+"en": "The assembly matches the diagram."
+},
+"El montaje no coincide con el esquema.": {
+"eu": "Muntaketa ez dator bat eskemarekin.",
+"en": "The assembly does not match the diagram."
+},
+"{0} diferencias.": {
+"eu": "{0} desberdintasun.",
+"en": "{0} differences."
+},
+"{0} diferencia.": {
+"eu": "{0} desberdintasun.",
+"en": "{0} difference."
+},
+"Ver qué está mal": {
+"eu": "Ikusi zer dagoen gaizki",
+"en": "See what is wrong"
+},
+"Revisa tu cableado.": {
+"eu": "Berrikusi zure kableatua.",
+"en": "Check your wiring."
+},
+"Se borrarán todos los cables del montaje 3D. Los aparatos se quedan donde están.": {
+"eu": "3D muntaketako kable guztiak ezabatuko dira. Aparatuak dauden lekuan geratuko dira.",
+"en": "All cables of the 3D assembly will be deleted. The devices stay where they are."
+},
+"Quitar cables": {
+"eu": "Kendu kableak",
+"en": "Remove cables"
+},
+"Cancelar": {
+"eu": "Utzi",
+"en": "Cancel"
+},
+"Copiar": {
+"eu": "Kopiatu",
+"en": "Copy"
+},
+"Copiado.": {
+"eu": "Kopiatuta.",
+"en": "Copied."
+},
+"Cerrar": {
+"eu": "Itxi",
+"en": "Close"
+},
+"Entrar": {
+"eu": "Sartu",
+"en": "Enter"
+},
+"Función": {
+"eu": "Funtzioa",
+"en": "Function"
+},
+"TON · retardo a la conexión": {
+"eu": "TON · konexio-atzerapena",
+"en": "TON · on-delay"
+},
+"TOFF · retardo a la desconexión": {
+"eu": "TOFF · deskonexio-atzerapena",
+"en": "TOFF · off-delay"
+},
+"TON/TOFF · retardo a ambas": {
+"eu": "TON/TOFF · biak atzeratuta",
+"en": "TON/TOFF · on and off delay"
+},
+"Configuración [C]": {
+"eu": "Konfigurazioa [C]",
+"en": "Configuration [C]"
+},
+"Rearme [r]": {
+"eu": "Berrarmatzea [r]",
+"en": "Reset [r]"
+},
+"Retardo [d]": {
+"eu": "Atzerapena [d]",
+"en": "Delay [d]"
+},
+"Tiempo (s)": {
+"eu": "Denbora (s)",
+"en": "Time (s)"
+},
+"C.01 · contactos equivalentes (2 NC / OSSD)": {
+"eu": "C.01 · kontaktu baliokideak (2 NC / OSSD)",
+"en": "C.01 · equivalent contacts (2 NC / OSSD)"
+},
+"C.02 · contactos antivalentes (NA + NC)": {
+"eu": "C.02 · kontaktu antibaliokideak (NO + NC)",
+"en": "C.02 · antivalent contacts (NO + NC)"
+},
+"C.03 · alfombra / borde sensible": {
+"eu": "C.03 · alfonbra / ertz sentikorra",
+"en": "C.03 · safety mat / sensitive edge"
+},
+"C.04 · mando bimanual": {
+"eu": "C.04 · bi eskuko agintea",
+"en": "C.04 · two-hand control"
+},
+"r.01 · manual (X1, al soltar el pulsador)": {
+"eu": "r.01 · eskuzkoa (X1, sakagailua askatzean)",
+"en": "r.01 · manual (X1, on releasing the button)"
+},
+"r.02 · automático": {
+"eu": "r.02 · automatikoa",
+"en": "r.02 · automatic"
+},
+"d.-- · sin retardo": {
+"eu": "d.-- · atzerapenik gabe",
+"en": "d.-- · no delay"
+},
+"d.01 · retardo a la desconexión": {
+"eu": "d.01 · deskonexio-atzerapena",
+"en": "d.01 · off-delay"
+},
+"d.02 · retardo a la conexión": {
+"eu": "d.02 · konexio-atzerapena",
+"en": "d.02 · on-delay"
+},
+"d.03 · desvío de tiempo": {
+"eu": "d.03 · denbora-desbideraketa",
+"en": "d.03 · time bypass"
+},
+"d.04 · reinicio de tiempo": {
+"eu": "d.04 · denbora-berrabiaraztea",
+"en": "d.04 · time restart"
+},
+"Pulsador y muelle": {
+"eu": "Sakagailua eta malgukia",
+"en": "Push button and spring"
+},
+"Palanca con enclavamiento": {
+"eu": "Palanka blokeoarekin",
+"en": "Lever with detent"
+},
+"Rodillo (final de carrera)": {
+"eu": "Arrabola (ibilbide-amaiera)",
+"en": "Roller (limit switch)"
+},
+"Pilotaje neumático y muelle": {
+"eu": "Pilotatze pneumatikoa eta malgukia",
+"en": "Pneumatic pilot and spring"
+},
+"Solenoide y muelle": {
+"eu": "Solenoidea eta malgukia",
+"en": "Solenoid and spring"
+},
+"Biestable por pilotaje": {
+"eu": "Egonkortasun bikoitza pilotatzez",
+"en": "Bistable, pilot operated"
+},
+"Biestable por solenoides": {
+"eu": "Egonkortasun bikoitza solenoideez",
+"en": "Bistable, solenoid operated"
+},
+"Taller: puerta abierta (arriba)": {
+"eu": "Tailerra: atea irekita (goian)",
+"en": "Workshop: door open (top)"
+},
+"Taller: puerta cerrada (abajo)": {
+"eu": "Tailerra: atea itxita (behean)",
+"en": "Workshop: door closed (bottom)"
+},
+"Taller: obstáculo bajo la puerta": {
+"eu": "Tailerra: oztopoa atearen azpian",
+"en": "Workshop: obstacle under the door"
+},
+"Taller: caja al principio de la cinta": {
+"eu": "Tailerra: kutxa zintaren hasieran",
+"en": "Workshop: box at the start of the belt"
+},
+"Taller: caja al final de la cinta": {
+"eu": "Tailerra: kutxa zintaren amaieran",
+"en": "Workshop: box at the end of the belt"
+},
+"Taller: calderín a presión máxima (8 bar)": {
+"eu": "Tailerra: depositua presio maximoan (8 bar)",
+"en": "Workshop: air tank at maximum pressure (8 bar)"
+},
+"puerta arriba": {
+"eu": "atea goian",
+"en": "door up"
+},
+"puerta abajo": {
+"eu": "atea behean",
+"en": "door down"
+},
+"obstáculo": {
+"eu": "oztopoa",
+"en": "obstacle"
+},
+"caja inicio": {
+"eu": "kutxa hasieran",
+"en": "box at start"
+},
+"caja final": {
+"eu": "kutxa amaieran",
+"en": "box at end"
+},
+"puerta abierta": {
+"eu": "atea irekita",
+"en": "door open"
+},
+"puerta cerrada": {
+"eu": "atea itxita",
+"en": "door closed"
+},
+"obstáculo bajo la puerta": {
+"eu": "oztopoa atearen azpian",
+"en": "obstacle under the door"
+},
+"caja al principio de la cinta": {
+"eu": "kutxa zintaren hasieran",
+"en": "box at the start of the belt"
+},
+"caja al final de la cinta": {
+"eu": "kutxa zintaren amaieran",
+"en": "box at the end of the belt"
+},
+"calderín a presión máxima (8 bar)": {
+"eu": "depositua presio maximoan (8 bar)",
+"en": "air tank at maximum pressure (8 bar)"
+},
+"Lo acciona": {
+"eu": "Eragilea",
+"en": "Operated by"
+},
+"Cilindro {0} fuera (+)": {
+"eu": "{0} zilindroa kanpoan (+)",
+"en": "Cylinder {0} out (+)"
+},
+"Cilindro {0} dentro (−)": {
+"eu": "{0} zilindroa barruan (−)",
+"en": "Cylinder {0} in (−)"
+},
+"(sin asignar)": {
+"eu": "(esleitu gabe)",
+"en": "(not assigned)"
+},
+"Red de alimentación": {
+"eu": "Elikatze-sarea",
+"en": "Mains supply"
+},
+"Línea de alimentación": {
+"eu": "Elikatze-linea",
+"en": "Supply line"
+},
+"Fuente de alimentación 24 V DC": {
+"eu": "24 V DC elikatze-iturria",
+"en": "24 V DC power supply"
+},
+"Fuente 24 V DC": {
+"eu": "24 V DC iturria",
+"en": "24 V DC supply"
+},
+"Transformador 230/24 V AC": {
+"eu": "230/24 V AC transformadorea",
+"en": "230/24 V AC transformer"
+},
+"Transformador 230/24 V": {
+"eu": "230/24 V transformadorea",
+"en": "230/24 V transformer"
+},
+"Magnetotérmico bipolar 2P": {
+"eu": "2P etengailu magnetotermiko bipolarra",
+"en": "2-pole circuit breaker 2P"
+},
+"Magnetotérmico tripolar 3P": {
+"eu": "3P etengailu magnetotermiko tripolarra",
+"en": "3-pole circuit breaker 3P"
+},
+"Magnetotérmico 2P": {
+"eu": "2P magnetotermikoa",
+"en": "Circuit breaker 2P"
+},
+"Magnetotérmico 3P": {
+"eu": "3P magnetotermikoa",
+"en": "Circuit breaker 3P"
+},
+"Guardamotor 3P": {
+"eu": "3P motor-babeslea",
+"en": "Motor protection switch 3P"
+},
+"Diferencial 2P (30 mA)": {
+"eu": "2P diferentziala (30 mA)",
+"en": "RCD 2P (30 mA)"
+},
+"Diferencial 4P (30 mA)": {
+"eu": "4P diferentziala (30 mA)",
+"en": "RCD 4P (30 mA)"
+},
+"Diferencial 2P": {
+"eu": "2P diferentziala",
+"en": "RCD 2P"
+},
+"Diferencial 4P": {
+"eu": "4P diferentziala",
+"en": "RCD 4P"
+},
+"Bornero (12 bornes)": {
+"eu": "Borna-multzoa (12 borna)",
+"en": "Terminal strip (12 terminals)"
+},
+"Bornero": {
+"eu": "Borna-multzoa",
+"en": "Terminal strip"
+},
+"Borne de bornero": {
+"eu": "Borna-multzoko borna",
+"en": "Terminal strip terminal"
+},
+"Borne de conexión": {
+"eu": "Konexio-borna",
+"en": "Connection terminal"
+},
+"Número de borne": {
+"eu": "Borna-zenbakia",
+"en": "Terminal number"
+},
+"Número de borne {0}": {
+"eu": "{0} borna-zenbakia",
+"en": "Terminal number {0}"
+},
+"Pulsador NA": {
+"eu": "NO sakagailua",
+"en": "NO push button"
+},
+"Pulsador NC": {
+"eu": "NC sakagailua",
+"en": "NC push button"
+},
+"Selector 2 posiciones": {
+"eu": "2 posizioko hautagailua",
+"en": "2-position selector switch"
+},
+"Selector 2 pos.": {
+"eu": "2 pos. hautagailua",
+"en": "2-pos. selector"
+},
+"Final de carrera eléctrico": {
+"eu": "Ibilbide-amaiera elektrikoa",
+"en": "Electrical limit switch"
+},
+"Final de carrera NA": {
+"eu": "NO ibilbide-amaiera",
+"en": "NO limit switch"
+},
+"Final de carrera NC": {
+"eu": "NC ibilbide-amaiera",
+"en": "NC limit switch"
+},
+"Contactor": {
+"eu": "Kontaktorea",
+"en": "Contactor"
+},
+"Bobina contactor": {
+"eu": "Kontaktorearen bobina",
+"en": "Contactor coil"
+},
+"Contactos principales": {
+"eu": "Kontaktu nagusiak",
+"en": "Main contacts"
+},
+"Contacto auxiliar NA": {
+"eu": "NO kontaktu laguntzailea",
+"en": "NO auxiliary contact"
+},
+"Contacto auxiliar NC": {
+"eu": "NC kontaktu laguntzailea",
+"en": "NC auxiliary contact"
+},
+"Auxiliar NA 13-14": {
+"eu": "NO laguntzailea 13-14",
+"en": "Auxiliary NO 13-14"
+},
+"Auxiliar NC 21-22": {
+"eu": "NC laguntzailea 21-22",
+"en": "Auxiliary NC 21-22"
+},
+"Bloque aux. NA 53-54": {
+"eu": "Bloke lag. NO 53-54",
+"en": "Aux. block NO 53-54"
+},
+"Bloque aux. NC 61-62": {
+"eu": "Bloke lag. NC 61-62",
+"en": "Aux. block NC 61-62"
+},
+"13-14 (contactor)": {
+"eu": "13-14 (kontaktorea)",
+"en": "13-14 (contactor)"
+},
+"21-22 (contactor)": {
+"eu": "21-22 (kontaktorea)",
+"en": "21-22 (contactor)"
+},
+"53-54 (bloque auxiliar frontal)": {
+"eu": "53-54 (aurreko bloke laguntzailea)",
+"en": "53-54 (front auxiliary block)"
+},
+"83-84 (bloque auxiliar frontal)": {
+"eu": "83-84 (aurreko bloke laguntzailea)",
+"en": "83-84 (front auxiliary block)"
+},
+"61-62 (bloque auxiliar frontal)": {
+"eu": "61-62 (aurreko bloke laguntzailea)",
+"en": "61-62 (front auxiliary block)"
+},
+"71-72 (bloque auxiliar frontal)": {
+"eu": "71-72 (aurreko bloke laguntzailea)",
+"en": "71-72 (front auxiliary block)"
+},
+"Bornes": {
+"eu": "Bornak",
+"en": "Terminals"
+},
+"Bornes {0}": {
+"eu": "{0} bornak",
+"en": "Terminals {0}"
+},
+"Temporizador": {
+"eu": "Tenporizadorea",
+"en": "Timer"
+},
+"Bobina temporizador": {
+"eu": "Tenporizadorearen bobina",
+"en": "Timer coil"
+},
+"Bobina TON": {
+"eu": "TON bobina",
+"en": "TON coil"
+},
+"Bobina TOFF": {
+"eu": "TOFF bobina",
+"en": "TOFF coil"
+},
+"Bobina TON/TOFF": {
+"eu": "TON/TOFF bobina",
+"en": "TON/TOFF coil"
+},
+"Contacto temporizado NA": {
+"eu": "NO kontaktu tenporizatua",
+"en": "NO timed contact"
+},
+"Contacto temporizado NC": {
+"eu": "NC kontaktu tenporizatua",
+"en": "NC timed contact"
+},
+"Tipo de temporizador": {
+"eu": "Tenporizadore mota",
+"en": "Timer type"
+},
+"Relé térmico": {
+"eu": "Erele termikoa",
+"en": "Thermal overload relay"
+},
+"Relé térmico (potencia)": {
+"eu": "Erele termikoa (potentzia)",
+"en": "Thermal overload relay (power)"
+},
+"Térmico NC 95-96": {
+"eu": "NC termikoa 95-96",
+"en": "Overload NC 95-96"
+},
+"Térmico NA 97-98": {
+"eu": "NO termikoa 97-98",
+"en": "Overload NO 97-98"
+},
+"Relé de seguridad ABB Sentry USR10": {
+"eu": "ABB Sentry USR10 segurtasun-errelea",
+"en": "ABB Sentry USR10 safety relay"
+},
+"Relé de seguridad USR10": {
+"eu": "USR10 segurtasun-errelea",
+"en": "USR10 safety relay"
+},
+"Salida de seguridad NA": {
+"eu": "NO segurtasun-irteera",
+"en": "NO safety output"
+},
+"Salida NA 13-14": {
+"eu": "NO irteera 13-14",
+"en": "NO output 13-14"
+},
+"Salida NC 41-42": {
+"eu": "NC irteera 41-42",
+"en": "NC output 41-42"
+},
+"¡discrepancia!": {
+"eu": "desadostasuna!",
+"en": "discrepancy!"
+},
+"¡cortocircuito {0}!": {
+"eu": "{0} zirkuitulaburra!",
+"en": "short circuit {0}!"
+},
+"Seta de emergencia 2 canales": {
+"eu": "2 kanaleko larrialdi-perretxikoa",
+"en": "2-channel emergency stop button"
+},
+"Seta de emergencia, canal 1": {
+"eu": "Larrialdi-perretxikoa, 1. kanala",
+"en": "Emergency stop, channel 1"
+},
+"Seta de emergencia, canal 2": {
+"eu": "Larrialdi-perretxikoa, 2. kanala",
+"en": "Emergency stop, channel 2"
+},
+"Seta emergencia canal 1": {
+"eu": "Larrialdi-perretxikoa 1. kanala",
+"en": "E-stop channel 1"
+},
+"Seta emergencia canal 2": {
+"eu": "Larrialdi-perretxikoa 2. kanala",
+"en": "E-stop channel 2"
+},
+"Piloto de señalización": {
+"eu": "Seinaleztapen-argia",
+"en": "Indicator lamp"
+},
+"Piloto": {
+"eu": "Argi pilotua",
+"en": "Lamp"
+},
+"Sirena": {
+"eu": "Sirena",
+"en": "Siren"
+},
+"Motor trifásico (3 bornes)": {
+"eu": "Motor trifasikoa (3 borna)",
+"en": "Three-phase motor (3 terminals)"
+},
+"Motor trifásico de 6 bornes": {
+"eu": "6 bornako motor trifasikoa",
+"en": "Three-phase motor with 6 terminals"
+},
+"Motor trifásico": {
+"eu": "Motor trifasikoa",
+"en": "Three-phase motor"
+},
+"Motor de 6 bornes": {
+"eu": "6 bornako motorra",
+"en": "6-terminal motor"
+},
+"Motor 3~ (U V W)": {
+"eu": "3~ motorra (U V W)",
+"en": "3~ motor (U V W)"
+},
+"Motor 3~ de 6 bornes": {
+"eu": "6 bornako 3~ motorra",
+"en": "3~ motor with 6 terminals"
+},
+"triángulo": {
+"eu": "triangelua",
+"en": "delta"
+},
+"Sensor fotoeléctrico PNP": {
+"eu": "PNP sentsore fotoelektrikoa",
+"en": "PNP photoelectric sensor"
+},
+"Sensor inductivo PNP": {
+"eu": "PNP sentsore induktiboa",
+"en": "PNP inductive sensor"
+},
+"Sensor capacitivo PNP": {
+"eu": "PNP sentsore kapazitiboa",
+"en": "PNP capacitive sensor"
+},
+"Sensor fotoeléctrico": {
+"eu": "Sentsore fotoelektrikoa",
+"en": "Photoelectric sensor"
+},
+"Sensor inductivo": {
+"eu": "Sentsore induktiboa",
+"en": "Inductive sensor"
+},
+"Sensor capacitivo": {
+"eu": "Sentsore kapazitiboa",
+"en": "Capacitive sensor"
+},
+"Fotoeléctrico PNP": {
+"eu": "PNP fotoelektrikoa",
+"en": "Photoelectric PNP"
+},
+"Inductivo PNP": {
+"eu": "PNP induktiboa",
+"en": "Inductive PNP"
+},
+"Capacitivo PNP": {
+"eu": "PNP kapazitiboa",
+"en": "Capacitive PNP"
+},
+"Presostato": {
+"eu": "Presostatoa",
+"en": "Pressure switch"
+},
+"Presostato NC": {
+"eu": "NC presostatoa",
+"en": "NC pressure switch"
+},
+"Presostato NA": {
+"eu": "NO presostatoa",
+"en": "NO pressure switch"
+},
+"Fuente de aire comprimido": {
+"eu": "Aire konprimituaren iturria",
+"en": "Compressed air supply"
+},
+"Fuente de aire": {
+"eu": "Aire-iturria",
+"en": "Air supply"
+},
+"Válvula 3/2 NC": {
+"eu": "3/2 NC balbula",
+"en": "3/2 NC valve"
+},
+"Válvula 5/2": {
+"eu": "5/2 balbula",
+"en": "5/2 valve"
+},
+"Válvula 4/2": {
+"eu": "4/2 balbula",
+"en": "4/2 valve"
+},
+"Válvula 4/3": {
+"eu": "4/3 balbula",
+"en": "4/3 valve"
+},
+"Válvula 4/3 centro cerrado": {
+"eu": "4/3 balbula, erdigune itxia",
+"en": "4/3 valve, closed centre"
+},
+"Válvula selectora (O)": {
+"eu": "Balbula hautatzailea (EDO)",
+"en": "Shuttle valve (OR)"
+},
+"Válvula de simultaneidad (Y)": {
+"eu": "Aldiberekotasun-balbula (ETA)",
+"en": "Two-pressure valve (AND)"
+},
+"Selectora (O)": {
+"eu": "Hautatzailea (EDO)",
+"en": "Shuttle (OR)"
+},
+"Simultaneidad (Y)": {
+"eu": "Aldiberekotasuna (ETA)",
+"en": "Two-pressure (AND)"
+},
+"Regulador de caudal unidireccional": {
+"eu": "Norabide bakarreko emari-erregulagailua",
+"en": "One-way flow control valve"
+},
+"Regulador unidireccional": {
+"eu": "Norabide bakarreko erregulagailua",
+"en": "One-way flow control"
+},
+"Cilindro de simple efecto": {
+"eu": "Efektu bakuneko zilindroa",
+"en": "Single-acting cylinder"
+},
+"Cilindro de doble efecto": {
+"eu": "Efektu bikoitzeko zilindroa",
+"en": "Double-acting cylinder"
+},
+"Cilindro simple efecto": {
+"eu": "Efektu bakuneko zilindroa",
+"en": "Single-acting cylinder"
+},
+"Cilindro doble efecto": {
+"eu": "Efektu bikoitzeko zilindroa",
+"en": "Double-acting cylinder"
+},
+"Cilindro hidráulico doble efecto": {
+"eu": "Efektu bikoitzeko zilindro hidraulikoa",
+"en": "Double-acting hydraulic cylinder"
+},
+"Cilindro hidráulico": {
+"eu": "Zilindro hidraulikoa",
+"en": "Hydraulic cylinder"
+},
+"Grupo hidráulico": {
+"eu": "Talde hidraulikoa",
+"en": "Hydraulic power unit"
+},
+"{0} · grupo hidráulico": {
+"eu": "{0} · talde hidraulikoa",
+"en": "{0} · hydraulic power unit"
+},
+"Válvula antirretorno": {
+"eu": "Atzerakada-eragozteko balbula",
+"en": "Check valve"
+},
+"Antirretorno": {
+"eu": "Atzerakada-eragozlea",
+"en": "Check valve"
+},
+"Limitadora de presión": {
+"eu": "Presio-mugatzailea",
+"en": "Pressure relief valve"
+},
+"3/2 NC pulsador": {
+"eu": "3/2 NC sakagailua",
+"en": "3/2 NC push button"
+},
+"3/2 NC rodillo": {
+"eu": "3/2 NC arrabola",
+"en": "3/2 NC roller"
+},
+"3/2 NC pilotada": {
+"eu": "3/2 NC pilotatua",
+"en": "3/2 NC pilot operated"
+},
+"5/2 pilotada": {
+"eu": "5/2 pilotatua",
+"en": "5/2 pilot operated"
+},
+"5/2 biestable": {
+"eu": "5/2 egonkortasun bikoitzekoa",
+"en": "5/2 bistable"
+},
+"4/2 palanca": {
+"eu": "4/2 palanka",
+"en": "4/2 lever"
+},
+"4/3 palanca": {
+"eu": "4/3 palanka",
+"en": "4/3 lever"
+},
+"3/2 electroválvula": {
+"eu": "3/2 elektrobalbula",
+"en": "3/2 solenoid valve"
+},
+"5/2 electroválvula": {
+"eu": "5/2 elektrobalbula",
+"en": "5/2 solenoid valve"
+},
+"5/2 biestable eléctrica": {
+"eu": "5/2 egonkortasun bikoitzeko elektrikoa",
+"en": "5/2 bistable solenoid"
+},
+"4/3 electroválvula": {
+"eu": "4/3 elektrobalbula",
+"en": "4/3 solenoid valve"
+},
+"Bobina de electroválvula": {
+"eu": "Elektrobalbularen bobina",
+"en": "Solenoid valve coil"
+},
+"Bobina Y14": {
+"eu": "Y14 bobina",
+"en": "Coil Y14"
+},
+"Bobina Y12": {
+"eu": "Y12 bobina",
+"en": "Coil Y12"
+},
+"Bobina": {
+"eu": "Bobina",
+"en": "Coil"
+},
+"Y14 (lado 14 / a)": {
+"eu": "Y14 (14 aldea / a)",
+"en": "Y14 (side 14 / a)"
+},
+"Y12 (lado 12 / b)": {
+"eu": "Y12 (12 aldea / b)",
+"en": "Y12 (side 12 / b)"
+},
+"Elige la etiqueta de la electroválvula a la que pertenece.": {
+"eu": "Aukeratu zein elektrobalbularena den haren etiketa.",
+"en": "Choose the label of the solenoid valve it belongs to."
+},
+"Pertenece a:": {
+"eu": "Honena da:",
+"en": "Belongs to:"
+},
+"Alimentación": {
+"eu": "Elikadura",
+"en": "Supply"
+},
+"Protección": {
+"eu": "Babesa",
+"en": "Protection"
+},
+"Mando": {
+"eu": "Agintea",
+"en": "Control"
+},
+"Seguridad": {
+"eu": "Segurtasuna",
+"en": "Safety"
+},
+"Sensores": {
+"eu": "Sentsoreak",
+"en": "Sensors"
+},
+"Receptores": {
+"eu": "Hartzaileak",
+"en": "Loads"
+},
+"Neumática": {
+"eu": "Pneumatika",
+"en": "Pneumatics"
+},
+"Electroneumática": {
+"eu": "Elektropneumatika",
+"en": "Electropneumatics"
+},
+"Hidráulica": {
+"eu": "Hidraulika",
+"en": "Hydraulics"
+},
+"Color": {
+"eu": "Kolorea",
+"en": "Colour"
+},
+"marron": {
+"eu": "marroia",
+"en": "brown"
+},
+"negro": {
+"eu": "beltza",
+"en": "black"
+},
+"gris": {
+"eu": "grisa",
+"en": "grey"
+},
+"azul": {
+"eu": "urdina",
+"en": "blue"
+},
+"rojo": {
+"eu": "gorria",
+"en": "red"
+},
+"verde": {
+"eu": "berdea",
+"en": "green"
+},
+"amarillo": {
+"eu": "horia",
+"en": "yellow"
+},
+"blanco": {
+"eu": "zuria",
+"en": "white"
+},
+"verde-amarillo": {
+"eu": "berde-horia",
+"en": "green-yellow"
+},
+"Conductor": {
+"eu": "Eroalea",
+"en": "Conductor"
+},
+"Girar (R)": {
+"eu": "Biratu (R)",
+"en": "Rotate (R)"
+},
+"Borrar": {
+"eu": "Ezabatu",
+"en": "Delete"
+},
+"Etiqueta": {
+"eu": "Etiketa",
+"en": "Label"
+},
+"Conexión": {
+"eu": "Konexioa",
+"en": "Connection"
+},
+"Une dos bornes o vías. Puedes borrarla con Supr.": {
+"eu": "Bi borna edo bide lotzen ditu. Supr teklarekin ezaba dezakezu.",
+"en": "Joins two terminals or ports. You can delete it with Del."
+},
+"Aparatos del esquema": {
+"eu": "Eskemaren aparatuak",
+"en": "Diagram devices"
+},
+"Aún no hay símbolos. Empieza por la alimentación.": {
+"eu": "Oraindik ez dago ikurrik. Hasi elikadurarekin.",
+"en": "No symbols yet. Start with the power supply."
+},
+"Los símbolos con la misma etiqueta son el mismo aparato: la bobina KM1 y sus contactos KM1 se montan como un único contactor en 3D.": {
+"eu": "Etiketa bera duten ikurrak aparatu bera dira: KM1 bobina eta haren KM1 kontaktuak kontaktore bakar gisa muntatzen dira 3Dn.",
+"en": "Symbols with the same label are the same device: coil KM1 and its KM1 contacts are assembled as a single contactor in 3D."
+},
+"No se puede unir un borne eléctrico con una vía neumática o hidráulica, ni neumática con hidráulica.": {
+"eu": "Ezin da borna elektriko bat bide pneumatiko edo hidrauliko batekin lotu, ezta pneumatikoa hidraulikoarekin ere.",
+"en": "An electrical terminal cannot be joined to a pneumatic or hydraulic port, nor pneumatic to hydraulic."
+},
+"El esquema está bloqueado por el profesor.": {
+"eu": "Irakasleak eskema blokeatu du.",
+"en": "The diagram is locked by the teacher."
+},
+"El circuito oscila: revisa los enclavamientos.": {
+"eu": "Zirkuituak oszilatzen du: berrikusi blokeoak.",
+"en": "The circuit oscillates: check the interlocks."
+},
+"Escape de aire en {0}: la presión sale directa a escape.": {
+"eu": "Aire-ihesa {0}-n: presioa zuzenean irteten da ihesera.",
+"en": "Air leak at {0}: the pressure goes straight to exhaust."
+},
+"{0}: discrepancia entre canales. Abre los dos canales para poder rearmar.": {
+"eu": "{0}: kanalen arteko desadostasuna. Ireki bi kanalak berrarmatu ahal izateko.",
+"en": "{0}: discrepancy between channels. Open both channels to be able to reset."
+},
+"{0}: {1}, cortocircuito en {2}. Abre los dos canales para rearmar.": {
+"eu": "{0}: {1}, zirkuitulaburra {2}-n. Ireki bi kanalak berrarmatzeko.",
+"en": "{0}: {1}, short circuit on {2}. Open both channels to reset."
+},
+"{0}: el relé no está configurado. Prográmalo con sus botones.": {
+"eu": "{0}: errelea ez dago konfiguratuta. Programatu haren botoiekin.",
+"en": "{0}: the relay is not configured. Program it with its buttons."
+},
+"{0}: le falta una fase, el motor no arranca.": {
+"eu": "{0}: fase bat falta zaio, motorra ez da abiatzen.",
+"en": "{0}: a phase is missing, the motor does not start."
+},
+"{0}: los bornes U2, V2 y W2 están sin puentear: el motor no está conectado ni en estrella ni en triángulo.": {
+"eu": "{0}: U2, V2 eta W2 bornak zubirik gabe daude: motorra ez dago ez izarrean ez triangeluan konektatuta.",
+"en": "{0}: terminals U2, V2 and W2 are not bridged: the motor is connected neither in star nor in delta."
+},
+"{0}: los puentes de la placa de bornes no son ni estrella ni triángulo.": {
+"eu": "{0}: borna-plakako zubiak ez dira ez izarra ez triangelua.",
+"en": "{0}: the terminal board links are neither star nor delta."
+},
+"Hay un símbolo \"{0}\" sin etiqueta.": {
+"eu": "\"{0}\" ikur bat dago etiketarik gabe.",
+"en": "There is a \"{0}\" symbol without a label."
+},
+"La etiqueta {0} se usa para dos aparatos distintos ({1} y {2}).": {
+"eu": "{0} etiketa bi aparatu desberdinetarako erabiltzen da ({1} eta {2}).",
+"en": "Label {0} is used for two different devices ({1} and {2})."
+},
+"La bobina {0} no corresponde a ninguna electroválvula del esquema.": {
+"eu": "{0} bobina ez dagokio eskemako inongo elektrobalbulari.",
+"en": "Coil {0} does not belong to any solenoid valve in the diagram."
+},
+"{0} no tiene la bobina {1}: cambia su mando a solenoide.": {
+"eu": "{0}-k ez du {1} bobinarik: aldatu haren agintea solenoidera.",
+"en": "{0} has no coil {1}: change its actuation to solenoid."
+},
+"{0} no tiene el borne {1}.": {
+"eu": "{0}-k ez du {1} bornarik.",
+"en": "{0} has no terminal {1}."
+},
+"El borne {0} aparece en dos símbolos.": {
+"eu": "{0} borna bi ikurretan agertzen da.",
+"en": "Terminal {0} appears in two symbols."
+},
+"Cortocircuito": {
+"eu": "Zirkuitulaburra",
+"en": "Short circuit"
+},
+"Cortocircuito en {0}: se unen dos potenciales distintos.": {
+"eu": "Zirkuitulaburra {0}-n: bi potentzial desberdin lotzen dira.",
+"en": "Short circuit at {0}: two different potentials are joined."
+},
+"en {0}: se unen dos potenciales distintos.": {
+"eu": "{0}-n: bi potentzial desberdin lotzen dira.",
+"en": "at {0}: two different potentials are joined."
+},
+"Ninguna bobina activada": {
+"eu": "Ez dago bobina aktibaturik",
+"en": "No coil energised"
+},
+"Activados: {0}": {
+"eu": "Aktibatuta: {0}",
+"en": "Energised: {0}"
+},
+"{0} gira a derechas": {
+"eu": "{0} eskuinera biratzen ari da",
+"en": "{0} turns clockwise"
+},
+"{0} gira a izquierdas": {
+"eu": "{0} ezkerrera biratzen ari da",
+"en": "{0} turns anticlockwise"
+},
+"{0} gira a derechas (estrella)": {
+"eu": "{0} eskuinera biratzen ari da (izarra)",
+"en": "{0} turns clockwise (star)"
+},
+"{0} gira a izquierdas (estrella)": {
+"eu": "{0} ezkerrera biratzen ari da (izarra)",
+"en": "{0} turns anticlockwise (star)"
+},
+"{0} gira a derechas (triángulo)": {
+"eu": "{0} eskuinera biratzen ari da (triangelua)",
+"en": "{0} turns clockwise (delta)"
+},
+"{0} gira a izquierdas (triángulo)": {
+"eu": "{0} ezkerrera biratzen ari da (triangelua)",
+"en": "{0} turns anticlockwise (delta)"
+},
+"{0} símbolos · {1} conexiones": {
+"eu": "{0} ikur · {1} konexio",
+"en": "{0} symbols · {1} connections"
+},
+"Mantén el clic en pulsadores; clic en selectores, palancas, magnetotérmicos, diferenciales y térmicos para cambiarlos; clic en un sensor simula que detecta; clic en un regulador de caudal cambia su apertura.": {
+"eu": "Mantendu klik sakagailuetan; egin klik hautagailu, palanka, magnetotermiko, diferentzial eta termikoetan aldatzeko; sentsore batean klik eginez detektatzen duela simulatzen da; emari-erregulagailu batean klik eginez haren irekiera aldatzen da.",
+"en": "Hold the click on push buttons; click selectors, levers, circuit breakers, RCDs and overload relays to change them; clicking a sensor simulates a detection; clicking a flow control valve changes its opening."
+},
+"Haz clic para colocar el símbolo. Esc para cancelar.": {
+"eu": "Egin klik ikurra jartzeko. Esc ezeztatzeko.",
+"en": "Click to place the symbol. Esc to cancel."
+},
+"Haz clic en otro borne o vía para terminar. Clic en el fondo añade un codo. Esc cancela.": {
+"eu": "Egin klik beste borna edo bide batean amaitzeko. Hondoan klik eginez ukondo bat gehitzen da. Esc-k ezeztatzen du.",
+"en": "Click another terminal or port to finish. Clicking the background adds a bend. Esc cancels."
+},
+"Arrastra símbolos desde la izquierda. Clic en un borne o vía para empezar una conexión. R gira, Supr borra, Ctrl+C y Ctrl+V copian y pegan.": {
+"eu": "Arrastatu ikurrak ezkerretik. Egin klik borna edo bide batean konexio bat hasteko. R-k biratzen du, Supr-k ezabatzen du, Ctrl+C eta Ctrl+V kopiatu eta itsasten dute.",
+"en": "Drag symbols from the left. Click a terminal or port to start a connection. R rotates, Del deletes, Ctrl+C and Ctrl+V copy and paste."
+},
+"Revisa:": {
+"eu": "Berrikusi:",
+"en": "Check:"
+},
+"(y {0} más)": {
+"eu": "(eta beste {0})",
+"en": "(and {0} more)"
+},
+"Sentry USR10": {
+"eu": "Sentry USR10",
+"en": "Sentry USR10"
+},
+"ABB Sentry USR10": {
+"eu": "ABB Sentry USR10",
+"en": "ABB Sentry USR10"
+},
+"{0} copiado. Pulsa Ctrl+V para pegarlo.": {
+"eu": "{0} kopiatuta. Sakatu Ctrl+V itsasteko.",
+"en": "{0} copied. Press Ctrl+V to paste it."
+},
+"Fuente de alimentación ABB CP-E 24/5.0": {
+"eu": "ABB CP-E 24/5.0 elikatze-iturria",
+"en": "ABB CP-E 24/5.0 power supply"
+},
+"ARMARIO ELÉCTRICO": {
+"eu": "ARMAIRU ELEKTRIKOA",
+"en": "ELECTRICAL CABINET"
+},
+"PANEL DE NEUMÁTICA E HIDRÁULICA": {
+"eu": "PNEUMATIKA ETA HIDRAULIKA PANELA",
+"en": "PNEUMATICS AND HYDRAULICS PANEL"
+},
+"BANDEJA DE MATERIAL": {
+"eu": "MATERIAL-ERRETILUA",
+"en": "MATERIAL TRAY"
+},
+"ESQUEMA": {
+"eu": "ESKEMA",
+"en": "DIAGRAM"
+},
+"Bienvenido. Apunta con el mando y pulsa el gatillo.": {
+"eu": "Ongi etorri. Apuntatu agintearekin eta sakatu katua.",
+"en": "Welcome. Point with the controller and pull the trigger."
+},
+"Conexión cancelada.": {
+"eu": "Konexioa bertan behera utzi da.",
+"en": "Connection cancelled."
+},
+"Salir VR": {
+"eu": "Irten VRtik",
+"en": "Exit VR"
+},
+"Borrar cable": {
+"eu": "Ezabatu kablea",
+"en": "Delete cable"
+},
+"Borrar seleccionado": {
+"eu": "Ezabatu hautatua",
+"en": "Delete selected"
+},
+"{0} conexiones mal (en rojo), {1} que faltan (en naranja), {2} aparatos sin montar.": {
+"eu": "{0} konexio oker (gorriz), {1} falta direnak (laranjaz), {2} aparatu muntatu gabe.",
+"en": "{0} wrong connections (in red), {1} missing (in orange), {2} devices not assembled."
+},
+"Cortocircuito en {0}. Revisa el cableado.": {
+"eu": "Zirkuitulaburra {0}-n. Berrikusi kableatua.",
+"en": "Short circuit at {0}. Check the wiring."
+},
+"en {0}. Revisa el cableado.": {
+"eu": "{0}-n. Berrikusi kableatua.",
+"en": "at {0}. Check the wiring."
+},
+"Borne {0}: elige el otro extremo": {
+"eu": "{0} borna: aukeratu beste muturra",
+"en": "Terminal {0}: choose the other end"
+},
+"Un cable eléctrico solo puede ir a bornes eléctricos.": {
+"eu": "Kable elektriko bat born elektrikoetara bakarrik joan daiteke.",
+"en": "An electrical cable can only go to electrical terminals."
+},
+"No se puede unir un tubo neumático con uno hidráulico.": {
+"eu": "Ezin da hodi pneumatiko bat hidrauliko batekin lotu.",
+"en": "A pneumatic tube cannot be joined to a hydraulic one."
+},
+"Ese borne ya tiene dos cables: no caben más.": {
+"eu": "Borna horrek bi kable ditu jada: ez da gehiago sartzen.",
+"en": "That terminal already has two cables: no more fit."
+},
+"Esa vía ya tiene tres tubos (con una T): no caben más.": {
+"eu": "Bide horrek hiru hodi ditu jada (T batekin): ez da gehiago sartzen.",
+"en": "That port already has three tubes (with a T): no more fit."
+},
+"Esos dos puntos ya están unidos.": {
+"eu": "Bi puntu horiek lotuta daude jada.",
+"en": "Those two points are already joined."
+},
+"{0}: el relé no tiene tensión. Aliméntalo entre A1 y A2 para poder programarlo.": {
+"eu": "{0}: erreleak ez du tentsiorik. Elikatu A1 eta A2 artean programatu ahal izateko.",
+"en": "{0}: the relay has no power. Supply it between A1 and A2 to be able to program it."
+},
+"Bloque auxiliar de {0}": {
+"eu": "{0}-ren bloke laguntzailea",
+"en": "Auxiliary block of {0}"
+},
+"Bloque temporizador {0}": {
+"eu": "{0} tenporizadore-blokea",
+"en": "Timer block {0}"
+},
+"{0} · aux": {
+"eu": "{0} · lag.",
+"en": "{0} · aux"
+},
+"{0} ({1}): colócalo sobre un carril DIN del armario": {
+"eu": "{0} ({1}): jarri armairuko DIN errail baten gainean",
+"en": "{0} ({1}): place it on a DIN rail in the cabinet"
+},
+"{0} ({1}): colócalo dentro del armario": {
+"eu": "{0} ({1}): jarri armairuaren barruan",
+"en": "{0} ({1}): place it inside the cabinet"
+},
+"{0} ({1}): colócalo en el panel de neumática e hidráulica": {
+"eu": "{0} ({1}): jarri pneumatika eta hidraulika panelean",
+"en": "{0} ({1}): place it on the pneumatics and hydraulics panel"
+},
+"{0} ({1}): encájalo en la parte frontal de un contactor": {
+"eu": "{0} ({1}): txertatu kontaktore baten aurrealdean",
+"en": "{0} ({1}): clip it onto the front of a contactor"
+},
+"{0} ({1}): colócalo en su sitio": {
+"eu": "{0} ({1}): jarri bere lekuan",
+"en": "{0} ({1}): put it in its place"
+},
+"{0}: colócalo sobre un carril DIN del armario": {
+"eu": "{0}: jarri armairuko DIN errail baten gainean",
+"en": "{0}: place it on a DIN rail in the cabinet"
+},
+"{0}: colócalo dentro del armario": {
+"eu": "{0}: jarri armairuaren barruan",
+"en": "{0}: place it inside the cabinet"
+},
+"{0}: colócalo en el panel de neumática e hidráulica": {
+"eu": "{0}: jarri pneumatika eta hidraulika panelean",
+"en": "{0}: place it on the pneumatics and hydraulics panel"
+},
+"{0}: encájalo en la parte frontal de un contactor": {
+"eu": "{0}: txertatu kontaktore baten aurrealdean",
+"en": "{0}: clip it onto the front of a contactor"
+},
+"{0} va montado sobre {1}, pero en el esquema su bobina no está en paralelo con la de {2}. Usa un temporizador independiente o móntalo en otro contactor.": {
+"eu": "{0} {1}-ren gainean muntatuta dago, baina eskeman haren bobina ez dago {2}-renarekin paraleloan. Erabili tenporizadore independente bat edo muntatu beste kontaktore batean.",
+"en": "{0} is mounted on {1}, but in the diagram its coil is not in parallel with that of {2}. Use a standalone timer or mount it on another contactor."
+},
+"Conexiones mal hechas ({0})": {
+"eu": "Gaizki egindako konexioak ({0})",
+"en": "Wrong connections ({0})"
+},
+"Quitar": {
+"eu": "Kendu",
+"en": "Remove"
+},
+"Conexiones que faltan ({0})": {
+"eu": "Falta diren konexioak ({0})",
+"en": "Missing connections ({0})"
+},
+"Basta con unir cualquier punto que esté al mismo potencial o presión.": {
+"eu": "Nahikoa da potentzial edo presio bereko edozein puntu lotzea.",
+"en": "It is enough to join any point at the same potential or pressure."
+},
+"Aparatos sin montar ({0})": {
+"eu": "Muntatu gabeko aparatuak ({0})",
+"en": "Devices not assembled ({0})"
+},
+"Relés de seguridad mal programados ({0})": {
+"eu": "Gaizki programatutako segurtasun-erreleak ({0})",
+"en": "Wrongly programmed safety relays ({0})"
+},
+"Se programa en modo Probar con sus dos botones (▲ cambia, SEL corto pasa, SEL largo guarda).": {
+"eu": "Probatu moduan programatzen da bere bi botoiekin (▲ aldatzen du, SEL laburrak aurrera egiten du, SEL luzeak gordetzen du).",
+"en": "It is programmed in Test mode with its two buttons (▲ changes, short SEL moves on, long SEL saves)."
+},
+"No hay diferencias con el esquema.": {
+"eu": "Ez dago desberdintasunik eskemarekin.",
+"en": "There are no differences with the diagram."
+},
+"Bloque aux. frontal": {
+"eu": "Aurreko bloke lag.",
+"en": "Front aux. block"
+},
+"Temporizador frontal": {
+"eu": "Aurreko tenporizadorea",
+"en": "Front timer"
+},
+"Temporizador independiente": {
+"eu": "Tenporizadore independentea",
+"en": "Standalone timer"
+},
+"Independiente (carril)": {
+"eu": "Independentea (errail)",
+"en": "Standalone (rail)"
+},
+"Bloque sobre contactor": {
+"eu": "Blokea kontaktorearen gainean",
+"en": "Block on contactor"
+},
+"sin montar": {
+"eu": "muntatu gabe",
+"en": "not assembled"
+},
+"montado": {
+"eu": "muntatuta",
+"en": "assembled"
+},
+"{0} cables": {
+"eu": "{0} kable",
+"en": "{0} cables"
+},
+"{0} tubos de aire": {
+"eu": "{0} aire-hodi",
+"en": "{0} air tubes"
+},
+"{0} latiguillos": {
+"eu": "{0} latiguillo",
+"en": "{0} hoses"
+},
+"Guardado: quita y da tensión": {
+"eu": "Gordeta: kendu eta eman tentsioa",
+"en": "Saved: switch power off and on"
+},
+"Sin configurar: prográmalo en modo Probar (▲ cambia, SEL pasa, SEL largo guarda)": {
+"eu": "Konfiguratu gabe: programatu Probatu moduan (▲ aldatzen du, SEL aurrera, SEL luzeak gordetzen du)",
+"en": "Not configured: program it in Test mode (▲ changes, SEL moves on, long SEL saves)"
+},
+"Programado: {0}": {
+"eu": "Programatuta: {0}",
+"en": "Programmed: {0}"
+},
+"Valores de fábrica": {
+"eu": "Fabrikako balioak",
+"en": "Factory settings"
+},
+"Equivale a mantener los dos botones 5 s": {
+"eu": "Bi botoiak 5 s sakatuta edukitzearen baliokidea",
+"en": "Same as holding both buttons for 5 s"
+},
+"Dibuja primero el esquema: sus aparatos aparecerán aquí.": {
+"eu": "Marraztu lehenik eskema: haren aparatuak hemen agertuko dira.",
+"en": "Draw the diagram first: its devices will appear here."
+},
+"{0}: valores de fábrica. La pantalla vuelve a P.01 parpadeando.": {
+"eu": "{0}: fabrikako balioak. Pantailak P.01 erakusten du berriro keinuka.",
+"en": "{0}: factory settings. The display goes back to a blinking P.01."
+},
+"{0}: arrastra el bloque hasta la parte frontal de un contactor. Su bobina será la del contactor.": {
+"eu": "{0}: arrastatu blokea kontaktore baten aurrealderaino. Haren bobina kontaktorearena izango da.",
+"en": "{0}: drag the block onto the front of a contactor. Its coil will be the contactor's."
+},
+"{0}: colócalo en un carril y cablea su bobina A1-A2.": {
+"eu": "{0}: jarri errail batean eta kableatu haren A1-A2 bobina.",
+"en": "{0}: place it on a rail and wire its A1-A2 coil."
+},
+"No se ha podido cargar el motor 3D.": {
+"eu": "Ezin izan da 3D motorra kargatu.",
+"en": "The 3D engine could not be loaded."
+},
+"modo": {
+"eu": "modua",
+"en": "mode"
+},
+"config.": {
+"eu": "konfig.",
+"en": "config."
+},
+"rearme": {
+"eu": "berrarm.",
+"en": "reset"
+},
+"retardo": {
+"eu": "atzerapena",
+"en": "delay"
+},
+"tiempo (s)": {
+"eu": "denbora (s)",
+"en": "time (s)"
+},
+"contraseña": {
+"eu": "pasahitza",
+"en": "password"
+},
+"guardar: SEL largo": {
+"eu": "gorde: SEL luzea",
+"en": "save: long SEL"
+},
+"Configuración guardada. Quita y vuelve a dar tensión (A1-A2) para que el relé la use.": {
+"eu": "Konfigurazioa gorde da. Kendu eta eman berriro tentsioa (A1-A2) erreleak erabil dezan.",
+"en": "Configuration saved. Switch the power (A1-A2) off and on again so that the relay uses it."
+},
+"El relé ya está configurado. Para cambiarlo hay que volver a los valores de fábrica (los dos botones 5 s).": {
+"eu": "Errelea konfiguratuta dago jada. Aldatzeko fabrikako balioetara itzuli behar da (bi botoiak 5 s).",
+"en": "The relay is already configured. To change it, restore the factory settings (both buttons for 5 s)."
+},
+"{0} está guardado pero falta quitar y volver a dar tensión. El esquema pide {1}: {2}.": {
+"eu": "{0} gordeta dago, baina tentsioa kendu eta berriro eman behar zaio. Eskemak {1} eskatzen du: {2}.",
+"en": "{0} is saved but the power still has to be switched off and on. The diagram asks for {1}: {2}."
+},
+"{0} no está configurado. El esquema pide {1}: {2}.": {
+"eu": "{0} ez dago konfiguratuta. Eskemak {1} eskatzen du: {2}.",
+"en": "{0} is not configured. The diagram asks for {1}: {2}."
+},
+"{0} está programado con {1}. El esquema pide {2}: {3}.": {
+"eu": "{0} {1}-rekin programatuta dago. Eskemak {2} eskatzen du: {3}.",
+"en": "{0} is programmed with {1}. The diagram asks for {2}: {3}."
+},
+"{0} en vez de {1}": {
+"eu": "{0}, {1} beharrean",
+"en": "{0} instead of {1}"
+},
+"Cuadro eléctrico": {
+"eu": "Koadro elektrikoa",
+"en": "Electrical panel"
+},
+"Mando a dos manos": {
+"eu": "Bi eskuko agintea",
+"en": "Two-hand control"
+},
+"Prensa neumática": {
+"eu": "Prentsa pneumatikoa",
+"en": "Pneumatic press"
+},
+"Compresor": {
+"eu": "Konpresorea",
+"en": "Compressor"
+},
+"Botonera": {
+"eu": "Botoi-kutxa",
+"en": "Push-button station"
+},
+"B1 emisor": {
+"eu": "B1 igorlea",
+"en": "B1 emitter"
+},
+"B inicio": {
+"eu": "B hasiera",
+"en": "B start"
+},
+"B final": {
+"eu": "B amaiera",
+"en": "B end"
+},
+"motor ?": {
+"eu": "motorra ?",
+"en": "motor ?"
+},
+"cilindro ?": {
+"eu": "zilindroa ?",
+"en": "cylinder ?"
+},
+"conectado": {
+"eu": "konektatuta",
+"en": "connected"
+},
+"rearmado": {
+"eu": "berrarmatuta",
+"en": "reset"
+},
+"centro": {
+"eu": "erdia",
+"en": "centre"
+},
+"parada": {
+"eu": "geldirik",
+"en": "stopped"
+},
+"bar": {
+"eu": "bar",
+"en": "bar"
+},
+"El motor sigue subiendo con la puerta arriba del todo: el final de carrera de puerta abierta no lo para.": {
+"eu": "Motorrak igotzen jarraitzen du atea goraino iritsita: ate irekiaren ibilbide-amaierak ez du gelditzen.",
+"en": "The motor keeps raising with the door fully up: the door-open limit switch does not stop it."
+},
+"El motor sigue bajando con la puerta cerrada: el final de carrera de puerta cerrada no lo para.": {
+"eu": "Motorrak jaisten jarraitzen du atea itxita: ate itxiaren ibilbide-amaierak ez du gelditzen.",
+"en": "The motor keeps lowering with the door closed: the door-closed limit switch does not stop it."
+},
+"¡La puerta ha golpeado el obstáculo! La fotocélula tiene que parar o invertir el cierre.": {
+"eu": "Ateak oztopoa jo du! Fotozelulak ixtea gelditu edo alderantzikatu behar du.",
+"en": "The door has hit the obstacle! The photocell must stop or reverse the closing."
+},
+"¡Una caja se ha caído al final de la cinta! El sensor del final tiene que parar el motor.": {
+"eu": "Kutxa bat erori da zintaren amaieran! Amaierako sentsoreak motorra gelditu behar du.",
+"en": "A box has fallen off the end of the belt! The end sensor must stop the motor."
+},
+"La cinta gira al revés: cambia dos fases del motor.": {
+"eu": "Zinta alderantziz biratzen ari da: trukatu motorraren bi fase.",
+"en": "The belt runs backwards: swap two motor phases."
+},
+"El calderín ha llegado a 10 bar y salta la válvula de seguridad: el presostato no para el compresor.": {
+"eu": "Depositua 10 bar-era iritsi da eta segurtasun-balbula ireki da: presostatoak ez du konpresorea gelditzen.",
+"en": "The air tank has reached 10 bar and the safety valve blows: the pressure switch does not stop the compressor."
+},
+"No hay aire suficiente en el calderín: pon en marcha el compresor.": {
+"eu": "Ez dago aire nahikorik deposituan: abiarazi konpresorea.",
+"en": "There is not enough air in the tank: start the compressor."
+},
+"Automatiza la puerta enrollable: S1 abre, S2 cierra y S0 para. Los finales de carrera paran el motor arriba y abajo, la fotocélula impide cerrar con un obstáculo y la baliza y la sirena avisan mientras se mueve.": {
+"eu": "Automatizatu ate bilbagarria: S1-ek irekitzen du, S2-k ixten du eta S0-k gelditzen du. Ibilbide-amaierek motorra gelditzen dute goian eta behean, fotozelulak oztopo bat dagoenean ixtea eragozten du, eta argi-balizak eta sirenak abisatzen dute mugitzen den bitartean.",
+"en": "Automate the roller door: S1 opens, S2 closes and S0 stops. The limit switches stop the motor at the top and bottom, the photocell prevents closing with an obstacle, and the beacon and siren warn while it moves."
+},
+"Quitar obstáculo": {
+"eu": "Kendu oztopoa",
+"en": "Remove obstacle"
+},
+"Poner obstáculo": {
+"eu": "Jarri oztopoa",
+"en": "Place obstacle"
+},
+"Pon cajas al principio de la cinta. Con la marcha, la cinta las lleva hasta el final; el sensor del final debe parar el motor hasta que el operario retire la caja. Si no para, la caja se cae.": {
+"eu": "Jarri kutxak zintaren hasieran. Martxan, zintak amaieraraino eramaten ditu; amaierako sentsoreak motorra gelditu behar du langileak kutxa kendu arte. Gelditzen ez bada, kutxa erori egiten da.",
+"en": "Put boxes at the start of the belt. When running, the belt carries them to the end; the end sensor must stop the motor until the operator removes the box. If it does not stop, the box falls off."
+},
+"Poner caja": {
+"eu": "Jarri kutxa",
+"en": "Add box"
+},
+"Ya hay una caja al principio de la cinta.": {
+"eu": "Badago kutxa bat zintaren hasieran.",
+"en": "There is already a box at the start of the belt."
+},
+"Retirar caja del final": {
+"eu": "Kendu amaierako kutxa",
+"en": "Remove box at the end"
+},
+"No hay ninguna caja al final de la cinta.": {
+"eu": "Ez dago kutxarik zintaren amaieran.",
+"en": "There is no box at the end of the belt."
+},
+"El compresor llena el calderín y el presostato lo para a 8 bar (vuelve a arrancar a 6 bar). La prensa baja con el mando a dos manos (pulsar a la vez los dos pulsadores) y sube sola al llegar abajo, con el final de carrera del cilindro. Sin aire en el calderín la prensa no se mueve.": {
+"eu": "Konpresoreak depositua betetzen du eta presostatoak 8 bar-etan gelditzen du (6 bar-etan berriro abiatzen da). Prentsa bi eskuko aginteaz jaisten da (bi sakagailuak batera sakatu) eta bera bakarrik igotzen da behera iristean, zilindroaren ibilbide-amaierari esker. Deposituan airerik gabe prentsa ez da mugitzen.",
+"en": "The compressor fills the air tank and the pressure switch stops it at 8 bar (it starts again at 6 bar). The press goes down with the two-hand control (press both buttons at once) and returns up by itself when it reaches the bottom, thanks to the cylinder limit switch. Without air in the tank the press does not move."
+},
+"Vaciar calderín": {
+"eu": "Hustu depositua",
+"en": "Empty air tank"
+},
+"El esquema no tiene pulsadores ni interruptores.": {
+"eu": "Eskemak ez du sakagailurik ez etengailurik.",
+"en": "The diagram has no push buttons or switches."
+},
+"mantén pulsado": {
+"eu": "mantendu sakatuta",
+"en": "hold pressed"
+},
+"sin pulsar": {
+"eu": "sakatu gabe",
+"en": "not pressed"
+},
+"posición 1": {
+"eu": "1. posizioa",
+"en": "position 1"
+},
+"posición 2": {
+"eu": "2. posizioa",
+"en": "position 2"
+},
+"Falta: en sus propiedades elige \"Lo acciona: Taller: {0}\".": {
+"eu": "Falta da: haren propietateetan aukeratu \"Eragilea: Tailerra: {0}\".",
+"en": "Missing: in its properties choose \"Operated by: Workshop: {0}\"."
+},
+"Motor de la puerta": {
+"eu": "Atearen motorra",
+"en": "Door motor"
+},
+"{0} · giro a derechas sube, a izquierdas baja": {
+"eu": "{0} · eskuinera biratuz igotzen da, ezkerrera jaisten da",
+"en": "{0} · clockwise raises, anticlockwise lowers"
+},
+"Falta: añade un motor trifásico al esquema (de 3 o de 6 bornes).": {
+"eu": "Falta da: gehitu motor trifasiko bat eskemari (3 edo 6 bornakoa).",
+"en": "Missing: add a three-phase motor to the diagram (3 or 6 terminals)."
+},
+"Final de carrera de puerta abierta": {
+"eu": "Ate irekiaren ibilbide-amaiera",
+"en": "Door-open limit switch"
+},
+"Falta: en un final de carrera elige \"Lo acciona: Taller: puerta abierta\".": {
+"eu": "Falta da: ibilbide-amaiera batean aukeratu \"Eragilea: Tailerra: atea irekita\".",
+"en": "Missing: on a limit switch choose \"Operated by: Workshop: door open\"."
+},
+"Final de carrera de puerta cerrada": {
+"eu": "Ate itxiaren ibilbide-amaiera",
+"en": "Door-closed limit switch"
+},
+"Falta: en un final de carrera elige \"Lo acciona: Taller: puerta cerrada\".": {
+"eu": "Falta da: ibilbide-amaiera batean aukeratu \"Eragilea: Tailerra: atea itxita\".",
+"en": "Missing: on a limit switch choose \"Operated by: Workshop: door closed\"."
+},
+"Fotocélula de seguridad": {
+"eu": "Segurtasun-fotozelula",
+"en": "Safety photocell"
+},
+"{0} · detecta el obstáculo (salida BK activa)": {
+"eu": "{0} · oztopoa detektatzen du (BK irteera aktibo)",
+"en": "{0} · detects the obstacle (BK output active)"
+},
+"Falta: añade un sensor fotoeléctrico y elige \"Lo acciona: Taller: obstáculo bajo la puerta\".": {
+"eu": "Falta da: gehitu sentsore fotoelektriko bat eta aukeratu \"Eragilea: Tailerra: oztopoa atearen azpian\".",
+"en": "Missing: add a photoelectric sensor and choose \"Operated by: Workshop: obstacle under the door\"."
+},
+"Baliza (opcional)": {
+"eu": "Argi-baliza (aukerakoa)",
+"en": "Beacon (optional)"
+},
+"Sirena (opcional)": {
+"eu": "Sirena (aukerakoa)",
+"en": "Siren (optional)"
+},
+"Sin baliza: puedes usar un piloto.": {
+"eu": "Balizarik gabe: argi pilotu bat erabil dezakezu.",
+"en": "No beacon: you can use an indicator lamp."
+},
+"Sin sirena.": {
+"eu": "Sirenarik gabe.",
+"en": "No siren."
+},
+"Motor de la cinta": {
+"eu": "Zintaren motorra",
+"en": "Belt motor"
+},
+"{0} · debe girar a derechas": {
+"eu": "{0} · eskuinera biratu behar du",
+"en": "{0} · must turn clockwise"
+},
+"Falta: añade un motor trifásico al esquema.": {
+"eu": "Falta da: gehitu motor trifasiko bat eskemari.",
+"en": "Missing: add a three-phase motor to the diagram."
+},
+"Sensor del final de la cinta": {
+"eu": "Zintaren amaierako sentsorea",
+"en": "Belt end sensor"
+},
+"{0} · detecta la caja que llega al final": {
+"eu": "{0} · amaierara iristen den kutxa detektatzen du",
+"en": "{0} · detects the box reaching the end"
+},
+"Sirve un sensor o un final de carrera.": {
+"eu": "Sentsore bat edo ibilbide-amaiera bat balio du.",
+"en": "A sensor or a limit switch will do."
+},
+"Sensor del principio (opcional)": {
+"eu": "Hasierako sentsorea (aukerakoa)",
+"en": "Start sensor (optional)"
+},
+"Para arrancar la cinta al poner una caja, por ejemplo.": {
+"eu": "Kutxa bat jartzean zinta abiarazteko, adibidez.",
+"en": "To start the belt when a box is placed, for example."
+},
+"Piloto de la columna (opcional)": {
+"eu": "Zutabeko argia (aukerakoa)",
+"en": "Signal tower lamp (optional)"
+},
+"Sin piloto.": {
+"eu": "Argirik gabe.",
+"en": "No lamp."
+},
+"Motor del compresor": {
+"eu": "Konpresorearen motorra",
+"en": "Compressor motor"
+},
+"Presostato del calderín": {
+"eu": "Deposituaren presostatoa",
+"en": "Air tank pressure switch"
+},
+"{0} · actúa a 8 bar y se rearma a 6 bar": {
+"eu": "{0} · 8 bar-etan eragiten du eta 6 bar-etan berrarmatzen da",
+"en": "{0} · trips at 8 bar and resets at 6 bar"
+},
+"Cilindro de la prensa": {
+"eu": "Prentsaren zilindroa",
+"en": "Press cylinder"
+},
+"{0} · baja al salir el vástago (+)": {
+"eu": "{0} · zurtoina ateratzean jaisten da (+)",
+"en": "{0} · goes down when the rod extends (+)"
+},
+"Falta: añade un cilindro con su electroválvula.": {
+"eu": "Falta da: gehitu zilindro bat bere elektrobalbularekin.",
+"en": "Missing: add a cylinder with its solenoid valve."
+},
+"Final de carrera de prensa abajo": {
+"eu": "Prentsa beheko ibilbide-amaiera",
+"en": "Press-down limit switch"
+},
+"Un final de carrera con \"Lo acciona: Cilindro {0} fuera (+)\" hace que suba sola.": {
+"eu": "\"Eragilea: {0} zilindroa kanpoan (+)\" duen ibilbide-amaiera batek bera bakarrik igoarazten du.",
+"en": "A limit switch with \"Operated by: Cylinder {0} out (+)\" makes it go up by itself."
+},
+"Puerta:": {
+"eu": "Atea:",
+"en": "Door:"
+},
+"{0} % abierta": {
+"eu": "% {0} irekita",
+"en": "{0} % open"
+},
+"· subiendo": {
+"eu": "· igotzen",
+"en": "· rising"
+},
+"· bajando": {
+"eu": "· jaisten",
+"en": "· lowering"
+},
+"subiendo": {
+"eu": "igotzen",
+"en": "rising"
+},
+"bajando": {
+"eu": "jaisten",
+"en": "lowering"
+},
+"Cinta:": {
+"eu": "Zinta:",
+"en": "Belt:"
+},
+"Calderín:": {
+"eu": "Depositua:",
+"en": "Air tank:"
+},
+"{0} bar": {
+"eu": "{0} bar",
+"en": "{0} bar"
+},
+"Revisa el esquema:": {
+"eu": "Berrikusi eskema:",
+"en": "Check the diagram:"
+},
+"El montaje 3D no tiene cables.": {
+"eu": "3D muntaketak ez du kablerik.",
+"en": "The 3D assembly has no cables."
+},
+"Sin montar: {0}": {
+"eu": "Muntatu gabe: {0}",
+"en": "Not assembled: {0}"
+},
+"Bornes y vías de {0}: {1}": {
+"eu": "{0}-ren bornak eta bideak: {1}",
+"en": "Terminals and ports of {0}: {1}"
+},
+"giro a derechas sube, a izquierdas baja": {
+"eu": "eskuinera biratuz igotzen da, ezkerrera jaisten da",
+"en": "clockwise raises, anticlockwise lowers"
+},
+"detecta el obstáculo (salida BK activa)": {
+"eu": "oztopoa detektatzen du (BK irteera aktibo)",
+"en": "detects the obstacle (BK output active)"
+},
+"debe girar a derechas": {
+"eu": "eskuinera biratu behar du",
+"en": "must turn clockwise"
+},
+"detecta la caja que llega al final": {
+"eu": "amaierara iristen den kutxa detektatzen du",
+"en": "detects the box reaching the end"
+},
+"actúa a 8 bar y se rearma a 6 bar": {
+"eu": "8 bar-etan eragiten du eta 6 bar-etan berrarmatzen da",
+"en": "trips at 8 bar and resets at 6 bar"
+},
+"baja al salir el vástago (+)": {
+"eu": "zurtoina ateratzean jaisten da (+)",
+"en": "goes down when the rod extends (+)"
+},
+"en marcha": {
+"eu": "martxan",
+"en": "running"
+},
+"parado": {
+"eu": "geldirik",
+"en": "stopped"
+},
+"cajas en la cinta {0}": {
+"eu": "kutxak zintan: {0}",
+"en": "boxes on the belt {0}"
+},
+"retiradas {0}": {
+"eu": "kendutakoak: {0}",
+"en": "removed {0}"
+},
+"caídas {0}": {
+"eu": "erorritakoak: {0}",
+"en": "fallen {0}"
+},
+"compresor {0}": {
+"eu": "konpresorea {0}",
+"en": "compressor {0}"
+},
+"piezas prensadas {0}": {
+"eu": "prentsatutako piezak: {0}",
+"en": "pressed parts {0}"
+},
+"{0},{1} bar": {
+"eu": "{0},{1} bar",
+"en": "{0}.{1} bar"
+},
+"Apertura del regulador": {
+"eu": "Erregulagailuaren irekiera",
+"en": "Flow control opening"
+},
+"100 % (abierto del todo)": {
+"eu": "% 100 (guztiz irekita)",
+"en": "100 % (fully open)"
+},
+"0 % (cerrado)": {
+"eu": "% 0 (itxita)",
+"en": "0 % (closed)"
+},
+"{0}: apertura {1} %": {
+"eu": "{0}: irekiera % {1}",
+"en": "{0}: opening {1} %"
+},
+"Apertura del regulador (%)": {
+"eu": "Erregulagailuaren irekiera (%)",
+"en": "Flow control opening (%)"
+},
+"Apertura": {
+"eu": "Irekiera",
+"en": "Opening"
+},
+"Apertura (%)": {
+"eu": "Irekiera (%)",
+"en": "Opening (%)"
+}
+});

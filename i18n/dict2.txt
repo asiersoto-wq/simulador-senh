@@ -1,0 +1,200 @@
+Red de alimentación ||| Elikatze-sarea ||| Mains supply
+Línea de alimentación ||| Elikatze-linea ||| Supply line
+Fuente de alimentación 24 V DC ||| 24 V DC elikatze-iturria ||| 24 V DC power supply
+Fuente 24 V DC ||| 24 V DC iturria ||| 24 V DC supply
+Transformador 230/24 V AC ||| 230/24 V AC transformadorea ||| 230/24 V AC transformer
+Transformador 230/24 V ||| 230/24 V transformadorea ||| 230/24 V transformer
+Magnetotérmico bipolar 2P ||| 2P etengailu magnetotermiko bipolarra ||| 2-pole circuit breaker 2P
+Magnetotérmico tripolar 3P ||| 3P etengailu magnetotermiko tripolarra ||| 3-pole circuit breaker 3P
+Magnetotérmico 2P ||| 2P magnetotermikoa ||| Circuit breaker 2P
+Magnetotérmico 3P ||| 3P magnetotermikoa ||| Circuit breaker 3P
+Guardamotor 3P ||| 3P motor-babeslea ||| Motor protection switch 3P
+Diferencial 2P (30 mA) ||| 2P diferentziala (30 mA) ||| RCD 2P (30 mA)
+Diferencial 4P (30 mA) ||| 4P diferentziala (30 mA) ||| RCD 4P (30 mA)
+Diferencial 2P ||| 2P diferentziala ||| RCD 2P
+Diferencial 4P ||| 4P diferentziala ||| RCD 4P
+Bornero (12 bornes) ||| Borna-multzoa (12 borna) ||| Terminal strip (12 terminals)
+Bornero ||| Borna-multzoa ||| Terminal strip
+Borne de bornero ||| Borna-multzoko borna ||| Terminal strip terminal
+Borne de conexión ||| Konexio-borna ||| Connection terminal
+Número de borne ||| Borna-zenbakia ||| Terminal number
+Número de borne {0} ||| {0} borna-zenbakia ||| Terminal number {0}
+Pulsador NA ||| NO sakagailua ||| NO push button
+Pulsador NC ||| NC sakagailua ||| NC push button
+Selector 2 posiciones ||| 2 posizioko hautagailua ||| 2-position selector switch
+Selector 2 pos. ||| 2 pos. hautagailua ||| 2-pos. selector
+Final de carrera eléctrico ||| Ibilbide-amaiera elektrikoa ||| Electrical limit switch
+Final de carrera NA ||| NO ibilbide-amaiera ||| NO limit switch
+Final de carrera NC ||| NC ibilbide-amaiera ||| NC limit switch
+Contactor ||| Kontaktorea ||| Contactor
+Bobina contactor ||| Kontaktorearen bobina ||| Contactor coil
+Contactos principales ||| Kontaktu nagusiak ||| Main contacts
+Contacto auxiliar NA ||| NO kontaktu laguntzailea ||| NO auxiliary contact
+Contacto auxiliar NC ||| NC kontaktu laguntzailea ||| NC auxiliary contact
+Auxiliar NA 13-14 ||| NO laguntzailea 13-14 ||| Auxiliary NO 13-14
+Auxiliar NC 21-22 ||| NC laguntzailea 21-22 ||| Auxiliary NC 21-22
+Bloque aux. NA 53-54 ||| Bloke lag. NO 53-54 ||| Aux. block NO 53-54
+Bloque aux. NC 61-62 ||| Bloke lag. NC 61-62 ||| Aux. block NC 61-62
+13-14 (contactor) ||| 13-14 (kontaktorea) ||| 13-14 (contactor)
+21-22 (contactor) ||| 21-22 (kontaktorea) ||| 21-22 (contactor)
+53-54 (bloque auxiliar frontal) ||| 53-54 (aurreko bloke laguntzailea) ||| 53-54 (front auxiliary block)
+83-84 (bloque auxiliar frontal) ||| 83-84 (aurreko bloke laguntzailea) ||| 83-84 (front auxiliary block)
+61-62 (bloque auxiliar frontal) ||| 61-62 (aurreko bloke laguntzailea) ||| 61-62 (front auxiliary block)
+71-72 (bloque auxiliar frontal) ||| 71-72 (aurreko bloke laguntzailea) ||| 71-72 (front auxiliary block)
+Bornes ||| Bornak ||| Terminals
+Bornes {0} ||| {0} bornak ||| Terminals {0}
+Temporizador ||| Tenporizadorea ||| Timer
+Bobina temporizador ||| Tenporizadorearen bobina ||| Timer coil
+Bobina TON ||| TON bobina ||| TON coil
+Bobina TOFF ||| TOFF bobina ||| TOFF coil
+Bobina TON/TOFF ||| TON/TOFF bobina ||| TON/TOFF coil
+Contacto temporizado NA ||| NO kontaktu tenporizatua ||| NO timed contact
+Contacto temporizado NC ||| NC kontaktu tenporizatua ||| NC timed contact
+Tipo de temporizador ||| Tenporizadore mota ||| Timer type
+Relé térmico ||| Erele termikoa ||| Thermal overload relay
+Relé térmico (potencia) ||| Erele termikoa (potentzia) ||| Thermal overload relay (power)
+Térmico NC 95-96 ||| NC termikoa 95-96 ||| Overload NC 95-96
+Térmico NA 97-98 ||| NO termikoa 97-98 ||| Overload NO 97-98
+Relé de seguridad ABB Sentry USR10 ||| ABB Sentry USR10 segurtasun-errelea ||| ABB Sentry USR10 safety relay
+Relé de seguridad USR10 ||| USR10 segurtasun-errelea ||| USR10 safety relay
+Salida de seguridad NA ||| NO segurtasun-irteera ||| NO safety output
+Salida NA 13-14 ||| NO irteera 13-14 ||| NO output 13-14
+Salida NC 41-42 ||| NC irteera 41-42 ||| NC output 41-42
+¡discrepancia! ||| desadostasuna! ||| discrepancy!
+¡cortocircuito {0}! ||| {0} zirkuitulaburra! ||| short circuit {0}!
+Seta de emergencia 2 canales ||| 2 kanaleko larrialdi-perretxikoa ||| 2-channel emergency stop button
+Seta de emergencia, canal 1 ||| Larrialdi-perretxikoa, 1. kanala ||| Emergency stop, channel 1
+Seta de emergencia, canal 2 ||| Larrialdi-perretxikoa, 2. kanala ||| Emergency stop, channel 2
+Seta emergencia canal 1 ||| Larrialdi-perretxikoa 1. kanala ||| E-stop channel 1
+Seta emergencia canal 2 ||| Larrialdi-perretxikoa 2. kanala ||| E-stop channel 2
+Piloto de señalización ||| Seinaleztapen-argia ||| Indicator lamp
+Piloto ||| Argi pilotua ||| Lamp
+Sirena ||| Sirena ||| Siren
+Motor trifásico (3 bornes) ||| Motor trifasikoa (3 borna) ||| Three-phase motor (3 terminals)
+Motor trifásico de 6 bornes ||| 6 bornako motor trifasikoa ||| Three-phase motor with 6 terminals
+Motor trifásico ||| Motor trifasikoa ||| Three-phase motor
+Motor de 6 bornes ||| 6 bornako motorra ||| 6-terminal motor
+Motor 3~ (U V W) ||| 3~ motorra (U V W) ||| 3~ motor (U V W)
+Motor 3~ de 6 bornes ||| 6 bornako 3~ motorra ||| 3~ motor with 6 terminals
+triángulo ||| triangelua ||| delta
+Sensor fotoeléctrico PNP ||| PNP sentsore fotoelektrikoa ||| PNP photoelectric sensor
+Sensor inductivo PNP ||| PNP sentsore induktiboa ||| PNP inductive sensor
+Sensor capacitivo PNP ||| PNP sentsore kapazitiboa ||| PNP capacitive sensor
+Sensor fotoeléctrico ||| Sentsore fotoelektrikoa ||| Photoelectric sensor
+Sensor inductivo ||| Sentsore induktiboa ||| Inductive sensor
+Sensor capacitivo ||| Sentsore kapazitiboa ||| Capacitive sensor
+Fotoeléctrico PNP ||| PNP fotoelektrikoa ||| Photoelectric PNP
+Inductivo PNP ||| PNP induktiboa ||| Inductive PNP
+Capacitivo PNP ||| PNP kapazitiboa ||| Capacitive PNP
+Presostato ||| Presostatoa ||| Pressure switch
+Presostato NC ||| NC presostatoa ||| NC pressure switch
+Presostato NA ||| NO presostatoa ||| NO pressure switch
+Fuente de aire comprimido ||| Aire konprimituaren iturria ||| Compressed air supply
+Fuente de aire ||| Aire-iturria ||| Air supply
+Válvula 3/2 NC ||| 3/2 NC balbula ||| 3/2 NC valve
+Válvula 5/2 ||| 5/2 balbula ||| 5/2 valve
+Válvula 4/2 ||| 4/2 balbula ||| 4/2 valve
+Válvula 4/3 ||| 4/3 balbula ||| 4/3 valve
+Válvula 4/3 centro cerrado ||| 4/3 balbula, erdigune itxia ||| 4/3 valve, closed centre
+Válvula selectora (O) ||| Balbula hautatzailea (EDO) ||| Shuttle valve (OR)
+Válvula de simultaneidad (Y) ||| Aldiberekotasun-balbula (ETA) ||| Two-pressure valve (AND)
+Selectora (O) ||| Hautatzailea (EDO) ||| Shuttle (OR)
+Simultaneidad (Y) ||| Aldiberekotasuna (ETA) ||| Two-pressure (AND)
+Regulador de caudal unidireccional ||| Norabide bakarreko emari-erregulagailua ||| One-way flow control valve
+Regulador unidireccional ||| Norabide bakarreko erregulagailua ||| One-way flow control
+Cilindro de simple efecto ||| Efektu bakuneko zilindroa ||| Single-acting cylinder
+Cilindro de doble efecto ||| Efektu bikoitzeko zilindroa ||| Double-acting cylinder
+Cilindro simple efecto ||| Efektu bakuneko zilindroa ||| Single-acting cylinder
+Cilindro doble efecto ||| Efektu bikoitzeko zilindroa ||| Double-acting cylinder
+Cilindro hidráulico doble efecto ||| Efektu bikoitzeko zilindro hidraulikoa ||| Double-acting hydraulic cylinder
+Cilindro hidráulico ||| Zilindro hidraulikoa ||| Hydraulic cylinder
+Grupo hidráulico ||| Talde hidraulikoa ||| Hydraulic power unit
+{0} · grupo hidráulico ||| {0} · talde hidraulikoa ||| {0} · hydraulic power unit
+Válvula antirretorno ||| Atzerakada-eragozteko balbula ||| Check valve
+Antirretorno ||| Atzerakada-eragozlea ||| Check valve
+Limitadora de presión ||| Presio-mugatzailea ||| Pressure relief valve
+3/2 NC pulsador ||| 3/2 NC sakagailua ||| 3/2 NC push button
+3/2 NC rodillo ||| 3/2 NC arrabola ||| 3/2 NC roller
+3/2 NC pilotada ||| 3/2 NC pilotatua ||| 3/2 NC pilot operated
+5/2 pilotada ||| 5/2 pilotatua ||| 5/2 pilot operated
+5/2 biestable ||| 5/2 egonkortasun bikoitzekoa ||| 5/2 bistable
+4/2 palanca ||| 4/2 palanka ||| 4/2 lever
+4/3 palanca ||| 4/3 palanka ||| 4/3 lever
+3/2 electroválvula ||| 3/2 elektrobalbula ||| 3/2 solenoid valve
+5/2 electroválvula ||| 5/2 elektrobalbula ||| 5/2 solenoid valve
+5/2 biestable eléctrica ||| 5/2 egonkortasun bikoitzeko elektrikoa ||| 5/2 bistable solenoid
+4/3 electroválvula ||| 4/3 elektrobalbula ||| 4/3 solenoid valve
+Bobina de electroválvula ||| Elektrobalbularen bobina ||| Solenoid valve coil
+Bobina Y14 ||| Y14 bobina ||| Coil Y14
+Bobina Y12 ||| Y12 bobina ||| Coil Y12
+Bobina ||| Bobina ||| Coil
+Y14 (lado 14 / a) ||| Y14 (14 aldea / a) ||| Y14 (side 14 / a)
+Y12 (lado 12 / b) ||| Y12 (12 aldea / b) ||| Y12 (side 12 / b)
+Elige la etiqueta de la electroválvula a la que pertenece. ||| Aukeratu zein elektrobalbularena den haren etiketa. ||| Choose the label of the solenoid valve it belongs to.
+Pertenece a: ||| Honena da: ||| Belongs to:
+Alimentación ||| Elikadura ||| Supply
+Protección ||| Babesa ||| Protection
+Mando ||| Agintea ||| Control
+Seguridad ||| Segurtasuna ||| Safety
+Sensores ||| Sentsoreak ||| Sensors
+Receptores ||| Hartzaileak ||| Loads
+Neumática ||| Pneumatika ||| Pneumatics
+Electroneumática ||| Elektropneumatika ||| Electropneumatics
+Hidráulica ||| Hidraulika ||| Hydraulics
+Color ||| Kolorea ||| Colour
+marron ||| marroia ||| brown
+negro ||| beltza ||| black
+gris ||| grisa ||| grey
+azul ||| urdina ||| blue
+rojo ||| gorria ||| red
+verde ||| berdea ||| green
+amarillo ||| horia ||| yellow
+blanco ||| zuria ||| white
+verde-amarillo ||| berde-horia ||| green-yellow
+Conductor ||| Eroalea ||| Conductor
+Girar (R) ||| Biratu (R) ||| Rotate (R)
+Borrar ||| Ezabatu ||| Delete
+Etiqueta ||| Etiketa ||| Label
+Conexión ||| Konexioa ||| Connection
+Une dos bornes o vías. Puedes borrarla con Supr. ||| Bi borna edo bide lotzen ditu. Supr teklarekin ezaba dezakezu. ||| Joins two terminals or ports. You can delete it with Del.
+Aparatos del esquema ||| Eskemaren aparatuak ||| Diagram devices
+Aún no hay símbolos. Empieza por la alimentación. ||| Oraindik ez dago ikurrik. Hasi elikadurarekin. ||| No symbols yet. Start with the power supply.
+Los símbolos con la misma etiqueta son el mismo aparato: la bobina KM1 y sus contactos KM1 se montan como un único contactor en 3D. ||| Etiketa bera duten ikurrak aparatu bera dira: KM1 bobina eta haren KM1 kontaktuak kontaktore bakar gisa muntatzen dira 3Dn. ||| Symbols with the same label are the same device: coil KM1 and its KM1 contacts are assembled as a single contactor in 3D.
+No se puede unir un borne eléctrico con una vía neumática o hidráulica, ni neumática con hidráulica. ||| Ezin da borna elektriko bat bide pneumatiko edo hidrauliko batekin lotu, ezta pneumatikoa hidraulikoarekin ere. ||| An electrical terminal cannot be joined to a pneumatic or hydraulic port, nor pneumatic to hydraulic.
+El esquema está bloqueado por el profesor. ||| Irakasleak eskema blokeatu du. ||| The diagram is locked by the teacher.
+El circuito oscila: revisa los enclavamientos. ||| Zirkuituak oszilatzen du: berrikusi blokeoak. ||| The circuit oscillates: check the interlocks.
+Escape de aire en {0}: la presión sale directa a escape. ||| Aire-ihesa {0}-n: presioa zuzenean irteten da ihesera. ||| Air leak at {0}: the pressure goes straight to exhaust.
+{0}: discrepancia entre canales. Abre los dos canales para poder rearmar. ||| {0}: kanalen arteko desadostasuna. Ireki bi kanalak berrarmatu ahal izateko. ||| {0}: discrepancy between channels. Open both channels to be able to reset.
+{0}: {1}, cortocircuito en {2}. Abre los dos canales para rearmar. ||| {0}: {1}, zirkuitulaburra {2}-n. Ireki bi kanalak berrarmatzeko. ||| {0}: {1}, short circuit on {2}. Open both channels to reset.
+{0}: el relé no está configurado. Prográmalo con sus botones. ||| {0}: errelea ez dago konfiguratuta. Programatu haren botoiekin. ||| {0}: the relay is not configured. Program it with its buttons.
+{0}: le falta una fase, el motor no arranca. ||| {0}: fase bat falta zaio, motorra ez da abiatzen. ||| {0}: a phase is missing, the motor does not start.
+{0}: los bornes U2, V2 y W2 están sin puentear: el motor no está conectado ni en estrella ni en triángulo. ||| {0}: U2, V2 eta W2 bornak zubirik gabe daude: motorra ez dago ez izarrean ez triangeluan konektatuta. ||| {0}: terminals U2, V2 and W2 are not bridged: the motor is connected neither in star nor in delta.
+{0}: los puentes de la placa de bornes no son ni estrella ni triángulo. ||| {0}: borna-plakako zubiak ez dira ez izarra ez triangelua. ||| {0}: the terminal board links are neither star nor delta.
+Hay un símbolo "{0}" sin etiqueta. ||| "{0}" ikur bat dago etiketarik gabe. ||| There is a "{0}" symbol without a label.
+La etiqueta {0} se usa para dos aparatos distintos ({1} y {2}). ||| {0} etiketa bi aparatu desberdinetarako erabiltzen da ({1} eta {2}). ||| Label {0} is used for two different devices ({1} and {2}).
+La bobina {0} no corresponde a ninguna electroválvula del esquema. ||| {0} bobina ez dagokio eskemako inongo elektrobalbulari. ||| Coil {0} does not belong to any solenoid valve in the diagram.
+{0} no tiene la bobina {1}: cambia su mando a solenoide. ||| {0}-k ez du {1} bobinarik: aldatu haren agintea solenoidera. ||| {0} has no coil {1}: change its actuation to solenoid.
+{0} no tiene el borne {1}. ||| {0}-k ez du {1} bornarik. ||| {0} has no terminal {1}.
+El borne {0} aparece en dos símbolos. ||| {0} borna bi ikurretan agertzen da. ||| Terminal {0} appears in two symbols.
+Cortocircuito ||| Zirkuitulaburra ||| Short circuit
+Cortocircuito en {0}: se unen dos potenciales distintos. ||| Zirkuitulaburra {0}-n: bi potentzial desberdin lotzen dira. ||| Short circuit at {0}: two different potentials are joined.
+en {0}: se unen dos potenciales distintos. ||| {0}-n: bi potentzial desberdin lotzen dira. ||| at {0}: two different potentials are joined.
+Ninguna bobina activada ||| Ez dago bobina aktibaturik ||| No coil energised
+Activados: {0} ||| Aktibatuta: {0} ||| Energised: {0}
+{0} gira a derechas ||| {0} eskuinera biratzen ari da ||| {0} turns clockwise
+{0} gira a izquierdas ||| {0} ezkerrera biratzen ari da ||| {0} turns anticlockwise
+{0} gira a derechas (estrella) ||| {0} eskuinera biratzen ari da (izarra) ||| {0} turns clockwise (star)
+{0} gira a izquierdas (estrella) ||| {0} ezkerrera biratzen ari da (izarra) ||| {0} turns anticlockwise (star)
+{0} gira a derechas (triángulo) ||| {0} eskuinera biratzen ari da (triangelua) ||| {0} turns clockwise (delta)
+{0} gira a izquierdas (triángulo) ||| {0} ezkerrera biratzen ari da (triangelua) ||| {0} turns anticlockwise (delta)
+{0} símbolos · {1} conexiones ||| {0} ikur · {1} konexio ||| {0} symbols · {1} connections
+Mantén el clic en pulsadores; clic en selectores, palancas, magnetotérmicos, diferenciales y térmicos para cambiarlos; clic en un sensor simula que detecta; clic en un regulador de caudal cambia su apertura. ||| Mantendu klik sakagailuetan; egin klik hautagailu, palanka, magnetotermiko, diferentzial eta termikoetan aldatzeko; sentsore batean klik eginez detektatzen duela simulatzen da; emari-erregulagailu batean klik eginez haren irekiera aldatzen da. ||| Hold the click on push buttons; click selectors, levers, circuit breakers, RCDs and overload relays to change them; clicking a sensor simulates a detection; clicking a flow control valve changes its opening.
+Haz clic para colocar el símbolo. Esc para cancelar. ||| Egin klik ikurra jartzeko. Esc ezeztatzeko. ||| Click to place the symbol. Esc to cancel.
+Haz clic en otro borne o vía para terminar. Clic en el fondo añade un codo. Esc cancela. ||| Egin klik beste borna edo bide batean amaitzeko. Hondoan klik eginez ukondo bat gehitzen da. Esc-k ezeztatzen du. ||| Click another terminal or port to finish. Clicking the background adds a bend. Esc cancels.
+Arrastra símbolos desde la izquierda. Clic en un borne o vía para empezar una conexión. R gira, Supr borra, Ctrl+C y Ctrl+V copian y pegan. ||| Arrastatu ikurrak ezkerretik. Egin klik borna edo bide batean konexio bat hasteko. R-k biratzen du, Supr-k ezabatzen du, Ctrl+C eta Ctrl+V kopiatu eta itsasten dute. ||| Drag symbols from the left. Click a terminal or port to start a connection. R rotates, Del deletes, Ctrl+C and Ctrl+V copy and paste.
+Revisa: ||| Berrikusi: ||| Check:
+(y {0} más) ||| (eta beste {0}) ||| (and {0} more)
+Sentry USR10 ||| Sentry USR10 ||| Sentry USR10
+ABB Sentry USR10 ||| ABB Sentry USR10 ||| ABB Sentry USR10
+{0} copiado. Pulsa Ctrl+V para pegarlo. ||| {0} kopiatuta. Sakatu Ctrl+V itsasteko. ||| {0} copied. Press Ctrl+V to paste it.
+Fuente de alimentación ABB CP-E 24/5.0 ||| ABB CP-E 24/5.0 elikatze-iturria ||| ABB CP-E 24/5.0 power supply

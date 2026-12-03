@@ -1,0 +1,70 @@
+# Simulador SENH (versión 0.8)
+
+Abrir `index.html` en el navegador (funciona sin conexión; Three.js va incluido en `js/vendor`).
+
+- Pestaña 1 · Esquema: dibujar y simular circuitos eléctricos, neumáticos, electroneumáticos e hidráulicos.
+- Pestaña 2 · Montaje 3D: armario eléctrico (carriles DIN) y panel de neumática/hidráulica. Montar, cablear/entubar, Probar y Comprobar.
+- Bloque de contactos auxiliares (53-54, 61-62, 71-72, 83-84) que se encaja en el frente del contactor.
+- Temporizadores TON, TOFF y TON/TOFF: en 3D el alumno elige bloque frontal sobre contactor o relé independiente en carril.
+- Botón Profesor: contraseña inicial `profesor`. Permite habilitar la ayuda, bloquear el esquema y cambiar el título.
+- Nuevo: incluye ejemplos (marcha-paro, temporizador, neumática, electroneumática, hidráulica).
+- Guardar / Abrir: archivo `.senh.json` con esquema, montaje y ajustes.
+- Fuentes de alimentación: fuente conmutada 230 V AC / 24 V DC y transformador 230/24 V AC.
+- Componentes nuevos (0.4): diferencial 2P y 4P, magnetotérmicos 2P y 3P, bornero de 12 bornes, motor trifásico de 6 bornes (detecta si los puentes están en estrella o en triángulo), finales de carrera, sensores fotoeléctrico, inductivo y capacitivo (3 hilos PNP: BN +, BU −, BK salida) y sirena con sonido.
+- En simulación, clic en un sensor simula que detecta una pieza; clic en un final de carrera sin cilindro lo acciona.
+- Pestaña 3 · Taller: taller en 3D con máquinas reales que se controlan con el circuito del alumno, ya sea el del esquema o el del montaje 3D. Primera máquina: la puerta enrollable del taller (motor M1, final de carrera de puerta abierta y de puerta cerrada, fotocélula de seguridad, baliza y sirena). Para enlazar los finales de carrera y la fotocélula con la puerta, en sus propiedades se elige "Lo acciona: Taller: puerta abierta / puerta cerrada / obstáculo". Ejemplo resuelto en Nuevo → "Taller: puerta automática (solución)".
+- Taller (0.5): cinta transportadora (motor M2, sensores al principio y al final, cajas que avanzan, se retiran o se caen) y compresor con calderín, manómetro y presostato (para a 8 bar, arranca a 6 bar) que alimenta una prensa neumática con mando a dos manos. Nuevo componente: presostato NC/NA. Ejemplos resueltos en Nuevo → "Taller: cinta transportadora (solución)" y "Taller: compresor y prensa (solución)".
+- En la pestaña Montaje 3D, el esquema se ve en una ventana flotante (botón Esquema; se mueve, se cambia de tamaño y se acerca con la rueda) y en una lámina a la izquierda de la escena.
+
+## Gafas de realidad virtual (Meta Quest 2, Pico)
+
+1. Sube esta carpeta a una web con https (web del centro, GitHub Pages, Netlify...).
+2. Abre esa dirección en el navegador de las gafas y entra en la pestaña Montaje 3D.
+3. Pulsa "Gafas VR".
+
+Dentro de la VR: gatillo = coger aparatos, unir bornes y pulsar botones; botón de agarre = cancelar un cable a medias; joystick = acercar, alejar o desplazar el armario; menú flotante bajo el armario = Montar, Probar, Comprobar, Ayuda, color de cable, borrar cable y salir.
+
+## Relé de seguridad ABB Sentry USR10 (0.7)
+
+Basado en el manual original 2TLC010002M0701 y en el modelo CAD del fabricante (el 3D es el modelo real, con los bornes en su sitio).
+
+Bornes (tal y como están impresos en el aparato):
+- Arriba, fila de atrás: 13 A1 A2 23. Arriba, fila de delante: 33 X4 X1 41.
+- Abajo, fila de delante: 34 T1 R1 42. Abajo, fila de atrás: 14 T2 R2 24.
+- A1/A2 alimentación 24 V DC; T1/T2 salidas de prueba; R1/R2 entradas; X1 rearme; X4 luz del pulsador de rearme (o circuito de prueba X1-X4 en rearme automático).
+- 13-14, 23-24 y 33-34 NA de seguridad; 41-42 NC.
+
+En el esquema el USR10 es un único bloque con sus 16 bornes, como en la ilustración 17 del manual: arriba A1 A2 T1 R1 T2 R2 13 23 33 41 y abajo X1 X4 14 24 34 42 (los ejercicios antiguos con las salidas en símbolos sueltos se convierten solos).
+
+En el esquema se elige la configuración que debe tener el relé: C.01 contactos equivalentes (2 NC u OSSD), C.02 antivalentes (NA + NC), C.03 alfombra o borde sensible, C.04 mando bimanual (0,5 s); r.01 rearme manual (al soltar el pulsador) o r.02 automático; d.-- sin retardo, d.01 retardo a la desconexión, d.02 a la conexión, d.03 desvío de tiempo y d.04 reinicio de tiempo, con su tiempo t.
+
+Programación en el Montaje 3D (modo Probar, con el relé alimentado), como en el aparato real:
+- Un relé nuevo muestra P.01 parpadeando y sus salidas no se activan hasta configurarlo.
+- ▲ cambia el valor. SEL corto pasa al siguiente. SEL largo (más de 0,5 s) guarda.
+- P.01 a P.07 son los ajustes predeterminados: SEL corto lleva a Sto y SEL largo guarda.
+- CUS es el ajuste personalizado: C, r, d, tiempo (3 cifras, en segundos enteros), contraseña PAS (000 por defecto), Sto.
+- Tras guardar aparece ---: hay que quitar y volver a dar tensión (o pasar a Montar y volver a Probar).
+- En funcionamiento, SEL corto muestra los ajustes guardados. Para reprogramarlo hay que volver a los valores de fábrica (botón en la lista de material; equivale a mantener los dos botones 5 s).
+- Pantalla: E.51 / E.52 cortocircuito en T1 / T2, cuenta atrás durante el retardo y 8.8.8 al dar tensión. LED CH1 y CH2 en verde con el canal cerrado, MODE azul en reposo y verde con las salidas activadas.
+
+Comprobar avisa si el relé montado no está configurado o si su programación no coincide con la del esquema. La programación se guarda con el ejercicio.
+
+Simplificaciones: los retardos d.03 (las salidas solo se activan durante t) y d.04 (si los canales se vuelven a cerrar dentro de t, las salidas siguen sin rearmar) son una interpretación didáctica; no hay menú LoG.
+
+Incluye una seta de emergencia de 2 canales y un ejemplo en Nuevo: parada de emergencia con dos contactores en serie y control de contactores externos (EDM) en el circuito de rearme.
+
+## Idiomas (0.8)
+
+El simulador está en euskera, castellano e inglés. El idioma se elige en el selector de la cabecera (EUS / ES / EN); se recuerda en el navegador y el trabajo no se pierde al cambiarlo. La primera vez se usa el idioma del navegador.
+
+Cómo funciona: los textos están escritos en castellano en el código y se traducen al mostrarse con el diccionario `js/i18n-data.js`, que se genera desde `i18n/dict1.txt`, `dict2.txt` y `dict3.txt` (una línea por texto: `castellano ||| euskera ||| inglés`; `{0}`, `{1}`... son partes variables). Para corregir una traducción, edita esos archivos y vuelve a generar el diccionario, o corrige directamente `js/i18n-data.js`.
+
+Los ejercicios guardados no cambian de idioma: el título que escribe el profesor se muestra tal cual.
+
+## Regulador de caudal unidireccional
+
+Deja pasar el aire libre de 1 a 2 (antirretorno) y lo estrangula de 2 a 1. Su apertura (de 0 a 100 %, de 1 en 1) se elige en sus propiedades con un deslizador y también se cambia al simular: al hacer clic en él, en el esquema o en el modo Probar del 3D, aparece un deslizador (el mando amarillo gira). En las gafas VR cada clic baja un 10 %. La velocidad del cilindro baja en proporción a la apertura y con 0 % el cilindro no se mueve en ese sentido. El ejemplo de neumática lleva un regulador al 50 % en la salida de aire de la cámara B (sale despacio, entra rápido).
+
+## Fuente de alimentación ABB CP-E 24/5.0
+
+La fuente es la ABB CP-E 24/5.0 (1SVR427034R0000). El modelo 3D está hecho a partir de las medidas de la hoja de datos de ABB (63,2 × 123,6 × 123,6 mm), porque ABB no publica el CAD en una descarga directa. Bornes como en el aparato: abajo entrada ⏚ (PE), L y N (115-230 V AC); arriba L-, L-, L+, L+ y el contacto 13-14 «OUTPUT OK», que se cierra cuando la salida de 24 V está bien. Los dos L+ (y los dos L-) están unidos por dentro: en el 3D se puede usar cualquiera de los dos. Tiene LED OUTPUT OK (verde), OUTPUT LOW (rojo), potenciómetro OUTPUT Adjust y conmutador single/parallel (decorativos).

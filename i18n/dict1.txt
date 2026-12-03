@@ -1,0 +1,170 @@
+Simulador SENH ||| SENH simulagailua ||| SENH Simulator
+Esquema ||| Eskema ||| Diagram
+Montaje 3D ||| 3D muntaketa ||| 3D assembly
+Taller ||| Tailerra ||| Workshop
+Nuevo ||| Berria ||| New
+Abrir ||| Ireki ||| Open
+Guardar ||| Gorde ||| Save
+Profesor ||| Irakaslea ||| Teacher
+Profesor: activo ||| Irakaslea: aktibo ||| Teacher: on
+Idioma ||| Hizkuntza ||| Language
+Editar ||| Editatu ||| Edit
+Simular ||| Simulatu ||| Simulate
+Deshacer ||| Desegin ||| Undo
+Deshacer (Ctrl+Z) ||| Desegin (Ctrl+Z) ||| Undo (Ctrl+Z)
+Ajustar vista ||| Doitu ikuspegia ||| Fit view
+Esquema bloqueado por el profesor ||| Irakasleak blokeatutako eskema ||| Diagram locked by the teacher
+Montar y cablear ||| Muntatu eta kableatu ||| Assemble and wire
+Montar ||| Muntatu ||| Assemble
+Probar ||| Probatu ||| Test
+Probando ||| Probatzen ||| Testing
+Simulando ||| Simulatzen ||| Simulating
+General ||| Orokorra ||| Overview
+Armario ||| Armairua ||| Cabinet
+Fluidos ||| Fluidoak ||| Fluids
+Comprobar ||| Egiaztatu ||| Check
+Ayuda ||| Laguntza ||| Help
+Gafas VR ||| VR betaurrekoak ||| VR headset
+Ajustar ||| Doitu ||| Fit
+Ocultar ||| Ezkutatu ||| Hide
+Ocultar esquema ||| Ezkutatu eskema ||| Hide diagram
+Arrastra los aparatos de la bandeja a la placa. Clic en un borne o racor y luego en otro para tender un cable o tubo. Botón derecho mueve la vista, rueda acerca. ||| Arrastatu aparatuak erretilutik plakara. Egin klik borna edo konektore batean eta gero beste batean kable edo hodi bat jartzeko. Eskuineko botoiak ikuspegia mugitzen du, gurpilak hurbiltzen du. ||| Drag the devices from the tray onto the panel. Click a terminal or fitting and then another one to lay a cable or tube. Right button moves the view, the wheel zooms.
+Color del cable eléctrico ||| Kable elektrikoaren kolorea ||| Electrical cable colour
+Material ||| Materiala ||| Material
+Quitar todos los cables ||| Kendu kable guztiak ||| Remove all cables
+Máquina ||| Makina ||| Machine
+Puerta del taller ||| Tailerreko atea ||| Workshop door
+Cinta transportadora ||| Garraio-zinta ||| Conveyor belt
+Compresor y prensa ||| Konpresorea eta prentsa ||| Compressor and press
+Con el esquema ||| Eskemarekin ||| With the diagram
+Con el montaje 3D ||| 3D muntaketarekin ||| With the 3D assembly
+Detalle ||| Xehetasuna ||| Detail
+Reiniciar ||| Berrabiarazi ||| Reset
+Sonido: sí ||| Soinua: bai ||| Sound: on
+Sonido: no ||| Soinua: ez ||| Sound: off
+Sonido de la sirena ||| Sirenaren soinua ||| Siren sound
+Las máquinas del taller funcionan con tu circuito. Elige la máquina, si la controla el esquema (pestaña 1) o tu montaje 3D (pestaña 2) y usa los mandos de la derecha. ||| Tailerreko makinek zure zirkuituarekin funtzionatzen dute. Aukeratu makina, eskemak (1. fitxa) edo zure 3D muntaketak (2. fitxa) kontrolatzen duen, eta erabili eskuineko aginteak. ||| The workshop machines run on your circuit. Choose the machine, whether the diagram (tab 1) or your 3D assembly (tab 2) controls it, and use the controls on the right.
+Mandos ||| Aginteak ||| Controls
+Símbolos ||| Ikurrak ||| Symbols
+Modo ||| Modua ||| Mode
+Lienzo del esquema ||| Eskemaren oihala ||| Diagram canvas
+Vista ||| Ikuspegia ||| View
+Meta Quest 2, Pico y otras gafas con WebXR ||| Meta Quest 2, Pico eta WebXR duten beste betaurreko batzuk ||| Meta Quest 2, Pico and other WebXR headsets
+Qué controla la máquina ||| Zerk kontrolatzen du makina ||| What controls the machine
+Arranque directo con marcha-paro ||| Zuzeneko abiaraztea martxa-geldialdiarekin ||| Direct-on-line start with start-stop
+Temporizador TON y bloque auxiliar ||| TON tenporizadorea eta bloke laguntzailea ||| TON timer and auxiliary block
+Marcha con temporizador TON y bloque auxiliar ||| Martxa TON tenporizadorearekin eta bloke laguntzailearekin ||| Start with TON timer and auxiliary block
+Neumática: cilindro con 5/2 biestable ||| Pneumatika: zilindroa 5/2 egonkortasun bikoitzekoarekin ||| Pneumatics: cylinder with bistable 5/2
+Mando directo de cilindro de doble efecto ||| Efektu bikoitzeko zilindroaren agintze zuzena ||| Direct control of a double-acting cylinder
+Electroneumática: electroválvula y final de carrera ||| Elektropneumatika: elektrobalbula eta ibilbide-amaiera ||| Electropneumatics: solenoid valve and limit switch
+Cilindro con electroválvula 5/2 y final de carrera ||| Zilindroa 5/2 elektrobalbularekin eta ibilbide-amaierarekin ||| Cylinder with 5/2 solenoid valve and limit switch
+Hidráulica: cilindro con 4/3 ||| Hidraulika: zilindroa 4/3rekin ||| Hydraulics: cylinder with 4/3
+Cilindro hidráulico con válvula 4/3 de palanca ||| Zilindro hidraulikoa palankadun 4/3 balbularekin ||| Hydraulic cylinder with lever-operated 4/3 valve
+Taller: puerta automática (solución) ||| Tailerra: ate automatikoa (soluzioa) ||| Workshop: automatic door (solution)
+Puerta del taller: inversor de giro con finales de carrera y fotocélula ||| Tailerreko atea: biraketa-alderanzgailua ibilbide-amaierekin eta fotozelularekin ||| Workshop door: reversing starter with limit switches and photocell
+Taller: cinta transportadora (solución) ||| Tailerra: garraio-zinta (soluzioa) ||| Workshop: conveyor belt (solution)
+Cinta transportadora: marcha-paro y parada con sensor al final ||| Garraio-zinta: martxa-geldialdia eta geldialdia amaierako sentsorearekin ||| Conveyor belt: start-stop and stop with a sensor at the end
+Taller: compresor y prensa (solución) ||| Tailerra: konpresorea eta prentsa (soluzioa) ||| Workshop: compressor and press (solution)
+Compresor con presostato y prensa con mando a dos manos ||| Konpresorea presostatoarekin eta prentsa bi eskuko aginteaz ||| Compressor with pressure switch and press with two-hand control
+Seguridad: parada de emergencia con relé USR10 ||| Segurtasuna: larrialdi-geldialdia USR10 errelearekin ||| Safety: emergency stop with USR10 relay
+Parada de emergencia de 2 canales con relé de seguridad USR10 y dos contactores ||| 2 kanaleko larrialdi-geldialdia USR10 segurtasun-errelearekin eta bi kontaktorerekin ||| 2-channel emergency stop with USR10 safety relay and two contactors
+El archivo no es un ejercicio del simulador. ||| Fitxategia ez da simulagailuaren ariketa bat. ||| The file is not a simulator exercise.
+No hay esquema. ||| Ez dago eskemarik. ||| There is no diagram.
+En las gafas (Meta Quest 2 o Pico), abre el simulador en su navegador desde una dirección https propia (por ejemplo, la web del centro o GitHub Pages) y pulsa "Gafas VR". Dentro de la VR: gatillo para coger aparatos y unir bornes, botón de agarre para cancelar, joystick para acercar o alejar el armario, y el menú flotante bajo el armario para Montar, Probar, Comprobar y elegir color. ||| Betaurrekoetan (Meta Quest 2 edo Pico), ireki simulagailua haien nabigatzailean zure https helbide batetik (adibidez, ikastetxearen webgunea edo GitHub Pages) eta sakatu "VR betaurrekoak". VR barruan: katua aparatuak hartzeko eta bornak lotzeko, heltzeko botoia ezeztatzeko, joystick-a armairua hurbildu edo urruntzeko, eta armairuaren azpiko menu flotagarria Muntatu, Probatu, Egiaztatu eta kolorea aukeratzeko. ||| On the headset (Meta Quest 2 or Pico), open the simulator in its browser from your own https address (for example, the school website or GitHub Pages) and press "VR headset". Inside VR: trigger to grab devices and join terminals, grip button to cancel, joystick to move the cabinet closer or further, and the floating menu below the cabinet to Assemble, Test, Check and choose a colour.
+No se ha podido entrar en VR: ||| Ezin izan da VRn sartu: ||| Could not enter VR:
+Este navegador no puede abrir la realidad virtual aquí. ||| Nabigatzaile honek ezin du errealitate birtuala hemen ireki. ||| This browser cannot open virtual reality here.
+Ocurre en ordenadores sin gafas conectadas y cuando el simulador está incrustado en otra página, como la vista previa de Claude. ||| Betaurrekorik konektatu gabeko ordenagailuetan gertatzen da, eta simulagailua beste orri batean txertatuta dagoenean, Clauderen aurrebistan bezala. ||| It happens on computers without a headset connected and when the simulator is embedded in another page, like the Claude preview.
+Modo profesor ||| Irakasle modua ||| Teacher mode
+Contraseña ||| Pasahitza ||| Password
+Si es la primera vez, la contraseña es ||| Lehen aldia bada, pasahitza hau da: ||| If this is the first time, the password is
+profesor ||| profesor ||| profesor
+. Cámbiala después. ||| . Aldatu gero. ||| . Change it afterwards.
+Contraseña incorrecta. ||| Pasahitz okerra. ||| Wrong password.
+Permitir a los alumnos ver la ayuda (qué cables están mal) ||| Utzi ikasleei laguntza ikusten (zein kable dauden gaizki) ||| Let students see the help (which cables are wrong)
+Decir al alumno cuántas diferencias hay al comprobar ||| Esan ikasleari zenbat desberdintasun dauden egiaztatzean ||| Tell the student how many differences there are when checking
+Bloquear la edición del esquema para los alumnos ||| Blokeatu eskemaren edizioa ikasleentzat ||| Lock diagram editing for students
+Título del ejercicio ||| Ariketaren izenburua ||| Exercise title
+Nueva contraseña (opcional) ||| Pasahitz berria (aukerakoa) ||| New password (optional)
+Prepara el esquema, guarda el ejercicio y repártelo. Al abrirlo, los alumnos tendrán estos ajustes. Mientras el modo profesor está activo, la ayuda siempre está disponible. ||| Prestatu eskema, gorde ariketa eta banatu. Irekitzean, ikasleek ezarpen hauek izango dituzte. Irakasle modua aktibo dagoen bitartean, laguntza beti dago eskuragarri. ||| Prepare the diagram, save the exercise and hand it out. When they open it, students will get these settings. While teacher mode is on, help is always available.
+Salir del modo profesor ||| Irten irakasle modutik ||| Leave teacher mode
+Guardar ajustes ||| Gorde ezarpenak ||| Save settings
+Contraseña cambiada. ||| Pasahitza aldatu da. ||| Password changed.
+Guardar ejercicio ||| Gorde ariketa ||| Save exercise
+Se ha intentado descargar ||| Deskargatzen saiatu da: ||| We tried to download
+. Si tu navegador no ha descargado nada, copia este texto y pégalo en un archivo de texto con extensión ||| . Zure nabigatzaileak ezer deskargatu ez badu, kopiatu testu hau eta itsatsi luzapen hau duen testu-fitxategi batean: ||| . If your browser has not downloaded anything, copy this text and paste it into a text file with the extension
+Si tu navegador no ha descargado nada, copia este texto y pégalo en un archivo de texto con extensión ||| Zure nabigatzaileak ezer deskargatu ez badu, kopiatu testu hau eta itsatsi luzapen hau duen testu-fitxategi batean: ||| If your browser has not downloaded anything, copy this text and paste it into a text file with the extension
+El archivo incluye el esquema, el montaje 3D y los ajustes del profesor. Sirve tanto para repartir el ejercicio como para entregar el trabajo del alumno. ||| Fitxategiak eskema, 3D muntaketa eta irakaslearen ezarpenak ditu. Ariketa banatzeko zein ikaslearen lana entregatzeko balio du. ||| The file includes the diagram, the 3D assembly and the teacher settings. Use it both to hand out the exercise and to submit the student's work.
+Abrir ejercicio ||| Ireki ariketa ||| Open exercise
+Elige un archivo ||| Aukeratu fitxategi bat ||| Choose a file
+o pega aquí su contenido. ||| edo itsatsi hemen haren edukia. ||| or paste its content here.
+Elegir archivo… ||| Aukeratu fitxategia… ||| Choose file…
+Abrir texto pegado ||| Ireki itsatsitako testua ||| Open pasted text
+No se ha podido abrir: ||| Ezin izan da ireki: ||| Could not open:
+Ejercicio abierto. ||| Ariketa irekita. ||| Exercise opened.
+Solo el profesor puede crear un esquema nuevo. ||| Irakasleak bakarrik sor dezake eskema berri bat. ||| Only the teacher can create a new diagram.
+Empieza con un esquema en blanco o con un ejemplo. ||| Hasi eskema huts batekin edo adibide batekin. ||| Start with a blank diagram or with an example.
+Esquema en blanco ||| Eskema hutsa ||| Blank diagram
+No hay esquema con el que comparar. ||| Ez dago alderatzeko eskemarik. ||| There is no diagram to compare with.
+Dibuja o abre un esquema en la pestaña 1. ||| Marraztu edo ireki eskema bat 1. fitxan. ||| Draw or open a diagram in tab 1.
+El esquema tiene errores. ||| Eskemak akatsak ditu. ||| The diagram has errors.
+Correcto. ||| Zuzena. ||| Correct.
+El montaje coincide con el esquema. ||| Muntaketa eskemarekin bat dator. ||| The assembly matches the diagram.
+El montaje no coincide con el esquema. ||| Muntaketa ez dator bat eskemarekin. ||| The assembly does not match the diagram.
+{0} diferencias. ||| {0} desberdintasun. ||| {0} differences.
+{0} diferencia. ||| {0} desberdintasun. ||| {0} difference.
+Ver qué está mal ||| Ikusi zer dagoen gaizki ||| See what is wrong
+Revisa tu cableado. ||| Berrikusi zure kableatua. ||| Check your wiring.
+Se borrarán todos los cables del montaje 3D. Los aparatos se quedan donde están. ||| 3D muntaketako kable guztiak ezabatuko dira. Aparatuak dauden lekuan geratuko dira. ||| All cables of the 3D assembly will be deleted. The devices stay where they are.
+Quitar cables ||| Kendu kableak ||| Remove cables
+Cancelar ||| Utzi ||| Cancel
+Copiar ||| Kopiatu ||| Copy
+Copiado. ||| Kopiatuta. ||| Copied.
+Cerrar ||| Itxi ||| Close
+Entrar ||| Sartu ||| Enter
+Función ||| Funtzioa ||| Function
+TON · retardo a la conexión ||| TON · konexio-atzerapena ||| TON · on-delay
+TOFF · retardo a la desconexión ||| TOFF · deskonexio-atzerapena ||| TOFF · off-delay
+TON/TOFF · retardo a ambas ||| TON/TOFF · biak atzeratuta ||| TON/TOFF · on and off delay
+Configuración [C] ||| Konfigurazioa [C] ||| Configuration [C]
+Rearme [r] ||| Berrarmatzea [r] ||| Reset [r]
+Retardo [d] ||| Atzerapena [d] ||| Delay [d]
+Tiempo (s) ||| Denbora (s) ||| Time (s)
+C.01 · contactos equivalentes (2 NC / OSSD) ||| C.01 · kontaktu baliokideak (2 NC / OSSD) ||| C.01 · equivalent contacts (2 NC / OSSD)
+C.02 · contactos antivalentes (NA + NC) ||| C.02 · kontaktu antibaliokideak (NO + NC) ||| C.02 · antivalent contacts (NO + NC)
+C.03 · alfombra / borde sensible ||| C.03 · alfonbra / ertz sentikorra ||| C.03 · safety mat / sensitive edge
+C.04 · mando bimanual ||| C.04 · bi eskuko agintea ||| C.04 · two-hand control
+r.01 · manual (X1, al soltar el pulsador) ||| r.01 · eskuzkoa (X1, sakagailua askatzean) ||| r.01 · manual (X1, on releasing the button)
+r.02 · automático ||| r.02 · automatikoa ||| r.02 · automatic
+d.-- · sin retardo ||| d.-- · atzerapenik gabe ||| d.-- · no delay
+d.01 · retardo a la desconexión ||| d.01 · deskonexio-atzerapena ||| d.01 · off-delay
+d.02 · retardo a la conexión ||| d.02 · konexio-atzerapena ||| d.02 · on-delay
+d.03 · desvío de tiempo ||| d.03 · denbora-desbideraketa ||| d.03 · time bypass
+d.04 · reinicio de tiempo ||| d.04 · denbora-berrabiaraztea ||| d.04 · time restart
+Pulsador y muelle ||| Sakagailua eta malgukia ||| Push button and spring
+Palanca con enclavamiento ||| Palanka blokeoarekin ||| Lever with detent
+Rodillo (final de carrera) ||| Arrabola (ibilbide-amaiera) ||| Roller (limit switch)
+Pilotaje neumático y muelle ||| Pilotatze pneumatikoa eta malgukia ||| Pneumatic pilot and spring
+Solenoide y muelle ||| Solenoidea eta malgukia ||| Solenoid and spring
+Biestable por pilotaje ||| Egonkortasun bikoitza pilotatzez ||| Bistable, pilot operated
+Biestable por solenoides ||| Egonkortasun bikoitza solenoideez ||| Bistable, solenoid operated
+Taller: puerta abierta (arriba) ||| Tailerra: atea irekita (goian) ||| Workshop: door open (top)
+Taller: puerta cerrada (abajo) ||| Tailerra: atea itxita (behean) ||| Workshop: door closed (bottom)
+Taller: obstáculo bajo la puerta ||| Tailerra: oztopoa atearen azpian ||| Workshop: obstacle under the door
+Taller: caja al principio de la cinta ||| Tailerra: kutxa zintaren hasieran ||| Workshop: box at the start of the belt
+Taller: caja al final de la cinta ||| Tailerra: kutxa zintaren amaieran ||| Workshop: box at the end of the belt
+Taller: calderín a presión máxima (8 bar) ||| Tailerra: depositua presio maximoan (8 bar) ||| Workshop: air tank at maximum pressure (8 bar)
+puerta arriba ||| atea goian ||| door up
+puerta abajo ||| atea behean ||| door down
+obstáculo ||| oztopoa ||| obstacle
+caja inicio ||| kutxa hasieran ||| box at start
+caja final ||| kutxa amaieran ||| box at end
+puerta abierta ||| atea irekita ||| door open
+puerta cerrada ||| atea itxita ||| door closed
+obstáculo bajo la puerta ||| oztopoa atearen azpian ||| obstacle under the door
+caja al principio de la cinta ||| kutxa zintaren hasieran ||| box at the start of the belt
+caja al final de la cinta ||| kutxa zintaren amaieran ||| box at the end of the belt
+calderín a presión máxima (8 bar) ||| depositua presio maximoan (8 bar) ||| air tank at maximum pressure (8 bar)
+Lo acciona ||| Eragilea ||| Operated by
+Cilindro {0} fuera (+) ||| {0} zilindroa kanpoan (+) ||| Cylinder {0} out (+)
+Cilindro {0} dentro (−) ||| {0} zilindroa barruan (−) ||| Cylinder {0} in (−)
+(sin asignar) ||| (esleitu gabe) ||| (not assigned)
