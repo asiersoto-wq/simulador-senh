@@ -72,3 +72,7 @@ La fuente es la ABB CP-E 24/5.0 (1SVR427034R0000). El modelo 3D está hecho a pa
 ## Fondo del taller en el montaje 3D
 
 El montaje 3D está dentro de una panorámica de 360° hecha con fotos del taller del centro (img/taller.jpg), con suelo y techo, para que en el PC y en las gafas VR se vea el aula alrededor. El botón «Fondo taller» de la barra del 3D lo quita o lo vuelve a poner (se recuerda en el navegador).
+
+## Rótulos grandes (pensados para las gafas VR)
+
+Cada aparato montado lleva encima un rótulo oscuro grande con su nombre (KM1, Q1…), y los números de borne son más grandes y van sobre fondo blanco. Además, al apuntar a un borne con el ratón o con el mando de las gafas aparece una «lupa» amarilla con el aparato y el borne en grande (por ejemplo «KM1 : A1»), siempre visible por delante.

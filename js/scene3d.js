@@ -40,7 +40,7 @@
     const t = new T.CanvasTexture(c); t.anisotropy = 4; texCache.set(key, t); return t;
   }
   function label(text, w, h, x, y, z, opt) {
-    const o = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ map: labelTex(String(text), opt || {}), transparent: !(opt && opt.bg) }));
+    const o = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ map: labelTex(String(text), opt || {}), transparent: !(opt && opt.bg) || /rgba/.test(opt.bg) }));
     o.position.set(x, y, z); return o;
   }
   // borne de tornillo (eléctrico) o racor (fluido)
@@ -55,7 +55,8 @@
     }
     s.userData = { screw: term };
     g.add(s); g.userData.screws[term] = s;
-    g.add(label(term, 0.9, 0.42, x, y + (below ? -0.6 : 0.6), z + 0.01, { size: 80, fg: '#1b1e21' }));
+    const n = String(term).length, lw = Math.max(0.62, 0.34 * n + 0.22), lh = 0.62;
+    g.add(label(term, lw, lh, x, y + (below ? -0.72 : 0.72), z + 0.02, { size: 112, fg: '#111', bg: 'rgba(255,255,255,0.82)', pw: Math.round(128 * lw / lh), ph: 128 }));
   }
 
   // ---------- modelos ----------
@@ -692,6 +693,7 @@
       if (!m3.groups[pc.key]) {
         const g = new T.Group(); g.userData = { key: pc.key, tag: pc.tag, type: pc.type, build: pc.build, sig: JSON.stringify(pc.p), screws: {} };
         g.userData.dim = BUILD[pc.build](g, pc.tag, pc.p);
+        if (pc.build !== 'kmaux') addBadge(g, pc.tag);
         g.traverse(o => { o.userData.dev = pc.key; });
         world.add(g); m3.groups[pc.key] = g;
       }
@@ -703,6 +705,25 @@
     boardGroup.visible = list.some(pc => placeOf(pc.build) === 'board');
     placeAll(); rebuildConns(); refreshState(); m3.renderSide(); m3.updateEasel();
   };
+  // etiqueta grande con el nombre del aparato, encima y delante, para leerla bien en las gafas VR
+  function addBadge(g, tag) {
+    g.updateMatrixWorld(true); const bb = new T.Box3().setFromObject(g);
+    const t = String(tag), h = 1.5, w = Math.max(2.4, 0.62 * t.length + 0.8);
+    const b = label(t, w, h, (bb.min.x + bb.max.x) / 2, bb.max.y + h / 2 + 0.15, bb.max.z + 0.4, { size: 104, fg: '#fff', bg: 'rgba(27,30,33,0.88)', pw: Math.round(128 * w / h), ph: 128 });
+    b.userData.badge = true; g.add(b);
+  }
+  // lupa: al apuntar a un borne (ratón o mando VR) aparece su nombre en grande
+  let mag = null;
+  function showMag(o) {
+    if (mag) { world.remove(mag); mag = null; }
+    if (!o || !o.userData.screw) return;
+    const g = m3.groups[o.userData.dev]; if (!g) return;
+    const t = g.userData.tag + ' : ' + o.userData.screw, h = 2.4, w = 0.95 * t.length + 1.4;
+    mag = label(t, w, h, 0, 0, 0, { size: 104, fg: '#1b1e21', bg: 'rgba(255,200,60,0.95)', pw: Math.round(128 * w / h), ph: 128 });
+    mag.material.depthTest = false; mag.renderOrder = 10;
+    const v = new T.Vector3(); o.getWorldPosition(v); world.worldToLocal(v); mag.position.set(v.x, v.y + 2.4, v.z + 3);
+    world.add(mag);
+  }
   function placeAll() {
     Object.entries(m3.groups).forEach(([k, g]) => {
       const p = S.asm.pos[k]; if (!p) return;
@@ -867,7 +888,7 @@
   function hover(o) {
     if (hovered === o) return;
     if (hovered && hovered.material && hovered.userData.screw) hovered.material.emissive.set('#000');
-    hovered = o;
+    hovered = o; showMag(o);
     if (o && o.material && o.userData.screw) o.material.emissive.set('#ff8a1f');
     if (!renderer.xr.isPresenting) renderer.domElement.style.cursor = o ? 'pointer' : '';
   }
