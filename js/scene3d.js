@@ -44,7 +44,7 @@
     o.position.set(x, y, z); return o;
   }
   // borne de tornillo (eléctrico) o racor (fluido)
-  function screw(g, term, x, y, z, below, kind) {
+  function screw(g, term, x, y, z, below, kind, inner) {
     let s;
     if (kind === 'p' || kind === 'h') {
       s = cyl(kind === 'h' ? 0.42 : 0.32, 0.5, (kind === 'h' ? MAT.brass : mat('#2f6fbf')).clone(), x, y, z + 0.25, 'z');
@@ -55,8 +55,10 @@
     }
     s.userData = { screw: term };
     g.add(s); g.userData.screws[term] = s;
-    const n = String(term).length, lw = Math.max(0.62, 0.34 * n + 0.22), lh = 0.62;
-    g.add(label(term, lw, lh, x, y + (below ? -0.72 : 0.72), z + 0.02, { size: 112, fg: '#111', bg: 'rgba(255,255,255,0.82)', pw: Math.round(128 * lw / lh), ph: 128 }));
+    // inner: rótulo hacia dentro y algo más pequeño (bloques frontales que no deben tapar los bornes del contactor)
+    const n = String(term).length, lh = inner ? 0.44 : 0.62, lw = Math.max(lh, (0.34 * n + 0.22) * lh / 0.62), dy = inner ? -0.53 : 0.72;
+    const tl = label(term, lw, lh, x, y + (below ? -dy : dy), z + 0.02, { size: 112, fg: '#111', bg: 'rgba(255,255,255,0.82)', pw: Math.round(128 * lw / lh), ph: 128 });
+    tl.raycast = () => { }; g.add(tl);
   }
 
   // ---------- modelos ----------
@@ -206,31 +208,41 @@
     sin: (g, tag) => sensorBody(g, tag, 'in'),
     sca: (g, tag) => sensorBody(g, tag, 'ca'),
     km(g, tag) {
-      g.add(box(5.4, 8.5, 6.5, MAT.grey, 0, 0, 4.0));
-      g.add(box(4.6, 5.0, 2.6, MAT.light, 0, -0.2, 8.05));
-      ['A1', '1', '3', '5', '13', '21'].forEach((t, i) => screw(g, t, -2.25 + i * 0.9, 3.55, 7.25));
-      ['A2', '2', '4', '6', '14', '22'].forEach((t, i) => screw(g, t, -2.25 + i * 0.9, -3.55, 7.25, true));
-      g.add(box(1.4, 1.0, 0.1, MAT.dark, 0, 1.3, 9.4));
-      const flag = box(1.1, 0.45, 0.2, MAT.white.clone(), 0, 1.5, 9.45); g.add(flag); g.userData.flag = flag;
-      g.add(label(tag, 3.4, 1.2, 0, -0.8, 9.37, { bg: '#f7f7f5', size: 76 }));
-      g.add(label('CONTACTOR', 3.4, 0.5, 0, -1.8, 9.37, { size: 44, fg: '#555' }));
-      return { w: 5.4, h: 8.5 };
+      // Schneider TeSys D LC1D09BD (bobina 24 V DC): 45 × 77 × 93 mm, bornes como en el aparato
+      const W = 4.5, blue = mat('#2d4a73'), white = MAT.white, cream = mat('#f1f0ea');
+      g.add(box(W, 7.7, 6.0, cream, 0, 0, 3.0));
+      g.add(box(W, 1.9, 1.6, cream, 0, 2.9, 6.8));            // arriba: 1/L1 3/L2 5/L3
+      g.add(box(W, 1.9, 1.6, blue, 0, -2.9, 6.8));            // abajo (base azul): 2/T1 4/T2 6/T3
+      g.add(box(W, 3.9, 2.6, white, 0, 0, 7.3));              // frontal con contactos auxiliares y bobina
+      ['1', '3', '5'].forEach((t, i) => screw(g, t, -1.5 + i * 1.5, 2.9, 7.6));
+      ['2', '4', '6'].forEach((t, i) => screw(g, t, -1.5 + i * 1.5, -2.9, 7.6, true));
+      ['13', '21', 'A1'].forEach((t, i) => screw(g, t, -1.5 + i * 1.5, 1.45, 8.6));
+      ['14', '22', 'A2'].forEach((t, i) => screw(g, t, -1.5 + i * 1.5, -1.45, 8.6, true));
+      g.add(box(2.7, 1.55, 0.7, blue, -0.15, 0.0, 8.95));    // ventana azul del portacontactos
+      g.add(box(1.3, 0.5, 0.1, MAT.dark, -0.15, 0.45, 9.31));
+      const flag = box(1.0, 0.36, 0.2, MAT.white.clone(), -0.15, 0.45, 9.38); g.add(flag); g.userData.flag = flag; g.userData.flagY = 0.45;
+      g.add(label(tag, 2.2, 0.55, -0.15, -0.35, 9.31, { bg: '#ffffff', size: 90, pw: 256, ph: 64 }));
+      const side = label('Schneider  LC1D09BD  24V DC', 6.5, 0.7, -W / 2 - 0.01, 1.2, 4.2, { size: 70, fg: '#2d4a73', pw: 1024, ph: 110 }); side.rotation.y = -Math.PI / 2; g.add(side);
+      g.add(label('+', 0.4, 0.4, 2.0, 2.15, 8.62, { size: 100, fg: '#333', pw: 64, ph: 64 }));
+      g.add(label('−', 0.4, 0.4, 2.0, -2.15, 8.62, { size: 100, fg: '#333', pw: 64, ph: 64 }));
+      return { w: 4.5, h: 7.7 };
     },
     kmaux(g, tag) {
-      g.add(box(4.4, 4.8, 2.2, MAT.light, 0, 0, 1.1));
-      ['53', '61', '71', '83'].forEach((t, i) => screw(g, t, -1.5 + i, 1.75, 2.2));
-      ['54', '62', '72', '84'].forEach((t, i) => screw(g, t, -1.5 + i, -1.75, 2.2, true));
-      g.add(label(tag + ' · aux', 3.4, 0.8, 0, 0, 2.21, { bg: '#f7f7f5', size: 60 }));
-      return { w: 4.4, h: 4.8 };
+      // bloque frontal LADN: cabe entre las filas 13/21/A1 y 14/22/A2 del contactor, que siguen accesibles
+      g.add(box(4.4, 2.3, 1.6, MAT.light, 0, 0, 0.8));
+      ['53', '61', '71', '83'].forEach((t, i) => screw(g, t, -1.5 + i, 0.8, 1.6, false, null, true));
+      ['54', '62', '72', '84'].forEach((t, i) => screw(g, t, -1.5 + i, -0.8, 1.6, true, null, true));
+      return { w: 4.4, h: 2.3 };
     },
     kt_front(g, tag, p) {
-      g.add(box(4.4, 4.8, 2.6, mat('#9aa1a7'), 0, 0, 1.3));
-      g.add(cyl(1.0, 0.5, MAT.orange, 0.9, 0, 2.8, 'z'));
-      ['55', '67'].forEach((t, i) => screw(g, t, -1.3 + i * 1.3, 1.75, 2.6));
-      ['56', '68'].forEach((t, i) => screw(g, t, -1.3 + i * 1.3, -1.75, 2.6, true));
-      g.add(label(`${tag} ${p.mode === 'TONOFF' ? 'ON/OFF' : p.mode} ${p.T}s`, 2.6, 0.7, -1.0, 0, 2.61, { bg: '#f7f7f5', size: 54, pw: 384 }));
-      const led = box(0.35, 0.35, 0.1, mat('#333', { emissive: '#2bd94a', emissiveIntensity: 0 }), 1.8, 1.7, 2.62); g.add(led); g.userData.led = led;
-      return { w: 4.4, h: 4.8 };
+      // bloque frontal temporizado (tipo LADT/LADR): cabe entre las filas de bornes del contactor
+      g.add(box(4.4, 2.3, 1.6, mat('#9aa1a7'), 0, 0, 0.8));
+      g.add(cyl(0.5, 0.4, MAT.orange, 1.35, 0.35, 1.8, 'z'));
+      ['55', '67'].forEach((t, i) => screw(g, t, -1.6 + i, 0.8, 1.6, false, null, true));
+      ['56', '68'].forEach((t, i) => screw(g, t, -1.6 + i, -0.8, 1.6, true, null, true));
+      g.add(label(`${p.mode === 'TONOFF' ? 'ON/OFF' : p.mode} ${p.T}s`, 1.5, 0.42, 1.3, -0.7, 1.61, { bg: '#f7f7f5', size: 64, pw: 320, ph: 90 }));
+      const led = box(0.3, 0.3, 0.1, mat('#333', { emissive: '#2bd94a', emissiveIntensity: 0 }), 0.4, 0.8, 1.62); g.add(led); g.userData.led = led;
+      return { w: 4.4, h: 2.3 };
     },
     kt_din(g, tag, p) {
       g.add(box(3.6, 8.5, 6, mat('#7f878e'), 0, 0, 3.75));
@@ -727,7 +739,7 @@
   function placeAll() {
     Object.entries(m3.groups).forEach(([k, g]) => {
       const p = S.asm.pos[k]; if (!p) return;
-      if (p.host && S.asm.pos[p.host]) { const h = S.asm.pos[p.host]; g.position.set(h.x, h.y - 0.2, 9.35); }
+      if (p.host && S.asm.pos[p.host]) { const h = S.asm.pos[p.host]; g.position.set(h.x, h.y, 9.35); }
       else g.position.set(p.x, p.y, 0);
     });
     scene.updateMatrixWorld();
@@ -834,7 +846,7 @@
       if (u.lev) u.lev.rotation.z = u.type === 'v43' ? -(st.pos || 0) * 0.5 : (st.act ? -0.5 : 0.3);
       if (u.roller) u.roller.rotation.z = st.act ? 0.35 : 0;
       const en = m3.sim && m3.sim.en[u.tag];
-      if (u.flag) { u.flag.position.y = en ? 1.05 : 1.5; u.flag.material.color.set(en ? '#e03131' : '#eeeeea'); }
+      if (u.flag) { const fy = u.flagY != null ? u.flagY : 1.5; u.flag.position.y = en ? fy - 0.4 : fy; u.flag.material.color.set(en ? '#e03131' : '#eeeeea'); }
       if (u.led) u.led.material.emissiveIntensity = st.out || (u.type === 'fa' && st.on) || (S.DEV[u.type].sensor && st.pw && st.det) ? 1.5 : 0;
       if (u.horn) u.horn.material.emissiveIntensity = m3.sim && m3.sim.lit[u.tag] ? 1.2 : 0;
       if (u.led14) u.led14.material.emissiveIntensity = st.y14 ? 1.5 : 0;

@@ -76,3 +76,7 @@ El montaje 3D está dentro de una panorámica de 360° hecha con fotos del talle
 ## Rótulos grandes (pensados para las gafas VR)
 
 Cada aparato montado lleva encima un rótulo oscuro grande con su nombre (KM1, Q1…), y los números de borne son más grandes y van sobre fondo blanco. Además, al apuntar a un borne con el ratón o con el mando de las gafas aparece una «lupa» amarilla con el aparato y el borne en grande (por ejemplo «KM1 : A1»), siempre visible por delante.
+
+## Contactor Schneider TeSys D LC1D09BD (bobina 24 V DC)
+
+El contactor del 3D es el LC1D09BD que se usa en el taller (45 × 77 × 93 mm). Los bornes están donde en el aparato: arriba del todo 1/L1, 3/L2, 5/L3 (parte blanca); debajo 13 NO, 21 NC y A1 (+); bajo la ventana azul del portacontactos 14 NO, 22 NC y A2 (−); y abajo del todo, en la base azul, 2/T1, 4/T2, 6/T3. El bloque de contactos auxiliares frontal y el temporizador frontal se colocan sobre la ventana, entre las dos filas de bornes, para que A1/A2, 13/14 y 21/22 sigan accesibles.
