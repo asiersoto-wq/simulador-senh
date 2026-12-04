@@ -454,11 +454,12 @@
     renderer.xr.enabled = true; renderer.xr.setReferenceSpaceType('local-floor');
     host.appendChild(renderer.domElement);
     scene = new T.Scene(); scene.background = new T.Color('#e7e9eb');
-    camera = new T.PerspectiveCamera(30, 1, 0.5, 1200);
+    camera = new T.PerspectiveCamera(30, 1, 0.5, 2500);
     scene.add(new T.HemisphereLight('#ffffff', '#8a939b', 0.55));
     const sun = new T.DirectionalLight('#ffffff', 0.6); sun.position.set(-30, 50, 80); scene.add(sun);
     const fill = new T.DirectionalLight('#ffffff', 0.25); fill.position.set(40, -20, 30); scene.add(fill);
     world = new T.Group(); scene.add(world);
+    initWorkshop();
     // armario eléctrico
     world.add(box(PANEL.x1 - PANEL.x0 + 2, PANEL.y1 - PANEL.y0 + 2, 0.4, MAT.plate, 0, 0, -0.2));
     world.add(box(PANEL.x1 - PANEL.x0 + 6, PANEL.y1 - PANEL.y0 + 6, 3, mat('#b9bfc4'), 0, 0, -1.9));
@@ -494,6 +495,31 @@
     initEasel(); initXR();
     renderer.setAnimationLoop(loop);
   }
+  // ---------- fondo: taller real (panorámica cilíndrica con las fotos del aula) ----------
+  const BG_KEY = 'senh.bg';
+  function initWorkshop() {
+    const R = 700, FLOOR = -120, H = R * Math.PI / 2 * 825 / 1024, HZ = 30, top = HZ + H * 0.4;
+    const g = new T.Group(); g.name = 'taller'; world.add(g); m3.bgGroup = g;
+    const tex = new T.TextureLoader().load('img/taller.jpg', () => { m3.bgReady = true; });
+    tex.wrapS = T.RepeatWrapping; tex.repeat.x = -1; tex.offset.x = 0.634;
+    const cyl = new T.Mesh(new T.CylinderGeometry(R, R, H, 96, 1, true), new T.MeshBasicMaterial({ map: tex, side: T.BackSide, toneMapped: false, depthWrite: false }));
+    cyl.position.y = top - H / 2; cyl.renderOrder = -3; g.add(cyl);
+    const fc = document.createElement('canvas'); fc.width = fc.height = 256; const fx = fc.getContext('2d');
+    const gr = fx.createRadialGradient(128, 128, 0, 128, 128, 128); gr.addColorStop(0, 'rgba(179,175,166,1)'); gr.addColorStop(0.72, 'rgba(179,175,166,1)'); gr.addColorStop(1, 'rgba(179,175,166,0)');
+    fx.fillStyle = gr; fx.fillRect(0, 0, 256, 256);
+    const floor = new T.Mesh(new T.CircleGeometry(R * 0.62, 64), new T.MeshBasicMaterial({ map: new T.CanvasTexture(fc), transparent: true, depthWrite: false }));
+    floor.rotation.x = -Math.PI / 2; floor.position.y = FLOOR; floor.renderOrder = -1; g.add(floor);
+    const ceil = new T.Mesh(new T.CircleGeometry(R * 1.01, 64), new T.MeshBasicMaterial({ color: '#e9eae7', depthWrite: false }));
+    ceil.renderOrder = -2; ceil.rotation.x = Math.PI / 2; ceil.position.y = top - 0.5; g.add(ceil);
+    let on = true; try { on = localStorage.getItem(BG_KEY) !== '0'; } catch (e) { }
+    m3.setBackdrop(on);
+  }
+  m3.setBackdrop = on => {
+    if (!m3.bgGroup) return;
+    m3.bgGroup.visible = on; scene.background = new T.Color(on ? '#e9eae7' : '#e7e9eb');
+    try { localStorage.setItem(BG_KEY, on ? '1' : '0'); } catch (e) { }
+    const b = document.getElementById('btnBg'); if (b) b.setAttribute('aria-pressed', on);
+  };
   function resize() { const r = host.getBoundingClientRect(); if (!r.width) return; renderer.setSize(r.width, r.height); camera.aspect = r.width / r.height; camera.updateProjectionMatrix(); }
   m3.view = which => {
     if (which === 'easel' && easel) { const v = new T.Vector3(0, 0, 0); easel.getWorldPosition(v); const d = new T.Vector3(Math.sin(0.6), 0, Math.cos(0.6)).multiplyScalar(110); camera.position.copy(v).add(d); controls.target.copy(v); camera.lookAt(v); return; }

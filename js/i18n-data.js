@@ -2187,5 +2187,13 @@ window.SENH=window.SENH||{};SENH.i18nLoad({
 "Apertura (%)": {
 "eu": "Irekiera (%)",
 "en": "Opening (%)"
+},
+"Fondo taller": {
+"eu": "Tailerreko hondoa",
+"en": "Workshop background"
+},
+"Mostrar u ocultar las fotos del taller de fondo": {
+"eu": "Erakutsi edo ezkutatu tailerreko argazkiak hondoan",
+"en": "Show or hide the workshop photos in the background"
 }
 });

@@ -68,3 +68,7 @@ Deja pasar el aire libre de 1 a 2 (antirretorno) y lo estrangula de 2 a 1. Su ap
 ## Fuente de alimentación ABB CP-E 24/5.0
 
 La fuente es la ABB CP-E 24/5.0 (1SVR427034R0000). El modelo 3D está hecho a partir de las medidas de la hoja de datos de ABB (63,2 × 123,6 × 123,6 mm), porque ABB no publica el CAD en una descarga directa. Bornes como en el aparato: abajo entrada ⏚ (PE), L y N (115-230 V AC); arriba L-, L-, L+, L+ y el contacto 13-14 «OUTPUT OK», que se cierra cuando la salida de 24 V está bien. Los dos L+ (y los dos L-) están unidos por dentro: en el 3D se puede usar cualquiera de los dos. Tiene LED OUTPUT OK (verde), OUTPUT LOW (rojo), potenciómetro OUTPUT Adjust y conmutador single/parallel (decorativos).
+
+## Fondo del taller en el montaje 3D
+
+El montaje 3D está dentro de una panorámica de 360° hecha con fotos del taller del centro (img/taller.jpg), con suelo y techo, para que en el PC y en las gafas VR se vea el aula alrededor. El botón «Fondo taller» de la barra del 3D lo quita o lo vuelve a poner (se recuerda en el navegador).

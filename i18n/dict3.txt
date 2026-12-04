@@ -175,3 +175,5 @@ Apertura del regulador ||| Erregulagailuaren irekiera ||| Flow control opening
 Apertura del regulador (%) ||| Erregulagailuaren irekiera (%) ||| Flow control opening (%)
 Apertura ||| Irekiera ||| Opening
 Apertura (%) ||| Irekiera (%) ||| Opening (%)
+Fondo taller ||| Tailerreko hondoa ||| Workshop background
+Mostrar u ocultar las fotos del taller de fondo ||| Erakutsi edo ezkutatu tailerreko argazkiak hondoan ||| Show or hide the workshop photos in the background
