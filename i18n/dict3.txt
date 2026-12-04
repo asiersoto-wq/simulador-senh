@@ -177,3 +177,14 @@ Apertura ||| Irekiera ||| Opening
 Apertura (%) ||| Irekiera (%) ||| Opening (%)
 Fondo taller ||| Tailerreko hondoa ||| Workshop background
 Mostrar u ocultar las fotos del taller de fondo ||| Erakutsi edo ezkutatu tailerreko argazkiak hondoan ||| Show or hide the workshop photos in the background
+Canaleta ||| Kanaleta ||| Cable duct
+Canaletas ||| Kanaletak ||| Cable ducts
+Dibujar una canaleta en el armario: clic donde empieza y clic donde acaba ||| Marraztu kanaleta bat armairuan: klik hasten den lekuan eta klik amaitzen den lekuan ||| Draw a cable duct in the cabinet: click where it starts and click where it ends
+Canaletas entre carriles ||| Kanaletak errailen artean ||| Ducts between rails
+Quitar canaletas ||| Kendu kanaletak ||| Remove ducts
+{0} canaletas añadidas ||| {0} kanaleta gehituta ||| {0} ducts added
+Borrar canaleta ||| Ezabatu kanaleta ||| Delete duct
+Se quitarán todas las canaletas que has añadido. Los cables seguirán conectados. ||| Gehitu dituzun kanaleta guztiak kenduko dira. Kableak konektatuta jarraituko dute. ||| All the ducts you added will be removed. The cables stay connected.
+Canaleta: haz clic donde empieza y otra vez donde acaba (horizontal o vertical). Esc para terminar. ||| Kanaleta: egin klik hasten den lekuan eta berriro amaitzen den lekuan (horizontala edo bertikala). Esc amaitzeko. ||| Cable duct: click where it starts and again where it ends (horizontal or vertical). Esc to finish.
+Canaleta: elige dónde acaba ||| Kanaleta: aukeratu non amaitzen den ||| Cable duct: choose where it ends
+Canaleta seleccionada: pulsa Borrar para quitarla ||| Kanaleta hautatuta: sakatu Ezabatu kentzeko ||| Duct selected: press Delete to remove it

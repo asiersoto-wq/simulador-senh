@@ -2195,5 +2195,49 @@ window.SENH=window.SENH||{};SENH.i18nLoad({
 "Mostrar u ocultar las fotos del taller de fondo": {
 "eu": "Erakutsi edo ezkutatu tailerreko argazkiak hondoan",
 "en": "Show or hide the workshop photos in the background"
+},
+"Canaleta": {
+"eu": "Kanaleta",
+"en": "Cable duct"
+},
+"Canaletas": {
+"eu": "Kanaletak",
+"en": "Cable ducts"
+},
+"Dibujar una canaleta en el armario: clic donde empieza y clic donde acaba": {
+"eu": "Marraztu kanaleta bat armairuan: klik hasten den lekuan eta klik amaitzen den lekuan",
+"en": "Draw a cable duct in the cabinet: click where it starts and click where it ends"
+},
+"Canaletas entre carriles": {
+"eu": "Kanaletak errailen artean",
+"en": "Ducts between rails"
+},
+"Quitar canaletas": {
+"eu": "Kendu kanaletak",
+"en": "Remove ducts"
+},
+"{0} canaletas añadidas": {
+"eu": "{0} kanaleta gehituta",
+"en": "{0} ducts added"
+},
+"Borrar canaleta": {
+"eu": "Ezabatu kanaleta",
+"en": "Delete duct"
+},
+"Se quitarán todas las canaletas que has añadido. Los cables seguirán conectados.": {
+"eu": "Gehitu dituzun kanaleta guztiak kenduko dira. Kableak konektatuta jarraituko dute.",
+"en": "All the ducts you added will be removed. The cables stay connected."
+},
+"Canaleta: haz clic donde empieza y otra vez donde acaba (horizontal o vertical). Esc para terminar.": {
+"eu": "Kanaleta: egin klik hasten den lekuan eta berriro amaitzen den lekuan (horizontala edo bertikala). Esc amaitzeko.",
+"en": "Cable duct: click where it starts and again where it ends (horizontal or vertical). Esc to finish."
+},
+"Canaleta: elige dónde acaba": {
+"eu": "Kanaleta: aukeratu non amaitzen den",
+"en": "Cable duct: choose where it ends"
+},
+"Canaleta seleccionada: pulsa Borrar para quitarla": {
+"eu": "Kanaleta hautatuta: sakatu Ezabatu kentzeko",
+"en": "Duct selected: press Delete to remove it"
 }
 });

@@ -57,6 +57,7 @@
           <button data-mmode="test" aria-pressed="false">Probar</button>
         </div>
         <div class="seg" role="group" aria-label="Vista"><button data-view="all">General</button><button data-view="panel">Armario</button><button data-view="board">Fluidos</button></div>
+        <button id="btnDuct" aria-pressed="false" title="Dibujar una canaleta en el armario: clic donde empieza y clic donde acaba">Canaleta</button>
         <button id="btnCheck" class="primary">Comprobar</button>
         <button id="btnHelp" class="help" hidden>Ayuda</button>
         <button id="btnSch" aria-pressed="true">Esquema</button>
@@ -76,6 +77,9 @@
       <ul id="matList" class="devlist mat"></ul>
       <p id="cableInfo" class="muted small"></p>
       <button id="btnClear" class="danger mini">Quitar todos los cables</button>
+      <h3>Canaletas</h3>
+      <p id="ductInfo" class="muted small"></p>
+      <div class="ductbtns"><button id="btnStdDuct" class="mini">Canaletas entre carriles</button> <button id="btnClrDuct" class="danger mini">Quitar canaletas</button></div>
       <div id="helpList" class="helpList"></div>
     </aside>
   </section>

@@ -80,3 +80,12 @@ Cada aparato montado lleva encima un rótulo oscuro grande con su nombre (KM1, Q
 ## Contactor Schneider TeSys D LC1D09BD (bobina 24 V DC)
 
 El contactor del 3D es el LC1D09BD que se usa en el taller (45 × 77 × 93 mm). Los bornes están donde en el aparato: arriba del todo 1/L1, 3/L2, 5/L3 (parte blanca); debajo 13 NO, 21 NC y A1 (+); bajo la ventana azul del portacontactos 14 NO, 22 NC y A2 (−); y abajo del todo, en la base azul, 2/T1, 4/T2, 6/T3. El bloque de contactos auxiliares frontal y el temporizador frontal se colocan sobre la ventana, entre las dos filas de bornes, para que A1/A2, 13/14 y 21/22 sigan accesibles.
+
+## Canaletas en el armario
+
+En el montaje 3D se pueden poner canaletas en cualquier parte del armario:
+- **Canaleta** (barra del 3D): clic donde empieza y clic donde acaba. Queda horizontal o vertical, según hacia dónde se tire más. Esc termina. En las gafas VR está el mismo botón en el menú.
+- **Canaletas entre carriles** (panel lateral): pone de una vez dos horizontales entre los carriles y dos verticales a los lados.
+- Para quitar una, se hace clic en ella y se pulsa Supr (o «Borrar canaleta», o «Borrar» en las gafas). «Quitar canaletas» las quita todas. Las dos canaletas fijas de arriba y abajo del armario no se pueden borrar.
+
+Los cables eléctricos se canalizan solos: salen del borne hacia la canaleta más cercana (hasta 14 cm), van por dentro de la red de canaletas por el camino más corto (las canaletas que se cruzan o se tocan quedan unidas) y salen junto al otro borne. Los puentes cortos (menos de 5 cm) y los cables sin canaleta cerca van directos. Las canaletas se guardan con el montaje.

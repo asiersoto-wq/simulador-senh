@@ -412,6 +412,9 @@
     document.getElementById('fileIn').onchange = e => { const f = e.target.files[0]; if (!f) return; f.text().then(tryOpen); e.target.value = ''; };
     document.querySelectorAll('[data-mmode]').forEach(b => b.onclick = () => S.m3.setMode(b.dataset.mmode));
     document.querySelectorAll('[data-view]').forEach(b => b.onclick = () => S.m3.ready && S.m3.view(b.dataset.view));
+    document.getElementById('btnDuct').onclick = () => S.m3.ready && S.m3.setDuctMode(!S.m3.ductMode);
+    document.getElementById('btnStdDuct').onclick = () => S.m3.ready && S.m3.stdDucts();
+    document.getElementById('btnClrDuct').onclick = () => S.m3.ready && modal('Quitar canaletas', '<p>Se quitarán todas las canaletas que has añadido. Los cables seguirán conectados.</p>', [{ label: 'Cancelar' }, { label: 'Quitar canaletas', cls: 'danger', fn: () => S.m3.clearDucts() }]);
     document.getElementById('btnBg').onclick = e => S.m3.ready && S.m3.setBackdrop(e.currentTarget.getAttribute('aria-pressed') !== 'true');
     document.getElementById('btnCheck').onclick = check;
     document.getElementById('btnHelp').onclick = () => { if (!S.m3.ready) return; check(); if (S.m3.last) S.m3.showHelp(S.m3.last); };
