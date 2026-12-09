@@ -188,3 +188,8 @@ Se quitarán todas las canaletas que has añadido. Los cables seguirán conectad
 Canaleta: haz clic donde empieza y otra vez donde acaba (horizontal o vertical). Esc para terminar. ||| Kanaleta: egin klik hasten den lekuan eta berriro amaitzen den lekuan (horizontala edo bertikala). Esc amaitzeko. ||| Cable duct: click where it starts and again where it ends (horizontal or vertical). Esc to finish.
 Canaleta: elige dónde acaba ||| Kanaleta: aukeratu non amaitzen den ||| Cable duct: choose where it ends
 Canaleta seleccionada: pulsa Borrar para quitarla ||| Kanaleta hautatuta: sakatu Ezabatu kentzeko ||| Duct selected: press Delete to remove it
+Empieza con un esquema en blanco. ||| Hasi eskema huts batekin. ||| Start with a blank diagram.
+Ejemplos ||| Adibideak ||| Examples
+Los ejemplos están bloqueados. ||| Adibideak blokeatuta daude. ||| The examples are locked.
+Modo profesor: puedes abrir los ejemplos. ||| Irakasle modua: adibideak ireki ditzakezu. ||| Teacher mode: you can open the examples.
+Bloqueado ||| Blokeatuta ||| Locked

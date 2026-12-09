@@ -2239,5 +2239,25 @@ window.SENH=window.SENH||{};SENH.i18nLoad({
 "Canaleta seleccionada: pulsa Borrar para quitarla": {
 "eu": "Kanaleta hautatuta: sakatu Ezabatu kentzeko",
 "en": "Duct selected: press Delete to remove it"
+},
+"Empieza con un esquema en blanco.": {
+"eu": "Hasi eskema huts batekin.",
+"en": "Start with a blank diagram."
+},
+"Ejemplos": {
+"eu": "Adibideak",
+"en": "Examples"
+},
+"Los ejemplos están bloqueados.": {
+"eu": "Adibideak blokeatuta daude.",
+"en": "The examples are locked."
+},
+"Modo profesor: puedes abrir los ejemplos.": {
+"eu": "Irakasle modua: adibideak ireki ditzakezu.",
+"en": "Teacher mode: you can open the examples."
+},
+"Bloqueado": {
+"eu": "Blokeatuta",
+"en": "Locked"
 }
 });

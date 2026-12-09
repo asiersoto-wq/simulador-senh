@@ -89,3 +89,7 @@ En el montaje 3D se pueden poner canaletas en cualquier parte del armario:
 - Para quitar una, se hace clic en ella y se pulsa Supr (o «Borrar canaleta», o «Borrar» en las gafas). «Quitar canaletas» las quita todas. Las dos canaletas fijas de arriba y abajo del armario no se pueden borrar.
 
 Los cables eléctricos se canalizan solos: salen del borne hacia la canaleta más cercana (hasta 14 cm), van por dentro de la red de canaletas por el camino más corto (las canaletas que se cruzan o se tocan quedan unidas) y salen junto al otro borne. Los puentes cortos (menos de 5 cm) y los cables sin canaleta cerca van directos. Las canaletas se guardan con el montaje.
+
+## Ejemplos bloqueados
+
+Los ejemplos siguen en el simulador y se ven en «Nuevo», pero están bloqueados: aparecen en gris con un candado y no se pueden abrir. Al entrar por primera vez el simulador empieza con un esquema en blanco. Para que en el futuro el profesor pueda abrirlos con su contraseña basta con poner `SAMPLES_TEACHER_UNLOCK = true` en js/app.js: en modo profesor se desbloquean.

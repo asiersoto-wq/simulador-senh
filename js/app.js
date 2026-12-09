@@ -179,6 +179,10 @@
     ]) }
   };
   const sample = () => S.SAMPLES.marcha.build();
+  // Ejemplos bloqueados: se ven en «Nuevo» pero no se pueden abrir.
+  // Para que el profesor los abra con su contraseña, poner SAMPLES_TEACHER_UNLOCK a true.
+  const SAMPLES_TEACHER_UNLOCK = false;
+  S.samplesOpen = () => SAMPLES_TEACHER_UNLOCK && S.teacher;
   S.sample = sample;
 
   // ---------- estado y guardado ----------
@@ -375,11 +379,12 @@
   }
   function newDialog() {
     if (S.isLocked()) return S.toast('Solo el profesor puede crear un esquema nuevo.');
-    const m = modal('Nuevo', `<p>Empieza con un esquema en blanco o con un ejemplo.</p><div class="samples">${Object.entries(S.SAMPLES).map(([k, v]) => `<button data-sample="${k}">${esc(v.name)}</button>`).join('')}</div>`, [
+    const open = S.samplesOpen();
+    const m = modal('Nuevo', `<p>Empieza con un esquema en blanco.</p><h4 class="samplesH">Ejemplos</h4><p class="muted small">${open ? 'Modo profesor: puedes abrir los ejemplos.' : 'Los ejemplos están bloqueados.'}</p><div class="samples${open ? '' : ' locked'}">${Object.entries(S.SAMPLES).map(([k, v]) => `<button data-sample="${k}" ${open ? '' : 'disabled aria-disabled="true" title="Bloqueado"'}>${open ? '' : '<span class="lock" aria-hidden="true">🔒</span> '}${esc(v.name)}</button>`).join('')}</div>`, [
       { label: 'Cancelar' },
       { label: 'Esquema en blanco', cls: 'primary', fn: () => load2({ title: '', symbols: [], wires: [] }) }
     ]);
-    m.querySelectorAll('[data-sample]').forEach(b => b.onclick = () => { load2(S.SAMPLES[b.dataset.sample].build()); m.hidden = true; });
+    m.querySelectorAll('[data-sample]').forEach(b => b.onclick = () => { if (!S.samplesOpen()) return S.toast('Los ejemplos están bloqueados.'); load2(S.SAMPLES[b.dataset.sample].build()); m.hidden = true; });
   }
   function load2(doc) { S.doc = doc; S.asm = { pos: {}, cables: [], variant: {} }; afterLoad(); save(); }
 
@@ -400,7 +405,7 @@
 
   // ---------- arranque ----------
   function boot() {
-    if (!load()) { S.doc = sample(); S.asm = { pos: {}, cables: [], variant: {} }; }
+    if (!load()) { S.doc = { title: '', symbols: [], wires: [] }; S.asm = { pos: {}, cables: [], variant: {} }; }
     S.initSchematic();
     document.getElementById('exTitle').textContent = S.doc.title || '';
     document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => setTab(b.dataset.tab));

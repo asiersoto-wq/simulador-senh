@@ -163,6 +163,8 @@ button.help{border-color:var(--acc);color:var(--acc)}
 .wire.dp.fR polyline:not(.hit),.wire.dh.fR polyline:not(.hit){stroke:color-mix(in srgb,var(--sym) 55%,transparent);stroke-dasharray:6 4}
 .samples{display:grid;gap:6px}
 .samples button{text-align:left}
+.samples.locked button{opacity:.55;cursor:not-allowed;filter:grayscale(1)}
+.samplesH{margin:12px 0 2px}
 .variant{margin-top:4px;padding:4px 6px;font-size:13px;min-height:30px}
 .devlist.mat li span{display:flex;flex-direction:column}
 
