@@ -205,3 +205,34 @@ button.help{border-color:var(--acc);color:var(--acc)}
 .appop input[type=range]{width:140px}
 .appop input[type=number]{width:56px}
 .rng{display:flex;gap:8px;align-items:center}.rng input[type=range]{flex:1}.rng input[type=number]{width:60px}
+
+/* color de cable en el esquema */
+.wcolors{display:flex;align-items:center;gap:4px}
+.wcolors .wlab{font-size:13px;color:var(--muted,#666);margin-right:2px}
+.wsw{padding:4px;min-height:30px;min-width:30px;display:grid;place-items:center}
+.wsw i{display:block;width:18px;height:18px;border-radius:50%}
+.wsw[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc)}
+.wire.wc polyline:not(.hit){stroke-width:3}
+.wire.wc polyline.halo{stroke:var(--acc);stroke-width:7;opacity:.45}
+.wire.wc polyline.pe{stroke:#f2c200;stroke-dasharray:7 7}
+
+/* pestaña de teoría */
+#view-teo.on{display:flex}
+.teonavl{width:250px;flex:none;overflow:auto;padding:14px 10px;border-right:1px solid var(--line);background:var(--paper)}
+.teonavl h4{margin:14px 6px 6px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted,#666)}
+.teonavl h4:first-child{margin-top:0}
+.teonavl button{display:block;width:100%;text-align:left;border:0;background:transparent;padding:7px 10px;border-radius:6px;font-size:15px}
+.teonavl button[aria-pressed=true]{background:var(--acc);color:#fff}
+.teobody{flex:1;overflow:auto;padding:24px 40px 40px;max-width:900px;font-size:16px;line-height:1.55}
+.teobody h2{margin-top:0}
+.teobody li{margin:6px 0}
+.tt{border-collapse:collapse;margin:10px 0;width:100%}
+.tt th,.tt td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.tt th{background:var(--bg)}
+.cw{display:inline-block;width:26px;height:10px;border-radius:5px;vertical-align:middle;margin-right:6px}
+.cw.pe{background:repeating-linear-gradient(90deg,#2f9e44 0 7px,#f2c200 7px 12px)}
+.tq{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8px 0;background:var(--paper)}
+.tq summary{cursor:pointer;font-weight:600}
+.tq p{margin:8px 0 0}
+.teonav{display:flex;justify-content:space-between;margin-top:24px}
+@media (max-width:760px){#view-teo.on{flex-direction:column}.teonavl{width:auto;max-height:35vh;border-right:0;border-bottom:1px solid var(--line)}.teobody{padding:16px}}

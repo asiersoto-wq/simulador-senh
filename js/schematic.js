@@ -79,6 +79,25 @@
   S.schemWires = () => { refreshProps(); return S.doc.wires.map(w => { const a = symById(w.a[0]), b = symById(w.b[0]); return a && b ? [S.nodeOf(a, w.a[1]), S.nodeOf(b, w.b[1])] : null; }).filter(Boolean); };
 
   // ---------- deshacer ----------
+  // ---------- color de los cables ----------
+  const CNAME = { marron: 'Marrón', negro: 'Negro', gris: 'Gris', azul: 'Azul', rojo: 'Rojo', 'verde-amarillo': 'Tierra (verde-amarillo)' };
+  const swBg = k => k === 'verde-amarillo' ? 'repeating-linear-gradient(90deg,#2f9e44 0 6px,#f2c200 6px 10px)' : S.CABLE[k];
+  function wireSwatches(cur, attr) { return Object.keys(S.CABLE || {}).map(k => `<button class="swatch" data-${attr}="${k}" aria-pressed="${k === cur}"><i style="background:${swBg(k)}"></i><span>${S.tr(CNAME[k] || k)}</span></button>`).join(''); }
+  function setWireColor(w, k) {
+    if (S.isLocked() || !w) return;
+    snapDoc(); if (w.c === k) delete w.c; else w.c = k; changed(); renderProps();
+  }
+  function renderWireBar() {
+    const bar = document.getElementById('wColors'); if (!bar || !S.CABLE) return;
+    bar.innerHTML = `<span class="wlab">${S.tr('Cable:')}</span>` + Object.keys(S.CABLE).map(k => `<button class="wsw" data-wc="${k}" aria-pressed="${k === sch.wireColor}" title="${S.tr(CNAME[k])}" aria-label="${S.tr(CNAME[k])}"><i style="background:${swBg(k)}"></i></button>`).join('');
+    bar.querySelectorAll('[data-wc]').forEach(b => b.onclick = () => {
+      const k = b.dataset.wc; sch.wireColor = sch.wireColor === k ? null : k;
+      const w = sch.sel && sch.sel.w && S.doc.wires.find(x => x.id === sch.sel.w);
+      if (w && (domOf(w.a) || 'e') === 'e' && !S.isLocked()) { snapDoc(); if (sch.wireColor) w.c = sch.wireColor; else delete w.c; changed(); renderProps(); }
+      renderWireBar();
+    });
+  }
+  sch.renderWireBar = renderWireBar;
   function snapDoc() { sch.undo.push(JSON.stringify(S.doc)); if (sch.undo.length > 80) sch.undo.shift(); }
   function changed() { S.emit('doc'); render(); }
   sch.undoAct = () => { if (!sch.undo.length) return; S.doc = JSON.parse(sch.undo.pop()); sch.sel = null; changed(); renderProps(); };
@@ -126,7 +145,11 @@
     S.doc.wires.forEach(w => {
       const a = termPos(w.a), b = termPos(w.b); if (!a || !b) return;
       const pts = route(a, b, w.wp).map(p => p.join(',')).join(' ');
-      h += `<g class="wire ${wireClass(w)}${sch.sel && sch.sel.w === w.id ? ' sel' : ''}" data-wire="${w.id}"><polyline class="hit" points="${pts}"/><polyline points="${pts}"/></g>`;
+      const col = !sch.sim && w.c && S.CABLE && S.CABLE[w.c] && (domOf(w.a) || 'e') === 'e' ? w.c : null, isSel = sch.sel && sch.sel.w === w.id;
+      if (col) {
+        // cable con color elegido (tierra: verde con rayas amarillas)
+        h += `<g class="wire wc${isSel ? ' sel' : ''}" data-wire="${w.id}"><polyline class="hit" points="${pts}"/>${isSel ? `<polyline class="halo" points="${pts}"/>` : ''}<polyline style="stroke:${col === 'verde-amarillo' ? '#2f9e44' : S.CABLE[col]}" points="${pts}"/>${col === 'verde-amarillo' ? `<polyline class="pe" points="${pts}"/>` : ''}</g>`;
+      } else h += `<g class="wire ${wireClass(w)}${isSel ? ' sel' : ''}" data-wire="${w.id}"><polyline class="hit" points="${pts}"/><polyline points="${pts}"/></g>`;
     });
     counts.forEach((n, k) => { if (n > 1) { const p = termPos(k.split('|')); if (p) h += `<circle class="junc" cx="${p[0]}" cy="${p[1]}" r="3.5"/>`; } });
     S.doc.symbols.forEach(s => {
@@ -230,7 +253,9 @@
       const r = el.querySelector('#pRot'); if (r) r.onclick = rotateSel;
       const d = el.querySelector('#pDel'); if (d) d.onclick = deleteSel;
     } else if (sch.sel && sch.sel.w) {
-      el.innerHTML = `<h3>Conexión</h3><p class="muted">Une dos bornes o vías. Puedes borrarla con Supr.</p>${locked ? '' : '<div class="row"><button id="pDel" class="danger">Borrar</button></div>'}`;
+      const w = S.doc.wires.find(x => x.id === sch.sel.w), isE = w && (domOf(w.a) || 'e') === 'e';
+      el.innerHTML = `<h3>Conexión</h3><p class="muted">Une dos bornes o vías. Puedes borrarla con Supr.</p>${isE ? `<h4>Color del cable</h4><div class="colors">${wireSwatches(w.c, 'pc')}</div>` : ''}${locked ? '' : '<div class="row"><button id="pDel" class="danger">Borrar</button></div>'}`;
+      el.querySelectorAll('[data-pc]').forEach(b => b.onclick = () => setWireColor(w, b.dataset.pc));
       const d = el.querySelector('#pDel'); if (d) d.onclick = deleteSel;
     } else {
       const { devs, errors } = S.devicesFromDoc();
@@ -337,7 +362,7 @@
       if (end.join('|') !== sch.wire.a.join('|')) {
         const da = domOf(sch.wire.a), db = domOf(end);
         if (da && db && da !== db) { S.toast('No se puede unir un borne eléctrico con una vía neumática o hidráulica, ni neumática con hidráulica.'); return; }
-        snapDoc(); const w = { id: uid('w'), a: sch.wire.a, b: end, wp: sch.wire.wp }; S.doc.wires.push(w); sch.sel = { w: w.id };
+        snapDoc(); const w = { id: uid('w'), a: sch.wire.a, b: end, wp: sch.wire.wp }; if (sch.wireColor && (da || 'e') === 'e') w.c = sch.wireColor; S.doc.wires.push(w); sch.sel = { w: w.id };
       }
       sch.wire = null; changed(); renderProps(); return;
     }
@@ -431,6 +456,7 @@
     window.addEventListener('keydown', onKey);
     document.querySelectorAll('[data-smode]').forEach(b => b.onclick = () => sch.setMode(b.dataset.smode));
     document.getElementById('sFit').onclick = sch.fit;
+    renderWireBar();
     document.getElementById('sUndo').onclick = () => { if (!S.isLocked()) sch.undoAct(); };
     buildPalette();
     setInterval(tick, 60);

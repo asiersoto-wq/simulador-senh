@@ -193,3 +193,13 @@ Ejemplos ||| Adibideak ||| Examples
 Los ejemplos están bloqueados. ||| Adibideak blokeatuta daude. ||| The examples are locked.
 Modo profesor: puedes abrir los ejemplos. ||| Irakasle modua: adibideak ireki ditzakezu. ||| Teacher mode: you can open the examples.
 Bloqueado ||| Blokeatuta ||| Locked
+Teoría ||| Teoria ||| Theory
+Temas ||| Gaiak ||| Topics
+Cable: ||| Kablea: ||| Wire:
+Color del cable ||| Kablearen kolorea ||| Wire colour
+Marrón ||| Marroia ||| Brown
+Negro ||| Beltza ||| Black
+Gris ||| Grisa ||| Grey
+Azul ||| Urdina ||| Blue
+Rojo ||| Gorria ||| Red
+Tierra (verde-amarillo) ||| Lurra (berde-horia) ||| Earth (green-yellow)

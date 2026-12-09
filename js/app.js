@@ -303,6 +303,7 @@
     document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === 'view-' + t));
     if (t === 'm3d') { if (!S.m3.ready) S.init3D(); else S.m3.sync(); drawOverlay(); }
     if (t === 'tal') S.tal.show();
+    if (t === 'teo' && S.teoria) S.teoria.show();
     S.siren(null);
     try { localStorage.setItem(KEY + '.tab', t); } catch (e) { }
   }

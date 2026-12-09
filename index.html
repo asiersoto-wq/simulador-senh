@@ -19,6 +19,7 @@
     <button role="tab" data-tab="esq" aria-selected="true"><em>1</em> Esquema</button>
     <button role="tab" data-tab="m3d" aria-selected="false"><em>2</em> Montaje 3D</button>
     <button role="tab" data-tab="tal" aria-selected="false"><em>3</em> Taller</button>
+    <button role="tab" data-tab="teo" aria-selected="false"><em>4</em> Teoría</button>
   </nav>
   <div class="actions">
     <button id="btnNew">Nuevo</button>
@@ -40,6 +41,7 @@
         </div>
         <button id="sUndo" title="Deshacer (Ctrl+Z)">Deshacer</button>
         <button id="sFit">Ajustar vista</button>
+        <div class="wcolors" id="wColors" role="group" aria-label="Color del cable" data-notr></div>
         <span id="lockNote" class="lock" hidden>Esquema bloqueado por el profesor</span>
         <span id="schStatus" class="status"></span>
       </div>
@@ -88,7 +90,7 @@
       <div class="toolbar">
         <label class="tsel">Máquina <select id="talMachine"><option value="puerta">Puerta del taller</option><option value="cinta">Cinta transportadora</option><option value="prensa">Compresor y prensa</option></select></label>
         <div class="seg" role="group" aria-label="Qué controla la máquina"><button data-tsrc="esq" aria-pressed="true">Con el esquema</button><button data-tsrc="m3d" aria-pressed="false">Con el montaje 3D</button></div>
-        <div class="seg" role="group" aria-label="Vista"><button data-tview="general">Fondo taller</button><button data-tview="maq">Máquina</button><button data-tview="det">Detalle</button></div>
+        <div class="seg" role="group" aria-label="Vista"><button data-tview="general">Taller</button><button data-tview="maq">Máquina</button><button data-tview="det">Detalle</button></div>
         <span id="talAct" class="tact"></span>
         <button id="talReset">Reiniciar</button>
         <button id="btnMute" class="mini" aria-pressed="false" title="Sonido de la sirena">Sonido: sí</button>
@@ -104,6 +106,10 @@
       <p class="muted small" id="talDesc"></p>
       <div id="talReq"></div>
     </aside>
+  </section>
+  <section id="view-teo" class="view">
+    <nav class="teonavl" id="teoNav" aria-label="Temas" data-notr></nav>
+    <article class="teobody" id="teoBody" data-notr></article>
   </section>
 </main>
 
@@ -121,6 +127,7 @@
 <script src="js/schematic.js"></script>
 <script src="js/scene3d.js"></script>
 <script src="js/taller.js"></script>
+<script src="js/teoria.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

@@ -93,3 +93,11 @@ Los cables eléctricos se canalizan solos: salen del borne hacia la canaleta má
 ## Ejemplos bloqueados
 
 Los ejemplos siguen en el simulador y se ven en «Nuevo», pero están bloqueados: aparecen en gris con un candado y no se pueden abrir. Al entrar por primera vez el simulador empieza con un esquema en blanco. Para que en el futuro el profesor pueda abrirlos con su contraseña basta con poner `SAMPLES_TEACHER_UNLOCK = true` en js/app.js: en modo profesor se desbloquean.
+
+## Color de los cables en el esquema
+
+En la barra del esquema, «Cable:» tiene seis colores: marrón, negro, gris, azul, rojo y tierra (verde-amarillo, dibujado con rayas). El color elegido se aplica a los cables nuevos; si hay un cable seleccionado, también le cambia el color (y en el panel de la derecha aparecen los mismos colores). Si se vuelve a pulsar el color activo, se quita y los cables nuevos salen sin color. En modo Simular el esquema sigue coloreando por tensión (L1, L2, L3, N, PE, 24 V…).
+
+## Pestaña Teoría
+
+La pestaña 4, «Teoría», tiene fichas de repaso en los tres idiomas: colores de los conductores, protecciones, contactor, marcha-paro y enclavamientos, temporizadores, parada de emergencia y relé de seguridad, fuente de 24 V y motor trifásico, neumática, electroneumática y sensores, hidráulica y nombres de los aparatos. Cada ficha acaba con preguntas «Ponte a prueba» que muestran la respuesta al pulsarlas. El contenido está en js/teoria.js.

@@ -2259,5 +2259,45 @@ window.SENH=window.SENH||{};SENH.i18nLoad({
 "Bloqueado": {
 "eu": "Blokeatuta",
 "en": "Locked"
+},
+"Teoría": {
+"eu": "Teoria",
+"en": "Theory"
+},
+"Temas": {
+"eu": "Gaiak",
+"en": "Topics"
+},
+"Cable:": {
+"eu": "Kablea:",
+"en": "Wire:"
+},
+"Color del cable": {
+"eu": "Kablearen kolorea",
+"en": "Wire colour"
+},
+"Marrón": {
+"eu": "Marroia",
+"en": "Brown"
+},
+"Negro": {
+"eu": "Beltza",
+"en": "Black"
+},
+"Gris": {
+"eu": "Grisa",
+"en": "Grey"
+},
+"Azul": {
+"eu": "Urdina",
+"en": "Blue"
+},
+"Rojo": {
+"eu": "Gorria",
+"en": "Red"
+},
+"Tierra (verde-amarillo)": {
+"eu": "Lurra (berde-horia)",
+"en": "Earth (green-yellow)"
 }
 });
