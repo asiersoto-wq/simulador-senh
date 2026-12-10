@@ -2299,5 +2299,45 @@ window.SENH=window.SENH||{};SENH.i18nLoad({
 "Tierra (verde-amarillo)": {
 "eu": "Lurra (berde-horia)",
 "en": "Earth (green-yellow)"
+},
+"Tapar canaletas": {
+"eu": "Estali kanaletak",
+"en": "Fit duct covers"
+},
+"Quitar tapas": {
+"eu": "Kendu estalkiak",
+"en": "Remove covers"
+},
+"Canaletas tapadas": {
+"eu": "Kanaletak estalita",
+"en": "Ducts covered"
+},
+"Tapas": {
+"eu": "Estalkiak",
+"en": "Covers"
+},
+"Quitar canaletas añadidas": {
+"eu": "Kendu gehitutako kanaletak",
+"en": "Remove added ducts"
+},
+"Las canaletas están tapadas: quita las tapas para seguir cableando.": {
+"eu": "Kanaletak estalita daude: kendu estalkiak kableatzen jarraitzeko.",
+"en": "The ducts are covered: remove the covers to keep wiring."
+},
+"Quita las tapas para añadir canaletas.": {
+"eu": "Kendu estalkiak kanaletak gehitzeko.",
+"en": "Remove the covers to add ducts."
+},
+"El cableado es correcto.": {
+"eu": "Kableatua zuzena da.",
+"en": "The wiring is correct."
+},
+"Último paso: tapa las canaletas.": {
+"eu": "Azken urratsa: estali kanaletak.",
+"en": "Last step: fit the duct covers."
+},
+"El montaje coincide con el esquema y las canaletas están tapadas.": {
+"eu": "Muntaketa eskemarekin bat dator eta kanaletak estalita daude.",
+"en": "The assembly matches the diagram and the ducts are covered."
 }
 });

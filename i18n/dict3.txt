@@ -203,3 +203,13 @@ Gris ||| Grisa ||| Grey
 Azul ||| Urdina ||| Blue
 Rojo ||| Gorria ||| Red
 Tierra (verde-amarillo) ||| Lurra (berde-horia) ||| Earth (green-yellow)
+Tapar canaletas ||| Estali kanaletak ||| Fit duct covers
+Quitar tapas ||| Kendu estalkiak ||| Remove covers
+Canaletas tapadas ||| Kanaletak estalita ||| Ducts covered
+Tapas ||| Estalkiak ||| Covers
+Quitar canaletas añadidas ||| Kendu gehitutako kanaletak ||| Remove added ducts
+Las canaletas están tapadas: quita las tapas para seguir cableando. ||| Kanaletak estalita daude: kendu estalkiak kableatzen jarraitzeko. ||| The ducts are covered: remove the covers to keep wiring.
+Quita las tapas para añadir canaletas. ||| Kendu estalkiak kanaletak gehitzeko. ||| Remove the covers to add ducts.
+El cableado es correcto. ||| Kableatua zuzena da. ||| The wiring is correct.
+Último paso: tapa las canaletas. ||| Azken urratsa: estali kanaletak. ||| Last step: fit the duct covers.
+El montaje coincide con el esquema y las canaletas están tapadas. ||| Muntaketa eskemarekin bat dator eta kanaletak estalita daude. ||| The assembly matches the diagram and the ducts are covered.

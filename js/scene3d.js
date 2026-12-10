@@ -461,8 +461,14 @@
 
   // ---------- escena ----------
   // ---------- canaletas ----------
-  const FIXED_DUCTS = [{ id: 'fix1', x0: -29, y0: 21.2, x1: 29, y1: 21.2, w: 3.4, d: 4, fixed: true }, { id: 'fix2', x0: -29, y0: -21.2, x1: 29, y1: -21.2, w: 3.4, d: 4, fixed: true }];
   const DUCT_W = 2.5, DUCT_D = 3.5;
+  // canaletas del armario: arriba y abajo, a los dos lados y entre las filas de carriles
+  const FIXED_DUCTS = [
+    { id: 'fix1', x0: -29, y0: 21.2, x1: 29, y1: 21.2, w: 3.4, d: 4 }, { id: 'fix2', x0: -29, y0: -21.2, x1: 29, y1: -21.2, w: 3.4, d: 4 },
+    { id: 'fixL', x0: -27.75, y0: -19.5, x1: -27.75, y1: 19.5, w: DUCT_W, d: DUCT_D }, { id: 'fixR', x0: 27.75, y0: -19.5, x1: 27.75, y1: 19.5, w: DUCT_W, d: DUCT_D },
+    { id: 'fixH1', x0: -26.5, y0: 7, x1: 26.5, y1: 7, w: DUCT_W, d: DUCT_D }, { id: 'fixH2', x0: -26.5, y0: -7, x1: 26.5, y1: -7, w: DUCT_W, d: DUCT_D }
+  ].map(d => Object.assign(d, { fixed: true }));
+  const sameDuct = (a, b) => ['x0', 'x1', 'y0', 'y1'].every(k => Math.abs(a[k] - b[k]) < 0.01);
   let ductGroup = null, ductPrev = null;
   const allDucts = () => FIXED_DUCTS.concat((S.asm.ducts || []).map(d => Object.assign({ w: DUCT_W, d: DUCT_D }, d)));
   function ductMesh(d, sel, ghost) {
@@ -479,6 +485,10 @@
         const [x, y] = along(t, c); M.makeTranslation(x, y, 0.25 + (d.d - 0.25) / 2); im.setMatrixAt(i * 2 + j, M);
       });
       g.add(im);
+    }
+    if (!ghost && S.asm.covered) {
+      // tapa de la canaleta
+      g.add(box(...(hz ? [L + 0.1, d.w + 0.12] : [d.w + 0.12, L + 0.1]), 0.22, mat(sel ? '#c98a3a' : '#9aa1a7', { roughness: 0.7 }), (d.x0 + d.x1) / 2, (d.y0 + d.y1) / 2, d.d + 0.11));
     }
     g.traverse(o => { o.userData.duct = d.id; if (d.fixed) o.userData.fixedDuct = true; });
     return g;
@@ -501,6 +511,7 @@
     ductPrev = ductMesh(Object.assign({ id: 'prev', w: DUCT_W, d: DUCT_D }, d, d.x0 === d.x1 && d.y0 === d.y1 ? { x1: d.x0 + 0.5 } : {}), false, true); world.add(ductPrev);
   }
   m3.setDuctMode = on => {
+    if (on && S.asm.covered) { S.toast('Quita las tapas para añadir canaletas.'); on = false; }
     m3.ductMode = on; m3.ductStart = null; ductPreview(null);
     const b = document.getElementById('btnDuct'); if (b) b.setAttribute('aria-pressed', on);
     if (on) { if (m3.mode !== 'mount') m3.setMode('mount'); S.toast('Canaleta: haz clic donde empieza y otra vez donde acaba (horizontal o vertical). Esc para terminar.'); }
@@ -509,13 +520,12 @@
   m3.addDuct = d => { S.asm.ducts = S.asm.ducts || []; const id = 'd' + Math.random().toString(36).slice(2, 8); S.asm.ducts.push(Object.assign({ id }, d)); buildDucts(); rebuildConns(); S.emit('asm'); m3.renderSide(); return id; };
   m3.deleteDuct = id => { S.asm.ducts = (S.asm.ducts || []).filter(d => d.id !== id); if (m3.selDuct === id) m3.selDuct = null; buildDucts(); rebuildConns(); S.emit('asm'); m3.renderSide(); };
   m3.clearDucts = () => { S.asm.ducts = []; m3.selDuct = null; buildDucts(); rebuildConns(); S.emit('asm'); m3.renderSide(); };
-  // canaletas típicas: entre los carriles y a los lados del armario
-  m3.stdDucts = () => {
-    S.asm.ducts = (S.asm.ducts || []).concat([
-      { x0: -26.5, x1: 26.5, y0: 7, y1: 7 }, { x0: -26.5, x1: 26.5, y0: -7, y1: -7 },
-      { x0: -27.75, x1: -27.75, y0: -19.5, y1: 19.5 }, { x0: 27.75, x1: 27.75, y0: -19.5, y1: 19.5 }
-    ].map(d => Object.assign({ id: 'd' + Math.random().toString(36).slice(2, 8) }, d)));
+  // tapas: el último paso del montaje
+  m3.setCovered = on => {
+    S.asm.covered = !!on; m3.selDuct = null; if (on) m3.setDuctMode(false);
     buildDucts(); rebuildConns(); S.emit('asm'); m3.renderSide();
+    const b = document.getElementById('btnCover'); if (b) { b.setAttribute('aria-pressed', !!on); b.textContent = S.tr(on ? 'Quitar tapas' : 'Tapar canaletas'); }
+    if (renderer && renderer.xr.isPresenting) setTimeout(drawMenu);
   };
   // recorrido de un cable por las canaletas: borne → canaleta más cercana → red de canaletas → borne
   function ductRoute(a, b, idx) {
@@ -553,7 +563,7 @@
     if (dist[nb] === Infinity) return null;
     const path = []; for (let u = nb; u >= 0; u = prev[u]) path.unshift(nodes[u]);
     const o = ((idx % 5) - 2) * 0.32, lz = 0.6 + (idx % 4) * 0.45;
-    const edge = (e, P) => { const dx = P.x - e.x, dy = P.y - e.y, L = Math.hypot(dx, dy) || 1, r = Math.min(L, e.d.w / 2); return new T.Vector3(e.x + dx / L * r, e.y + dy / L * r, e.d.d + 0.5); };
+    const edge = (e, P) => { const dx = P.x - e.x, dy = P.y - e.y, L = Math.hypot(dx, dy) || 1, r = Math.min(L, e.d.w / 2); return new T.Vector3(e.x + dx / L * r, e.y + dy / L * r, e.d.d - 0.45); };
     const pts = [a, a.clone().add(new T.Vector3(0, 0, 0.8)), edge(ea, a)];
     path.forEach(n => pts.push(new T.Vector3(n.x + o, n.y + o, lz)));
     pts.push(edge(eb, b), b.clone().add(new T.Vector3(0, 0, 0.8)), b);
@@ -584,7 +594,7 @@
     // armario eléctrico
     world.add(box(PANEL.x1 - PANEL.x0 + 2, PANEL.y1 - PANEL.y0 + 2, 0.4, MAT.plate, 0, 0, -0.2));
     world.add(box(PANEL.x1 - PANEL.x0 + 6, PANEL.y1 - PANEL.y0 + 6, 3, mat('#b9bfc4'), 0, 0, -1.9));
-    RAILS.forEach(y => { world.add(box(58, 3.5, 0.3, MAT.rail, 0, y, 0.15)); world.add(box(58, 2.5, 0.75, MAT.rail, 0, y, 0.4)); });
+    RAILS.forEach(y => { world.add(box(52, 3.5, 0.3, MAT.rail, 0, y, 0.15)); world.add(box(52, 2.5, 0.75, MAT.rail, 0, y, 0.4)); });
     ductGroup = new T.Group(); world.add(ductGroup); buildDucts();
     world.add(label('ARMARIO ELÉCTRICO', 14, 1.6, 0, 26.3, -0.38, { size: 60, fg: '#4a5056', pw: 1024 }));
     // panel de fluidos (perfil ranurado de aluminio)
@@ -743,7 +753,7 @@
     if (S.teacher || S.settings.helpEnabled) btn('help', 'Ayuda', 760, 10, 200, 110, false);
     btn('exit', 'Salir VR', 1050, 10, 220, 110, false);
     Object.entries(S.CABLE).forEach(([k, c], i) => btn('col:' + k, k.split('-')[0], 10 + i * 148, 135, 140, 90, m3.color === k, c));
-    btn('duct', 'Canaleta', 900, 135, 190, 90, !!m3.ductMode);
+    btn('duct', 'Canaleta', 900, 135, 95, 90, !!m3.ductMode); btn('cover', 'Tapas', 1000, 135, 95, 90, !!S.asm.covered);
     btn('del', 'Borrar', 1100, 135, 170, 90, !!(m3.selConn || m3.selDuct));
     g.fillStyle = '#f1f3f5'; g.font = '500 38px Arial'; g.textAlign = 'left'; g.textBaseline = 'middle';
     const xt = String(S.tr(xr.text)); g.fillText(xt.slice(0, 62), 16, 290); if (xt.length > 62) g.fillText(xt.slice(62, 124), 16, 335);
@@ -763,6 +773,7 @@
     else if (b.id === 'exit') { const s = renderer.xr.getSession(); if (s) s.end(); }
     else if (b.id === 'del') { if (m3.selConn) m3.deleteConn(m3.selConn); else if (m3.selDuct) m3.deleteDuct(m3.selDuct); }
     else if (b.id === 'duct') m3.setDuctMode(!m3.ductMode);
+    else if (b.id === 'cover') m3.setCovered(!S.asm.covered);
     else if (b.id.startsWith('col:')) { m3.color = b.id.slice(4); document.querySelectorAll('[data-color]').forEach(x => x.setAttribute('aria-pressed', x.dataset.color === m3.color)); }
     drawMenu(); return true;
   }
@@ -826,8 +837,10 @@
     Object.values(S.asm.pos).forEach(p => { if (p.host && !keys.has(p.host)) delete p.host; });
     S.asm.cables = S.asm.cables.filter(c => validNode.has(c.a) && validNode.has(c.b));
     boardGroup.visible = list.some(pc => placeOf(pc.build) === 'board');
+    if (S.asm.ducts) S.asm.ducts = S.asm.ducts.filter(d => !FIXED_DUCTS.some(f => sameDuct(f, d)));
     if (m3.selDuct && !(S.asm.ducts || []).some(d => d.id === m3.selDuct)) m3.selDuct = null;
     buildDucts(); placeAll(); rebuildConns(); refreshState(); m3.renderSide(); m3.updateEasel();
+    const cb = document.getElementById('btnCover'); if (cb) { cb.setAttribute('aria-pressed', !!S.asm.covered); cb.textContent = S.tr(S.asm.covered ? 'Quitar tapas' : 'Tapar canaletas'); }
   };
   // etiqueta grande con el nombre del aparato, encima y delante, para leerla bien en las gafas VR
   function addBadge(g, tag) {
@@ -1048,6 +1061,7 @@
       if (a === 'adjust' && renderer.xr.isPresenting && m3.vrSay) m3.vrSay(`${u.tag}: apertura ${st.ap} %`);
       refreshState(); return true;
     }
+    if (o.userData.screw && S.asm.covered) { const t = 'Las canaletas están tapadas: quita las tapas para seguir cableando.'; S.toast(t); renderer.xr.isPresenting && m3.vrSay(t); return true; }
     if (o.userData.screw) {
       const tag = m3.groups[key].userData.tag, node = `${tag}:${o.userData.screw}`;
       if (!m3.pending) { m3.pending = node; S.m3.vrSay && renderer.xr.isPresenting && m3.vrSay('Borne ' + node + ': elige el otro extremo'); return true; }
@@ -1088,7 +1102,7 @@
         if (hostKey) { pos.host = hostKey; pos.x = S.asm.pos[hostKey].x; pos.y = S.asm.pos[hostKey].y; }
         else { delete pos.host; y = Math.round(y * 2) / 2; if (overlaps(key, x, y, dim)) return; pos.x = +x.toFixed(2); pos.y = y; }
       } else {
-        if (place === 'rail') { const r = RAILS.find(r => Math.abs(r - y) < 3.5); if (r !== undefined && x < PANEL.x1 && x > PANEL.x0) y = r; else y = Math.round(y * 2) / 2; }
+        if (place === 'rail') { const r = RAILS.find(r => Math.abs(r - y) < 3.5); if (r !== undefined && x < 26 && x > -26) y = r; else y = Math.round(y * 2) / 2; }
         else if (place === 'board' && x < BOARD.x1 + 3) y = Math.round((y - BOARD.y0 - 1.5) / 2.5) * 2.5 + BOARD.y0 + 1.5;
         else y = Math.round(y * 2) / 2;
         x = +x.toFixed(2);
@@ -1196,7 +1210,7 @@
     const d = document.getElementById('delCable'); if (d) d.onclick = () => m3.deleteConn(m3.selConn);
     const di = document.getElementById('ductInfo'), nd = (S.asm.ducts || []).length;
     if (di) {
-      di.innerHTML = `${nd} canaletas añadidas` + (m3.selDuct ? ' · <button id="delDuct" class="danger mini">Borrar canaleta</button>' : '');
+      di.innerHTML = (S.asm.covered ? S.tr('Canaletas tapadas') + ' · ' : '') + `${nd} canaletas añadidas` + (m3.selDuct ? ' · <button id="delDuct" class="danger mini">Borrar canaleta</button>' : '');
       const dd = document.getElementById('delDuct'); if (dd) dd.onclick = () => m3.deleteDuct(m3.selDuct);
     }
   };

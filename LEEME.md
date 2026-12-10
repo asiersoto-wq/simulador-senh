@@ -83,12 +83,11 @@ El contactor del 3D es el LC1D09BD que se usa en el taller (45 × 77 × 93 mm). 
 
 ## Canaletas en el armario
 
-En el montaje 3D se pueden poner canaletas en cualquier parte del armario:
-- **Canaleta** (barra del 3D): clic donde empieza y clic donde acaba. Queda horizontal o vertical, según hacia dónde se tire más. Esc termina. En las gafas VR está el mismo botón en el menú.
-- **Canaletas entre carriles** (panel lateral): pone de una vez dos horizontales entre los carriles y dos verticales a los lados.
-- Para quitar una, se hace clic en ella y se pulsa Supr (o «Borrar canaleta», o «Borrar» en las gafas). «Quitar canaletas» las quita todas. Las dos canaletas fijas de arriba y abajo del armario no se pueden borrar.
+El armario ya trae canaletas fijas: arriba y abajo, una vertical en cada lado y dos horizontales entre las filas de carriles (los carriles se han acortado para que quepan las laterales). Los cables eléctricos van solos por dentro: salen del borne hacia la canaleta más cercana (hasta 14 cm), recorren la red de canaletas por el camino más corto y salen por las ranuras junto al otro borne. Los puentes cortos (menos de 5 cm) van directos.
 
-Los cables eléctricos se canalizan solos: salen del borne hacia la canaleta más cercana (hasta 14 cm), van por dentro de la red de canaletas por el camino más corto (las canaletas que se cruzan o se tocan quedan unidas) y salen junto al otro borne. Los puentes cortos (menos de 5 cm) y los cables sin canaleta cerca van directos. Las canaletas se guardan con el montaje.
+- **Canaleta** (barra del 3D): añade canaletas extra. Clic donde empieza y clic donde acaba (horizontal o vertical); Esc termina. En las gafas VR está en el menú.
+- Una canaleta añadida se borra haciendo clic en ella y pulsando Supr (o «Borrar» en las gafas). «Quitar canaletas añadidas» las quita todas; las fijas no se pueden borrar.
+- **Tapar canaletas** (panel lateral, «Tapas» en las gafas): es el último paso del montaje. Con las tapas puestas no se puede cablear ni añadir canaletas; «Quitar tapas» las vuelve a quitar. Al pulsar «Comprobar» con el cableado correcto pero sin tapas, el mensaje dice «Último paso: tapa las canaletas».
 
 ## Ejemplos bloqueados
 

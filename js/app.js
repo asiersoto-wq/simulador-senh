@@ -397,7 +397,8 @@
     const canHelp = S.teacher || S.settings.helpEnabled;
     if (!S.schemWires().length) { fb.className = 'feedback bad on'; fb.innerHTML = '<b>No hay esquema con el que comparar.</b> Dibuja o abre un esquema en la pestaña 1.'; return; }
     if (r.schemErrors.length) { fb.className = 'feedback bad on'; fb.innerHTML = `<b>El esquema tiene errores.</b> ${esc(r.schemErrors[0])}`; return; }
-    if (r.ok) { fb.className = 'feedback good on'; fb.innerHTML = '<b>Correcto.</b> El montaje coincide con el esquema.'; S.m3.clearHelp(); return; }
+    if (r.ok && !S.asm.covered) { fb.className = 'feedback good on'; fb.innerHTML = '<b>El cableado es correcto.</b> Último paso: tapa las canaletas.'; S.m3.clearHelp(); return; }
+    if (r.ok) { fb.className = 'feedback good on'; fb.innerHTML = '<b>Correcto.</b> El montaje coincide con el esquema y las canaletas están tapadas.'; S.m3.clearHelp(); return; }
     fb.className = 'feedback bad on';
     fb.innerHTML = `<b>El montaje no coincide con el esquema.</b> ${S.settings.showCount || S.teacher ? `${r.total} ${r.total === 1 ? 'diferencia' : 'diferencias'}.` : ''} ${canHelp ? '<button id="fbHelp" class="mini">Ver qué está mal</button>' : 'Revisa tu cableado.'}`;
     const h = document.getElementById('fbHelp'); if (h) h.onclick = () => S.m3.showHelp(r);
@@ -419,8 +420,8 @@
     document.querySelectorAll('[data-mmode]').forEach(b => b.onclick = () => S.m3.setMode(b.dataset.mmode));
     document.querySelectorAll('[data-view]').forEach(b => b.onclick = () => S.m3.ready && S.m3.view(b.dataset.view));
     document.getElementById('btnDuct').onclick = () => S.m3.ready && S.m3.setDuctMode(!S.m3.ductMode);
-    document.getElementById('btnStdDuct').onclick = () => S.m3.ready && S.m3.stdDucts();
-    document.getElementById('btnClrDuct').onclick = () => S.m3.ready && modal('Quitar canaletas', '<p>Se quitarán todas las canaletas que has añadido. Los cables seguirán conectados.</p>', [{ label: 'Cancelar' }, { label: 'Quitar canaletas', cls: 'danger', fn: () => S.m3.clearDucts() }]);
+    document.getElementById('btnCover').onclick = () => S.m3.ready && S.m3.setCovered(!S.asm.covered);
+    document.getElementById('btnClrDuct').onclick = () => S.m3.ready && modal('Quitar canaletas', '<p>Se quitarán todas las canaletas que has añadido. Los cables seguirán conectados.</p>', [{ label: 'Cancelar' }, { label: 'Quitar canaletas añadidas', cls: 'danger', fn: () => S.m3.clearDucts() }]);
     document.getElementById('btnBg').onclick = e => S.m3.ready && S.m3.setBackdrop(e.currentTarget.getAttribute('aria-pressed') !== 'true');
     document.getElementById('btnCheck').onclick = check;
     document.getElementById('btnHelp').onclick = () => { if (!S.m3.ready) return; check(); if (S.m3.last) S.m3.showHelp(S.m3.last); };
