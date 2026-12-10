@@ -59,6 +59,7 @@
           <button data-mmode="test" aria-pressed="false">Probar</button>
         </div>
         <div class="seg" role="group" aria-label="Vista"><button data-view="all">General</button><button data-view="panel">Armario</button><button data-view="board">Fluidos</button></div>
+        <button id="btnMeter" aria-pressed="false" title="Medir con el polímetro: tensión, corriente, resistencia y continuidad">Polímetro</button>
         <button id="btnDuct" aria-pressed="false" title="Dibujar una canaleta en el armario: clic donde empieza y clic donde acaba">Canaleta</button>
         <button id="btnCheck" class="primary">Comprobar</button>
         <button id="btnHelp" class="help" hidden>Ayuda</button>
@@ -69,6 +70,7 @@
       </div>
       <div id="three"></div>
       <div id="schOv" class="schov"><div class="schov-h" id="schOvH"><span>Esquema</span><button class="mini" id="schOvFit">Ajustar</button><button class="mini" id="schOvX" aria-label="Ocultar esquema">Ocultar</button></div><div class="schov-b" id="schOvB"></div></div>
+      <div id="pmBox" class="pmbox" hidden><div class="pmh"><b>Polímetro</b><button class="mini" id="pmX" aria-label="Cerrar polímetro">Cerrar</button></div><div id="pmBody" data-notr></div></div>
       <div id="feedback" class="feedback" role="status"></div>
       <p class="hint">Arrastra los aparatos de la bandeja a la placa. Clic en un borne o racor y luego en otro para tender un cable o tubo. Botón derecho mueve la vista, rueda acerca.</p>
     </div>
@@ -126,6 +128,7 @@
 <script src="js/usr10.js"></script>
 <script src="js/schematic.js"></script>
 <script src="js/scene3d.js"></script>
+<script src="js/polimetro.js"></script>
 <script src="js/taller.js"></script>
 <script src="js/teoria.js"></script>
 <script src="js/app.js"></script>

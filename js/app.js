@@ -419,6 +419,8 @@
     document.getElementById('fileIn').onchange = e => { const f = e.target.files[0]; if (!f) return; f.text().then(tryOpen); e.target.value = ''; };
     document.querySelectorAll('[data-mmode]').forEach(b => b.onclick = () => S.m3.setMode(b.dataset.mmode));
     document.querySelectorAll('[data-view]').forEach(b => b.onclick = () => S.m3.ready && S.m3.view(b.dataset.view));
+    document.getElementById('btnMeter').onclick = () => { if (!S.m3.ready) return; S.meter.show(!S.meter.on); };
+    document.getElementById('pmX').onclick = () => S.meter.show(false);
     document.getElementById('btnDuct').onclick = () => S.m3.ready && S.m3.setDuctMode(!S.m3.ductMode);
     document.getElementById('btnCover').onclick = () => S.m3.ready && S.m3.setCovered(!S.asm.covered);
     document.getElementById('btnClrDuct').onclick = () => S.m3.ready && modal('Quitar canaletas', '<p>Se quitarán todas las canaletas que has añadido. Los cables seguirán conectados.</p>', [{ label: 'Cancelar' }, { label: 'Quitar canaletas añadidas', cls: 'danger', fn: () => S.m3.clearDucts() }]);

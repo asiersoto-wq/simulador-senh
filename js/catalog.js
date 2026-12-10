@@ -539,6 +539,7 @@
       if (!changed && sig === prevSig) break;
       prevSig = sig;
     }
+    res.g = lastG;
     if (it >= 60) { res.osc = true; res.notes.push('El circuito oscila: revisa los enclavamientos.'); }
     const ctx = ctxOf(res.pot);
     for (const [n, set] of res.pot) if (set.has('P') && set.has('R')) res.leak = n;

@@ -938,6 +938,32 @@
 
   // ---------- estado y prueba ----------
   function stOf(tag, type) { if (!m3.st[tag]) m3.st[tag] = Object.assign({}, (S.DEV[type] && S.DEV[type].init) || {}); return m3.st[tag]; }
+  // ---------- datos para el polímetro ----------
+  m3.measureCtx = () => {
+    const list = pieces().filter(pc => pc.build !== 'kmaux');
+    const wires = S.asm.cables.concat(virtualConns()).map(c => [normNode(c.a), normNode(c.b)]);
+    if (m3.mode === 'test' && m3.sim) return { res: m3.sim, devs: m3.simDevs || {}, powered: true };
+    // montaje sin tensión: se calcula qué está unido sin fuentes
+    const d = {};
+    list.forEach(pc => { if (!S.DEV[pc.type].src) d[pc.tag] = { type: pc.type, st: Object.assign({}, (S.DEV[pc.type] && S.DEV[pc.type].init) || {}), p: simP(pc) }; });
+    const res = S.simulate(d, wires, 0, 0); res.pot = new Map();
+    list.forEach(pc => { if (!d[pc.tag]) d[pc.tag] = { type: pc.type, st: {}, p: pc.p }; });
+    return { res, devs: d, powered: false };
+  };
+  m3.normNode = normNode;
+  m3.inVR = () => !!(renderer && renderer.xr.isPresenting);
+  let probeObjs = [];
+  m3.setProbes = (red, black) => {
+    probeObjs.forEach(o => { world.remove(o); o.traverse(x => x.geometry && x.geometry.dispose()); }); probeObjs = [];
+    [[red, '#d22d2d', 1], [black, '#1d1f21', -1]].forEach(([node, col, sd]) => {
+      if (!node) return; const p = screwWorld(node); if (!p) return;
+      const g = new T.Group(); g.position.copy(p);
+      const tip = new T.Mesh(new T.ConeGeometry(0.18, 0.9, 12), mat('#c9ced3', { metalness: 0.8, roughness: 0.3 })); tip.rotation.x = -Math.PI / 2; tip.position.z = 0.45; g.add(tip);
+      const body = new T.Mesh(new T.CylinderGeometry(0.42, 0.36, 5, 16), mat(col)); body.rotation.x = Math.PI / 2; body.position.z = 3.4; g.add(body);
+      const lead = new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3([new T.Vector3(0, 0, 5.9), new T.Vector3(sd * 1.5, -2, 9), new T.Vector3(sd * 4, -12, 10)]), 20, 0.15, 6), mat(col)); g.add(lead);
+      g.rotation.x = 0.25; g.rotation.y = sd * 0.2; world.add(g); probeObjs.push(g);
+    });
+  };
   function refreshState(dt) {
     if (!m3.ready) return;
     const list = pieces();
@@ -946,11 +972,12 @@
       list.forEach(pc => { if (pc.build !== 'kmaux') d[pc.tag] = { type: pc.type, st: stOf(pc.tag, pc.type), p: simP(pc) }; });
       const pw0 = {}; list.forEach(pc => { if (pc.type === 'usr') pw0[pc.tag] = !!stOf(pc.tag).pw; });
       Object.entries(d).forEach(([tag, v]) => { if (v.type === 'km') v.st.noAux = !(S.asm.pos[tag + '+aux'] && mounted(tag + '+aux')); });
-      m3.sim = S.simulate(d, S.asm.cables.concat(virtualConns()).map(c => [normNode(c.a), normNode(c.b)]), (performance.now() - (m3.t0 || 0)) / 1000, dt || 0);
+      m3.sim = S.simulate(d, S.asm.cables.concat(virtualConns()).map(c => [normNode(c.a), normNode(c.b)]), (performance.now() - (m3.t0 || 0)) / 1000, dt || 0); m3.simDevs = d;
       // un USR10 que se acaba de guardar arranca con la nueva configuración al volver a darle tensión
       if (Object.keys(pw0).filter(tag => { const now = !!stOf(tag).pw; if (now !== pw0[tag]) { S.usrFw.power(tag, now); return true; } }).length) setTimeout(() => m3.renderSide());
     } else m3.sim = null;
     if (S.siren) S.siren('m3d', !!m3.sim && list.some(pc => pc.type === 'ha' && m3.sim.lit[pc.tag]));
+    if (S.meter && S.meter.on) setTimeout(S.meter.update);
     Object.values(m3.groups).forEach(g => {
       const u = g.userData, st = m3.mode === 'test' ? stOf(u.tag, u.type) : {};
       const p = (list.find(pc => pc.key === u.key) || {}).p || {};
@@ -1042,6 +1069,12 @@
   function onUp() { upAt(); controls.enabled = true; }
   // acciones comunes a ratón y mandos de realidad virtual (el rayo ya está puesto)
   function downAt() {
+    // polímetro: clic en un borne coloca la punta de la sonda activa
+    if (S.meter && S.meter.on) {
+      const hits = ray.intersectObjects(Object.values(m3.groups), true);
+      const h = hits.find(h => (h.object.userData.screw || (h.object.parent && h.object.parent.userData.screw)) && h.distance - hits[0].distance < 2.5);
+      if (h) { const o = h.object.userData.screw ? h.object : h.object.parent, g = m3.groups[o.userData.dev]; if (g) { S.meter.place(g.userData.tag + ':' + o.userData.screw); return true; } }
+    }
     if (m3.mode === 'mount' && m3.ductMode) {
       const p = planePoint(); if (!p) return true;
       if (!m3.ductStart) { m3.ductStart = p; ductPreview(ductFrom(p, p)); renderer.xr.isPresenting && m3.vrSay('Canaleta: elige dónde acaba'); }

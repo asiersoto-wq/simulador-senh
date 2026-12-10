@@ -100,3 +100,13 @@ En la barra del esquema, «Cable:» tiene seis colores: marrón, negro, gris, az
 ## Pestaña Teoría
 
 La pestaña 4, «Teoría», tiene fichas de repaso en los tres idiomas: colores de los conductores, protecciones, contactor, marcha-paro y enclavamientos, temporizadores, parada de emergencia y relé de seguridad, fuente de 24 V y motor trifásico, neumática, electroneumática y sensores, hidráulica y nombres de los aparatos. Cada ficha acaba con preguntas «Ponte a prueba» que muestran la respuesta al pulsarlas. El contenido está en js/teoria.js.
+
+## Polímetro
+
+En el montaje 3D, el botón «Polímetro» abre un polímetro que hay que configurar como uno de verdad:
+- **Ruleta:** OFF, V~ (tensión alterna), V⎓ (tensión continua), Ω (resistencia), ·))) (continuidad), A⎓ y A~ (corriente).
+- **Bornes:** 10A, COM y VΩ. Se elige la sonda (roja o negra), se hace clic en un borne del polímetro para enchufarla y en un borne del montaje para tocarlo con la punta. Las puntas se ven en el 3D.
+- **Tensión:** se mide en «Probar». La red es de 230/400 V AC, la fuente da 24 V DC y el transformador 24 V AC. En continua, si las sondas están al revés sale negativo. Si la ruleta está en alterna midiendo continua (o al revés), marca 0 y lo avisa.
+- **Resistencia y continuidad:** se miden sin tensión, en «Montar» o con la alimentación cortada. Sale lo que hay entre las puntas (cables y contactos cerrados 0 Ω, bobina del contactor 240 Ω, piloto 1,2 kΩ, devanado del motor 4 Ω…). La continuidad pita por debajo de 40 Ω. Si hay tensión entre las puntas, sale el aviso «La continuidad no se mide con tensión».
+- **Corriente:** con la sonda roja en 10A y el polímetro en serie (las puntas a los dos lados de un contacto abierto o de un cable quitado). Si se pone en paralelo con la fuente, o con la sonda roja en 10A se mide tensión, se funde el fusible del polímetro y hay que pulsar «Cambiar fusible».
+- Los avisos explican cada error: la sonda negra fuera de COM, la roja en el borne equivocado, las puntas sin colocar…

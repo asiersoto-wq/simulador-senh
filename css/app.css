@@ -236,3 +236,21 @@ button.help{border-color:var(--acc);color:var(--acc)}
 .tq p{margin:8px 0 0}
 .teonav{display:flex;justify-content:space-between;margin-top:24px}
 @media (max-width:760px){#view-teo.on{flex-direction:column}.teonavl{width:auto;max-height:35vh;border-right:0;border-bottom:1px solid var(--line)}.teobody{padding:16px}}
+
+/* polímetro */
+.pmbox{position:absolute;right:12px;top:64px;width:250px;max-height:calc(100% - 80px);overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 28px #0003;z-index:4;padding:8px 10px}
+.pmh{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.pmsvg{width:100%;display:block}
+.pmdig{font:700 44px "Courier New",monospace;fill:#111}
+.pmunit{font:700 13px Arial;fill:#111}
+.pmpos{cursor:pointer}
+.pmpos circle{fill:#3a3f44;stroke:#666}
+.pmpos text{fill:#eee;font:700 13px Arial}
+.pmpos.on circle{fill:#e8590c;stroke:#fff}
+.pmjack{cursor:pointer}
+.pmprobes{display:flex;gap:6px;margin:8px 0 4px}
+.pmprobes button{flex:1;display:flex;align-items:center;gap:6px;justify-content:center;font-size:13px}
+.pmprobes i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.pmprobes button[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.pmtips{margin:4px 0}
+.pmmsg{font-size:13px;margin:6px 0;color:var(--ink,#222)}

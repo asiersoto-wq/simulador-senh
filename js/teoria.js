@@ -194,6 +194,31 @@
       ]
     },
     {
+      id: 'poli', g: 'e',
+      t: { es: 'El polímetro', eu: 'Polimetroa', en: 'The multimeter' },
+      b: {
+        es: `<ul><li>La sonda <b>negra</b> va siempre en <b>COM</b>. La <b>roja</b> va en <b>VΩ</b> para tensión, resistencia y continuidad, y en <b>10A</b> (o mA) para corriente.</li>
+<li><b>Tensión</b> (V~ alterna, V⎓ continua): se mide en <b>paralelo</b>, tocando los dos puntos con el circuito con tensión. En continua, si sale negativo las sondas están al revés.</li>
+<li><b>Corriente</b> (A~, A⎓): se mide en <b>serie</b>. Se abre el circuito y el polímetro se pone en medio. Si se pone en paralelo con la fuente, es un cortocircuito y se funde el fusible del polímetro.</li>
+<li><b>Resistencia (Ω) y continuidad (·)))</b>: siempre <b>sin tensión</b>. La continuidad pita cuando la resistencia es muy baja (un cable o un contacto cerrado). OL significa circuito abierto.</li>
+<li>Antes de medir, elige la magnitud y el tipo (alterna o continua) en la ruleta. Si no sabes el valor, empieza por el rango más alto.</li></ul>`,
+        eu: `<ul><li>Zunda <b>beltza</b> beti <b>COMen</b> doa. <b>Gorria VΩn</b> doa tentsiorako, erresistentziarako eta jarraitutasunerako, eta <b>10An</b> (edo mAn) korronterako.</li>
+<li><b>Tentsioa</b> (V~ alternoa, V⎓ zuzena): <b>paraleloan</b> neurtzen da, bi puntuak ukituz zirkuituak tentsioa duela. Zuzenean, negatiboa ateratzen bada zundak alderantziz daude.</li>
+<li><b>Korrontea</b> (A~, A⎓): <b>seriean</b> neurtzen da. Zirkuitua ireki eta polimetroa erdian jartzen da. Iturriarekin paraleloan jartzen bada, zirkuitulabur bat da eta polimetroaren fusiblea urtzen da.</li>
+<li><b>Erresistentzia (Ω) eta jarraitutasuna (·)))</b>: beti <b>tentsiorik gabe</b>. Jarraitutasunak txistu egiten du erresistentzia oso txikia denean (kable bat edo kontaktu itxi bat). OLk zirkuitu irekia esan nahi du.</li>
+<li>Neurtu aurretik, aukeratu gurpilean magnitudea eta mota (alternoa edo zuzena). Balioa ez badakizu, hasi eskalarik altuenetik.</li></ul>`,
+        en: `<ul><li>The <b>black</b> probe always goes in <b>COM</b>. The <b>red</b> one goes in <b>VΩ</b> for voltage, resistance and continuity, and in <b>10A</b> (or mA) for current.</li>
+<li><b>Voltage</b> (V~ AC, V⎓ DC): measured in <b>parallel</b>, touching both points with the circuit powered. In DC, a negative reading means the probes are reversed.</li>
+<li><b>Current</b> (A~, A⎓): measured in <b>series</b>. Open the circuit and put the meter in between. In parallel with the source it is a short circuit and the meter's fuse blows.</li>
+<li><b>Resistance (Ω) and continuity (·)))</b>: always <b>without power</b>. Continuity beeps when the resistance is very low (a wire or a closed contact). OL means open circuit.</li>
+<li>Before measuring, choose the quantity and type (AC or DC) on the dial. If you don't know the value, start with the highest range.</li></ul>`
+      },
+      q: [
+        { q: { es: '¿Dónde va la sonda roja para medir corriente?', eu: 'Non doa zunda gorria korrontea neurtzeko?', en: 'Where does the red probe go to measure current?' }, a: { es: 'En 10A (o mA), y el polímetro en serie.', eu: '10An (edo mAn), eta polimetroa seriean.', en: 'In 10A (or mA), with the meter in series.' } },
+        { q: { es: '¿Se puede medir la continuidad con el circuito con tensión?', eu: 'Jarraitutasuna neur daiteke zirkuituak tentsioa duela?', en: 'Can continuity be measured with the circuit powered?' }, a: { es: 'No: la continuidad y la resistencia se miden siempre sin tensión.', eu: 'Ez: jarraitutasuna eta erresistentzia beti tentsiorik gabe neurtzen dira.', en: 'No: continuity and resistance are always measured without power.' } }
+      ]
+    },
+    {
       id: 'neu', g: 'n',
       t: { es: 'Neumática básica', eu: 'Oinarrizko pneumatika', en: 'Basic pneumatics' },
       b: {

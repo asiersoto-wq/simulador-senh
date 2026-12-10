@@ -2339,5 +2339,133 @@ window.SENH=window.SENH||{};SENH.i18nLoad({
 "El montaje coincide con el esquema y las canaletas están tapadas.": {
 "eu": "Muntaketa eskemarekin bat dator eta kanaletak estalita daude.",
 "en": "The assembly matches the diagram and the ducts are covered."
+},
+"Polímetro": {
+"eu": "Polimetroa",
+"en": "Multimeter"
+},
+"Medir con el polímetro: tensión, corriente, resistencia y continuidad": {
+"eu": "Neurtu polimetroarekin: tentsioa, korrontea, erresistentzia eta jarraitutasuna",
+"en": "Measure with the multimeter: voltage, current, resistance and continuity"
+},
+"Cerrar polímetro": {
+"eu": "Itxi polimetroa",
+"en": "Close multimeter"
+},
+"Sonda": {
+"eu": "Zunda",
+"en": "Probe"
+},
+"Sonda roja": {
+"eu": "Zunda gorria",
+"en": "Red probe"
+},
+"Sonda negra": {
+"eu": "Zunda beltza",
+"en": "Black probe"
+},
+"Roja": {
+"eu": "Gorria",
+"en": "Red"
+},
+"Negra": {
+"eu": "Beltza",
+"en": "Black"
+},
+"Retirar puntas": {
+"eu": "Kendu puntak",
+"en": "Remove probe tips"
+},
+"Cambiar fusible": {
+"eu": "Aldatu fusiblea",
+"en": "Replace fuse"
+},
+"Fusible cambiado.": {
+"eu": "Fusiblea aldatuta.",
+"en": "Fuse replaced."
+},
+"Elige una sonda y haz clic en un borne del polímetro para enchufarla, o en un borne del montaje para tocarlo con la punta.": {
+"eu": "Aukeratu zunda bat eta egin klik polimetroaren borna batean entxufatzeko, edo muntaketako borna batean puntarekin ukitzeko.",
+"en": "Choose a probe and click a multimeter socket to plug it in, or a terminal in the assembly to touch it with the tip."
+},
+"Enchufa las dos sondas en el polímetro.": {
+"eu": "Entxufatu bi zundak polimetroan.",
+"en": "Plug both probes into the multimeter."
+},
+"La sonda negra va siempre en COM.": {
+"eu": "Zunda beltza beti COMen doa.",
+"en": "The black probe always goes in COM."
+},
+"Toca dos bornes del montaje con las puntas de las sondas.": {
+"eu": "Ukitu muntaketako bi borna zunden puntekin.",
+"en": "Touch two terminals of the assembly with the probe tips."
+},
+"Hay un cortocircuito en el montaje: no se puede medir.": {
+"eu": "Zirkuitulabur bat dago muntaketan: ezin da neurtu.",
+"en": "There is a short circuit in the assembly: nothing can be measured."
+},
+"Con la sonda roja en 10A el polímetro es un cortocircuito entre las puntas: se ha fundido el fusible. Para medir tensión, la sonda roja va en VΩ.": {
+"eu": "Zunda gorria 10An dagoela, polimetroa zirkuitulabur bat da punten artean: fusiblea urtu da. Tentsioa neurtzeko, zunda gorria VΩn doa.",
+"en": "With the red probe in 10A the multimeter is a short circuit between the tips: the fuse has blown. To measure voltage, the red probe goes in VΩ."
+},
+"Para medir tensión, resistencia o continuidad, la sonda roja va en VΩ.": {
+"eu": "Tentsioa, erresistentzia edo jarraitutasuna neurtzeko, zunda gorria VΩn doa.",
+"en": "To measure voltage, resistance or continuity, the red probe goes in VΩ."
+},
+"Para medir tensión, la sonda roja va en VΩ.": {
+"eu": "Tentsioa neurtzeko, zunda gorria VΩn doa.",
+"en": "To measure voltage, the red probe goes in VΩ."
+},
+"Marca 0 V: esa tensión es alterna. Pon la ruleta en V~.": {
+"eu": "0 V markatzen du: tentsio hori alternoa da. Jarri gurpila V~n.",
+"en": "It reads 0 V: that voltage is AC. Set the dial to V~."
+},
+"Sale negativo: las sondas están al revés (la roja en el negativo).": {
+"eu": "Negatiboa ateratzen da: zundak alderantziz daude (gorria negatiboan).",
+"en": "It reads negative: the probes are reversed (red on the negative)."
+},
+"Marca 0 V: esa tensión es continua. Pon la ruleta en V⎓.": {
+"eu": "0 V markatzen du: tentsio hori zuzena da. Jarri gurpila V⎓n.",
+"en": "It reads 0 V: that voltage is DC. Set the dial to V⎓."
+},
+"El montaje no tiene tensión: pasa a «Probar» para medir tensiones.": {
+"eu": "Muntaketak ez du tentsiorik: pasa «Probatu»ra tentsioak neurtzeko.",
+"en": "The assembly has no power: switch to «Test» to measure voltages."
+},
+"Para medir resistencia o continuidad, la sonda roja va en VΩ.": {
+"eu": "Erresistentzia edo jarraitutasuna neurtzeko, zunda gorria VΩn doa.",
+"en": "To measure resistance or continuity, the red probe goes in VΩ."
+},
+"La continuidad no se mide con tensión. Quita la tensión (abre el magnetotérmico o pasa a «Montar») y vuelve a medir.": {
+"eu": "Jarraitutasuna ez da tentsioarekin neurtzen. Kendu tentsioa (ireki magnetotermikoa edo pasa «Muntatu»ra) eta neurtu berriro.",
+"en": "Continuity is not measured with voltage present. Remove the power (open the breaker or switch to «Assemble») and measure again."
+},
+"La resistencia no se mide con tensión. Quita la tensión y vuelve a medir.": {
+"eu": "Erresistentzia ez da tentsioarekin neurtzen. Kendu tentsioa eta neurtu berriro.",
+"en": "Resistance is not measured with voltage present. Remove the power and measure again."
+},
+"Para medir corriente, la sonda roja va en 10A y el polímetro se pone en serie.": {
+"eu": "Korrontea neurtzeko, zunda gorria 10An doa eta polimetroa seriean jartzen da.",
+"en": "To measure current, the red probe goes in 10A and the multimeter goes in series."
+},
+"El fusible del polímetro está fundido: cámbialo.": {
+"eu": "Polimetroaren fusiblea urtuta dago: aldatu.",
+"en": "The multimeter fuse has blown: replace it."
+},
+"Marca 0: esa corriente es alterna. Pon la ruleta en A~.": {
+"eu": "0 markatzen du: korronte hori alternoa da. Jarri gurpila A~n.",
+"en": "It reads 0: that current is AC. Set the dial to A~."
+},
+"Marca 0: esa corriente es continua. Pon la ruleta en A⎓.": {
+"eu": "0 markatzen du: korronte hori zuzena da. Jarri gurpila A⎓n.",
+"en": "It reads 0: that current is DC. Set the dial to A⎓."
+},
+"Para medir corriente abre el circuito en un punto y pon las puntas a los dos lados (en serie).": {
+"eu": "Korrontea neurtzeko ireki zirkuitua puntu batean eta jarri puntak bi aldeetan (seriean).",
+"en": "To measure current, open the circuit at one point and put the tips on both sides (in series)."
+},
+"Has puesto el amperímetro en paralelo con la fuente: es un cortocircuito y se ha fundido el fusible. La corriente se mide en serie con la carga.": {
+"eu": "Amperimetroa iturriarekin paraleloan jarri duzu: zirkuitulabur bat da eta fusiblea urtu da. Korrontea kargarekin seriean neurtzen da.",
+"en": "You put the ammeter in parallel with the source: it is a short circuit and the fuse has blown. Current is measured in series with the load."
 }
 });
