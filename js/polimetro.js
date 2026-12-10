@@ -38,7 +38,7 @@
     ctx.res.g.forEach((list, a) => list.forEach(b => uni(a, b)));
     const R = [];
     Object.entries(ctx.devs).forEach(([tag, d]) => {
-      loads(tag, d.type).forEach(l => R.push(l));
+      (S.averias ? S.averias.loads(tag, loads(tag, d.type)) : loads(tag, d.type)).forEach(l => R.push(l));
       if (shortSrc) {
         if (d.type === 'red') ['L1', 'L2', 'L3', 'N', 'PE'].forEach(t => uni(tag + ':L1', tag + ':' + t));
         if (d.type === 'fa' && d.st && d.st.on) uni(tag + ':L+', tag + ':L-');

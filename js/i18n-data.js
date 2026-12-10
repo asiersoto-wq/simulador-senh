@@ -2467,5 +2467,621 @@ window.SENH=window.SENH||{};SENH.i18nLoad({
 "Has puesto el amperímetro en paralelo con la fuente: es un cortocircuito y se ha fundido el fusible. La corriente se mide en serie con la carga.": {
 "eu": "Amperimetroa iturriarekin paraleloan jarri duzu: zirkuitulabur bat da eta fusiblea urtu da. Korrontea kargarekin seriean neurtzen da.",
 "en": "You put the ammeter in parallel with the source: it is a short circuit and the fuse has blown. Current is measured in series with the load."
+},
+"Averías": {
+"eu": "Matxurak",
+"en": "Faults"
+},
+"Editor de averías": {
+"eu": "Matxura-editorea",
+"en": "Fault editor"
+},
+"Averías ocultas del montaje: el profesor las crea y el alumnado las busca con el polímetro": {
+"eu": "Muntaiaren matxura ezkutuak: irakasleak sortzen ditu eta ikasleek polimetroarekin bilatzen dituzte",
+"en": "Hidden faults in the assembly: the teacher creates them and students find them with the multimeter"
+},
+"Aparato averiado": {
+"eu": "Gailu matxuratua",
+"en": "Faulty device"
+},
+"Cable cortado": {
+"eu": "Kable etena",
+"en": "Broken cable"
+},
+"Cable con falso contacto": {
+"eu": "Kontaktu faltsua duen kablea",
+"en": "Cable with intermittent contact"
+},
+"Cable mal conectado": {
+"eu": "Gaizki konektatutako kablea",
+"en": "Wrongly connected cable"
+},
+"Cable cortado o con falso contacto": {
+"eu": "Kable etena edo kontaktu faltsuarekin",
+"en": "Broken cable or intermittent contact"
+},
+"Cable": {
+"eu": "Kablea",
+"en": "Cable"
+},
+"Tipo": {
+"eu": "Mota",
+"en": "Type"
+},
+"Aparato": {
+"eu": "Gailua",
+"en": "Device"
+},
+"Avería": {
+"eu": "Matxura",
+"en": "Fault"
+},
+"Borne A": {
+"eu": "A bornea",
+"en": "Terminal A"
+},
+"Borne B": {
+"eu": "B bornea",
+"en": "Terminal B"
+},
+"Extremo": {
+"eu": "Muturra",
+"en": "End"
+},
+"Llevarlo al borne": {
+"eu": "Eraman borne honetara",
+"en": "Move it to terminal"
+},
+"parcial": {
+"eu": "partziala",
+"en": "partial"
+},
+"pendiente": {
+"eu": "zain",
+"en": "pending"
+},
+"reparada": {
+"eu": "konponduta",
+"en": "repaired"
+},
+"reparadas": {
+"eu": "konponduta",
+"en": "repaired"
+},
+"avería por encontrar": {
+"eu": "matxura aurkitzeko",
+"en": "fault to find"
+},
+"averías por encontrar": {
+"eu": "matxura aurkitzeko",
+"en": "faults to find"
+},
+"cable sustituido": {
+"eu": "kablea ordezkatuta",
+"en": "cable replaced"
+},
+"Averías del montaje": {
+"eu": "Muntaiaren matxurak",
+"en": "Faults in the assembly"
+},
+"Añadir avería": {
+"eu": "Gehitu matxura",
+"en": "Add fault"
+},
+"Avería al azar": {
+"eu": "Ausazko matxura",
+"en": "Random fault"
+},
+"Quitar todas": {
+"eu": "Kendu guztiak",
+"en": "Remove all"
+},
+"No hay averías.": {
+"eu": "Ez dago matxurarik.",
+"en": "There are no faults."
+},
+"Intentos fallidos del alumnado:": {
+"eu": "Ikasleen saiakera okerrak:",
+"en": "Failed student attempts:"
+},
+"Intentos fallidos:": {
+"eu": "Saiakera okerrak:",
+"en": "Failed attempts:"
+},
+"Volver a dejar pendientes": {
+"eu": "Berriro zain utzi",
+"en": "Set as pending again"
+},
+"Avería añadida al azar.": {
+"eu": "Ausazko matxura gehitu da.",
+"en": "Random fault added."
+},
+"No hay nada en el montaje donde meter una avería.": {
+"eu": "Muntaian ez dago matxurarik sartzeko lekurik.",
+"en": "There is nothing in the assembly to put a fault in."
+},
+"Monta primero los aparatos del esquema.": {
+"eu": "Muntatu lehenik eskemako gailuak.",
+"en": "First mount the devices of the diagram."
+},
+"Todavía no hay cables en el montaje.": {
+"eu": "Muntaian ez dago oraindik kablerik.",
+"en": "There are no cables in the assembly yet."
+},
+"Las averías quedan ocultas para el alumnado. Para encontrarlas usa el polímetro y anótalas en el botón Averías.": {
+"eu": "Matxurak ezkutuan geratzen dira ikasleentzat. Aurkitzeko, erabili polimetroa eta idatzi Matxurak botoian.",
+"en": "Faults stay hidden from students. To find them, use the multimeter and record them with the Faults button."
+},
+"El cable se ve bien, pero el conductor está roto por dentro: no da continuidad.": {
+"eu": "Kablea ondo ikusten da, baina eroalea barrutik hautsita dago: ez du jarraitutasunik ematen.",
+"en": "The cable looks fine, but the conductor is broken inside: there is no continuity."
+},
+"El conductor está medio roto: unas veces conduce y otras no.": {
+"eu": "Eroalea erdi hautsita dago: batzuetan eroaten du eta besteetan ez.",
+"en": "The conductor is half broken: sometimes it conducts and sometimes it does not."
+},
+"El cable se mueve de verdad al borne equivocado: se puede ver revisando el cableado.": {
+"eu": "Kablea benetan mugitzen da borne okerrera: kableatua berrikusita ikus daiteke.",
+"en": "The cable is really moved to the wrong terminal: it can be seen by checking the wiring."
+},
+"Une dos bornes por dentro del armario sin que se vea. Con tensión salta la protección.": {
+"eu": "Bi borne lotzen ditu armairu barruan, ikusi gabe. Tentsioarekin babesa jauzi egiten da.",
+"en": "Joins two terminals inside the cabinet without it being visible. With voltage the protection trips."
+},
+"Elige dos bornes distintos.": {
+"eu": "Aukeratu bi borne desberdin.",
+"en": "Choose two different terminals."
+},
+"Ese cable ya no existe.": {
+"eu": "Kable hori ez dago jada.",
+"en": "That cable no longer exists."
+},
+"Elige un borne distinto de los del cable.": {
+"eu": "Aukeratu kablearenak ez den beste borne bat.",
+"en": "Choose a terminal other than the cable's own."
+},
+"Esa avería ya está puesta.": {
+"eu": "Matxura hori jarrita dago jada.",
+"en": "That fault is already set."
+},
+"Este montaje no tiene averías.": {
+"eu": "Muntaia honek ez du matxurarik.",
+"en": "This assembly has no faults."
+},
+"Sin tensión (modo Montar) mide continuidad y resistencia. Con tensión (modo Probar) mide tensiones. Cuando sepas qué falla, anótalo aquí para repararlo.": {
+"eu": "Tentsiorik gabe (Muntatu modua) neurtu jarraitutasuna eta erresistentzia. Tentsioarekin (Probatu modua) neurtu tentsioak. Zer huts egiten duen dakizunean, idatzi hemen konpontzeko.",
+"en": "Without voltage (Assemble mode) measure continuity and resistance. With voltage (Test mode) measure voltages. When you know what is wrong, record it here to repair it."
+},
+"¿Qué has encontrado?": {
+"eu": "Zer aurkitu duzu?",
+"en": "What have you found?"
+},
+"Reparar": {
+"eu": "Konpondu",
+"en": "Repair"
+},
+"¡Todas las averías están reparadas!": {
+"eu": "Matxura guztiak konponduta daude!",
+"en": "All faults are repaired!"
+},
+"Correcto. Avería reparada.": {
+"eu": "Zuzena. Matxura konponduta.",
+"en": "Correct. Fault repaired."
+},
+"Correcto. El cable vuelve a su borne.": {
+"eu": "Zuzena. Kablea bere bornera itzuli da.",
+"en": "Correct. The cable goes back to its terminal."
+},
+"No es eso. Sigue midiendo.": {
+"eu": "Ez da hori. Jarraitu neurtzen.",
+"en": "That is not it. Keep measuring."
+},
+"Montaje con averías.": {
+"eu": "Muntaia matxurekin.",
+"en": "Assembly with faults."
+},
+"Queda 1 avería por encontrar.": {
+"eu": "Matxura 1 dago aurkitzeko.",
+"en": "1 fault left to find."
+},
+"Quedan {0} averías por encontrar.": {
+"eu": "{0} matxura daude aurkitzeko.",
+"en": "{0} faults left to find."
+},
+"Búscalas con el polímetro y anótalas en": {
+"eu": "Bilatu polimetroarekin eta idatzi hemen:",
+"en": "Find them with the multimeter and record them in"
+},
+": ha saltado la protección. Busca la avería con el polímetro sin tensión.": {
+"eu": ": babesa jauzi da. Bilatu matxura polimetroarekin tentsiorik gabe.",
+"en": ": the protection has tripped. Find the fault with the multimeter without voltage."
+},
+"Bobina cortada": {
+"eu": "Bobina etena",
+"en": "Open coil"
+},
+"Bobina en cortocircuito": {
+"eu": "Bobina zirkuitulaburrean",
+"en": "Short-circuited coil"
+},
+"Espiras de la bobina en cortocircuito": {
+"eu": "Bobinaren espirak zirkuitulaburrean",
+"en": "Shorted coil turns"
+},
+"Bloqueado mecánicamente": {
+"eu": "Mekanikoki blokeatuta",
+"en": "Mechanically jammed"
+},
+"Contactos principales soldados": {
+"eu": "Kontaktu nagusiak soldatuta",
+"en": "Main contacts welded"
+},
+"Polo 5-6 quemado": {
+"eu": "5-6 poloa erreta",
+"en": "Pole 5-6 burnt"
+},
+"Contacto 1-2 picado": {
+"eu": "1-2 kontaktua zulatuta",
+"en": "Pitted contact 1-2"
+},
+"Auxiliar 13-14 no cierra": {
+"eu": "13-14 laguntzailea ez da ixten",
+"en": "Auxiliary 13-14 does not close"
+},
+"Auxiliar 21-22 siempre abierto": {
+"eu": "21-22 laguntzailea beti irekita",
+"en": "Auxiliary 21-22 always open"
+},
+"El contactor no cierra aunque llegan 24 V a A1-A2. La bobina A1-A2 mide OL.": {
+"eu": "Kontaktorea ez da ixten A1-A2ra 24 V iritsi arren. A1-A2 bobinak OL neurtzen du.",
+"en": "The contactor does not close although 24 V reaches A1-A2. Coil A1-A2 reads OL."
+},
+"Al dar la orden de marcha salta la protección. La bobina mide casi 0 Ω.": {
+"eu": "Martxa agindua ematean babesa jauzi egiten da. Bobinak ia 0 Ω neurtzen du.",
+"en": "When the start command is given the protection trips. The coil reads almost 0 Ω."
+},
+"El contactor zumba y no llega a cerrar. La bobina mide unos 80 Ω en vez de 240 Ω.": {
+"eu": "Kontaktoreak burrunba egiten du eta ez da ixten. Bobinak 80 Ω inguru neurtzen ditu, 240 Ω beharrean.",
+"en": "The contactor hums and does not close. The coil reads about 80 Ω instead of 240 Ω."
+},
+"Llegan 24 V a la bobina y mide bien, pero los contactos no cambian.": {
+"eu": "Bobinara 24 V iristen dira eta ondo neurtzen du, baina kontaktuak ez dira aldatzen.",
+"en": "24 V reaches the coil and it measures fine, but the contacts do not change."
+},
+"El motor no para: 1-2, 3-4 y 5-6 dan continuidad aunque el contactor esté en reposo.": {
+"eu": "Motorra ez da gelditzen: 1-2, 3-4 eta 5-6k jarraitutasuna ematen dute kontaktorea pausagunean egon arren.",
+"en": "The motor does not stop: 1-2, 3-4 and 5-6 show continuity even with the contactor at rest."
+},
+"El contactor cierra pero el motor zumba y no arranca: le falta una fase. 5-6 no da continuidad cerrado.": {
+"eu": "Kontaktorea ixten da baina motorrak burrunba egiten du eta ez da abiatzen: fase bat falta zaio. 5-6k ez du jarraitutasunik ematen itxita.",
+"en": "The contactor closes but the motor hums and does not start: a phase is missing. 5-6 shows no continuity when closed."
+},
+"Falso contacto: la fase de 1-2 se corta a ratos y el motor tironea.": {
+"eu": "Kontaktu faltsua: 1-2ko fasea tarteka mozten da eta motorrak tirakadak egiten ditu.",
+"en": "Intermittent contact: the phase on 1-2 cuts out now and then and the motor jerks."
+},
+"Solo funciona mientras se mantiene pulsada la marcha: no hay realimentación.": {
+"eu": "Martxa sakatuta dagoen bitartean bakarrik dabil: ez dago atxikipenik.",
+"en": "It only works while start is held down: there is no self-holding."
+},
+"Lo que pasa por el 21-22 (enclavamiento, piloto de paro...) nunca recibe tensión.": {
+"eu": "21-22tik pasatzen dena (blokeoa, geldiune-pilotua...) ez da inoiz tentsioz elikatzen.",
+"en": "Whatever goes through 21-22 (interlock, stop lamp...) never gets voltage."
+},
+"El temporizador no arranca aunque llega tensión a A1-A2. La bobina A1-A2 mide OL.": {
+"eu": "Tenporizadorea ez da abiatzen A1-A2ra tentsioa iritsi arren. A1-A2 bobinak OL neurtzen du.",
+"en": "The timer does not start although voltage reaches A1-A2. Coil A1-A2 reads OL."
+},
+"Contacto 67-68 no cierra": {
+"eu": "67-68 kontaktua ez da ixten",
+"en": "Contact 67-68 does not close"
+},
+"Contacto 55-56 abierto": {
+"eu": "55-56 kontaktua irekita",
+"en": "Contact 55-56 open"
+},
+"Pasa el tiempo pero el contacto 67-68 nunca cierra.": {
+"eu": "Denbora pasatzen da baina 67-68 kontaktua ez da inoiz ixten.",
+"en": "The time passes but contact 67-68 never closes."
+},
+"Lo que pasa por el 55-56 no recibe tensión ni antes del tiempo.": {
+"eu": "55-56tik pasatzen denak ez du tentsiorik jasotzen, ezta denbora baino lehen ere.",
+"en": "Whatever goes through 55-56 gets no voltage, not even before the time."
+},
+"No cierra (contacto gastado)": {
+"eu": "Ez da ixten (kontaktu higatua)",
+"en": "Does not close (worn contact)"
+},
+"Enganchado (siempre cerrado)": {
+"eu": "Trabatuta (beti itxita)",
+"en": "Stuck (always closed)"
+},
+"Falso contacto": {
+"eu": "Kontaktu faltsua",
+"en": "Intermittent contact"
+},
+"Al pulsar no pasa nada: 13-14 no da continuidad pulsado.": {
+"eu": "Sakatzean ez da ezer gertatzen: 13-14k ez du jarraitutasunik ematen sakatuta.",
+"en": "Nothing happens when pressed: 13-14 shows no continuity when pressed."
+},
+"El circuito arranca solo: 13-14 da continuidad sin pulsar.": {
+"eu": "Zirkuitua bakarrik abiatzen da: 13-14k jarraitutasuna ematen du sakatu gabe.",
+"en": "The circuit starts by itself: 13-14 shows continuity without pressing."
+},
+"Unas veces arranca y otras no.": {
+"eu": "Batzuetan abiatzen da eta besteetan ez.",
+"en": "Sometimes it starts and sometimes it does not."
+},
+"Contacto abierto": {
+"eu": "Kontaktua irekita",
+"en": "Open contact"
+},
+"No abre (contacto soldado)": {
+"eu": "Ez da irekitzen (kontaktu soldatua)",
+"en": "Does not open (welded contact)"
+},
+"El circuito no arranca nunca: 11-12 no da continuidad en reposo.": {
+"eu": "Zirkuitua ez da inoiz abiatzen: 11-12k ez du jarraitutasunik ematen pausagunean.",
+"en": "The circuit never starts: 11-12 shows no continuity at rest."
+},
+"El paro no para: 11-12 da continuidad aunque se pulse.": {
+"eu": "Geldiuneak ez du gelditzen: 11-12k jarraitutasuna ematen du sakatuta ere.",
+"en": "Stop does not stop: 11-12 shows continuity even when pressed."
+},
+"El circuito se para solo de vez en cuando.": {
+"eu": "Zirkuitua bakarrik gelditzen da noizean behin.",
+"en": "The circuit stops by itself now and then."
+},
+"No cierra": {
+"eu": "Ez da ixten",
+"en": "Does not close"
+},
+"Siempre cerrado": {
+"eu": "Beti itxita",
+"en": "Always closed"
+},
+"Al girarlo no pasa nada: 13-14 no da continuidad.": {
+"eu": "Biratzean ez da ezer gertatzen: 13-14k ez du jarraitutasunik ematen.",
+"en": "Nothing happens when turned: 13-14 shows no continuity."
+},
+"13-14 da continuidad en las dos posiciones.": {
+"eu": "13-14k jarraitutasuna ematen du bi posizioetan.",
+"en": "13-14 shows continuity in both positions."
+},
+"Canal 1 (11-12) abierto": {
+"eu": "1. kanala (11-12) irekita",
+"en": "Channel 1 (11-12) open"
+},
+"Canal 2 (21-22) abierto": {
+"eu": "2. kanala (21-22) irekita",
+"en": "Channel 2 (21-22) open"
+},
+"Canal 1 soldado (no abre)": {
+"eu": "1. kanala soldatuta (ez da irekitzen)",
+"en": "Channel 1 welded (does not open)"
+},
+"El relé de seguridad no rearma: el canal 1 no da continuidad.": {
+"eu": "Segurtasun-erreleak ez du berrarmatzen: 1. kanalak ez du jarraitutasunik ematen.",
+"en": "The safety relay does not reset: channel 1 shows no continuity."
+},
+"El relé de seguridad no rearma: el canal 2 no da continuidad.": {
+"eu": "Segurtasun-erreleak ez du berrarmatzen: 2. kanalak ez du jarraitutasunik ematen.",
+"en": "The safety relay does not reset: channel 2 shows no continuity."
+},
+"Al pulsar la seta solo abre un canal: el relé da discrepancia.": {
+"eu": "Perretxikoa sakatzean kanal bakarra irekitzen da: erreleak desadostasuna ematen du.",
+"en": "When the mushroom button is pressed only one channel opens: the relay shows a discrepancy."
+},
+"Contacto 13-14 no cierra": {
+"eu": "13-14 kontaktua ez da ixten",
+"en": "Contact 13-14 does not close"
+},
+"Contacto 21-22 abierto": {
+"eu": "21-22 kontaktua irekita",
+"en": "Contact 21-22 open"
+},
+"Contacto 11-12 abierto": {
+"eu": "11-12 kontaktua irekita",
+"en": "Contact 11-12 open"
+},
+"El cilindro llega pero el final de carrera no da señal.": {
+"eu": "Zilindroa iristen da baina ibilbide-amaierak ez du seinalerik ematen.",
+"en": "The cylinder arrives but the limit switch gives no signal."
+},
+"El 21-22 no da continuidad en reposo.": {
+"eu": "21-22k ez du jarraitutasunik ematen pausagunean.",
+"en": "21-22 shows no continuity at rest."
+},
+"Hay presión pero el presostato no da señal.": {
+"eu": "Presioa dago baina presostatoak ez du seinalerik ematen.",
+"en": "There is pressure but the pressure switch gives no signal."
+},
+"El 11-12 no da continuidad sin presión.": {
+"eu": "11-12k ez du jarraitutasunik ematen presiorik gabe.",
+"en": "11-12 shows no continuity without pressure."
+},
+"Contacto 95-96 abierto": {
+"eu": "95-96 kontaktua irekita",
+"en": "Contact 95-96 open"
+},
+"Polo 3-4 cortado": {
+"eu": "3-4 poloa etena",
+"en": "Pole 3-4 open"
+},
+"El mando no recibe tensión aunque el térmico no está disparado: 95-96 mide OL.": {
+"eu": "Aginteak ez du tentsiorik jasotzen erlaitz termikoa jauzi gabe egon arren: 95-96k OL neurtzen du.",
+"en": "The control circuit gets no voltage although the overload is not tripped: 95-96 reads OL."
+},
+"El motor zumba y no arranca: falta una fase después del térmico.": {
+"eu": "Motorrak burrunba egiten du eta ez da abiatzen: fase bat falta da termikoaren ondoren.",
+"en": "The motor hums and does not start: a phase is missing after the overload relay."
+},
+"Polo 1-2 abierto": {
+"eu": "1-2 poloa irekita",
+"en": "Pole 1-2 open"
+},
+"Polo 3-4 abierto": {
+"eu": "3-4 poloa irekita",
+"en": "Pole 3-4 open"
+},
+"Borne 1-2 flojo": {
+"eu": "1-2 bornea solte",
+"en": "Loose terminal 1-2"
+},
+"Está armado pero no sale tensión por el 2.": {
+"eu": "Armatuta dago baina 2tik ez da tentsiorik ateratzen.",
+"en": "It is switched on but no voltage comes out of 2."
+},
+"La tensión se va y vuelve: falso contacto en el polo 1-2.": {
+"eu": "Tentsioa joan eta itzuli egiten da: kontaktu faltsua 1-2 poloan.",
+"en": "The voltage goes and comes back: intermittent contact on pole 1-2."
+},
+"Está armado pero falta la fase de 3-4: el motor no arranca.": {
+"eu": "Armatuta dago baina 3-4ko fasea falta da: motorra ez da abiatzen.",
+"en": "It is switched on but the phase on 3-4 is missing: the motor does not start."
+},
+"Está armado pero falta la fase de 3-4.": {
+"eu": "Armatuta dago baina 3-4ko fasea falta da.",
+"en": "It is switched on but the phase on 3-4 is missing."
+},
+"Lámpara fundida": {
+"eu": "Lanpara erreta",
+"en": "Blown lamp"
+},
+"El piloto no luce aunque X1-X2 tiene tensión. La lámpara mide OL.": {
+"eu": "Pilotua ez da pizten X1-X2k tentsioa izan arren. Lanparak OL neurtzen du.",
+"en": "The pilot lamp does not light although X1-X2 has voltage. The lamp reads OL."
+},
+"Sirena averiada": {
+"eu": "Sirena matxuratuta",
+"en": "Faulty siren"
+},
+"No suena aunque X1-X2 tiene tensión. Mide OL.": {
+"eu": "Ez du jotzen X1-X2k tentsioa izan arren. OL neurtzen du.",
+"en": "It does not sound although X1-X2 has voltage. It reads OL."
+},
+"Devanado U cortado": {
+"eu": "U harilkatua etena",
+"en": "Winding U open"
+},
+"Espiras en cortocircuito en W": {
+"eu": "Espirak zirkuitulaburrean W-n",
+"en": "Shorted turns in W"
+},
+"Rodamientos agarrotados": {
+"eu": "Errodamenduak trabatuta",
+"en": "Seized bearings"
+},
+"El motor zumba y no arranca. U mide OL respecto a V y W.": {
+"eu": "Motorrak burrunba egiten du eta ez da abiatzen. U-k OL neurtzen du V eta W-rekiko.",
+"en": "The motor hums and does not start. U reads OL to V and W."
+},
+"Gira con ruido y se calienta. Entre fases no mide igual: las que tocan W miden menos.": {
+"eu": "Zaratarekin biratzen du eta berotu egiten da. Faseen artean ez du berdin neurtzen: W ukitzen dutenek gutxiago neurtzen dute.",
+"en": "It runs noisily and heats up. The readings between phases differ: those involving W read lower."
+},
+"Llegan las tres fases y los devanados miden bien, pero el eje no gira.": {
+"eu": "Hiru faseak iristen dira eta harilkatuek ondo neurtzen dute, baina ardatzak ez du biratzen.",
+"en": "All three phases arrive and the windings measure fine, but the shaft does not turn."
+},
+"Devanado U1-U2 cortado": {
+"eu": "U1-U2 harilkatua etena",
+"en": "Winding U1-U2 open"
+},
+"Espiras en cortocircuito en W1-W2": {
+"eu": "Espirak zirkuitulaburrean W1-W2n",
+"en": "Shorted turns in W1-W2"
+},
+"El motor zumba y no arranca. U1-U2 mide OL.": {
+"eu": "Motorrak burrunba egiten du eta ez da abiatzen. U1-U2k OL neurtzen du.",
+"en": "The motor hums and does not start. U1-U2 reads OL."
+},
+"Gira con ruido y se calienta. W1-W2 mide menos que U1-U2 y V1-V2.": {
+"eu": "Zaratarekin biratzen du eta berotu egiten da. W1-W2k U1-U2k eta V1-V2k baino gutxiago neurtzen du.",
+"en": "It runs noisily and heats up. W1-W2 reads less than U1-U2 and V1-V2."
+},
+"Fuente averiada (sin salida)": {
+"eu": "Iturria matxuratuta (irteerarik gabe)",
+"en": "Faulty power supply (no output)"
+},
+"Llegan 230 V a L-N pero no salen 24 V por L+ L-.": {
+"eu": "L-Nra 230 V iristen dira baina L+ L-tik ez dira 24 V ateratzen.",
+"en": "230 V reaches L-N but no 24 V comes out of L+ L-."
+},
+"Primario cortado": {
+"eu": "Primarioa etena",
+"en": "Open primary"
+},
+"No hay 24 V en a-b. El primario L-N mide OL.": {
+"eu": "a-b-n ez dago 24 V-rik. L-N primarioak OL neurtzen du.",
+"en": "There is no 24 V on a-b. The primary L-N reads OL."
+},
+"Falta la fase L1": {
+"eu": "L1 fasea falta da",
+"en": "Phase L1 missing"
+},
+"Falta la fase L2": {
+"eu": "L2 fasea falta da",
+"en": "Phase L2 missing"
+},
+"Falta la fase L3": {
+"eu": "L3 fasea falta da",
+"en": "Phase L3 missing"
+},
+"Neutro cortado": {
+"eu": "Neutroa etena",
+"en": "Open neutral"
+},
+"No llega tensión por L1: entre L1 y N se miden 0 V.": {
+"eu": "L1etik ez da tentsiorik iristen: L1 eta N artean 0 V neurtzen dira.",
+"en": "No voltage arrives on L1: 0 V is measured between L1 and N."
+},
+"No llega tensión por L2: entre L2 y N se miden 0 V.": {
+"eu": "L2tik ez da tentsiorik iristen: L2 eta N artean 0 V neurtzen dira.",
+"en": "No voltage arrives on L2: 0 V is measured between L2 and N."
+},
+"No llega tensión por L3: entre L3 y N se miden 0 V.": {
+"eu": "L3tik ez da tentsiorik iristen: L3 eta N artean 0 V neurtzen dira.",
+"en": "No voltage arrives on L3: 0 V is measured between L3 and N."
+},
+"Las fases tienen 400 V entre ellas, pero entre fase y N no hay 230 V.": {
+"eu": "Faseen artean 400 V daude, baina fasearen eta N-ren artean ez dago 230 V-rik.",
+"en": "There is 400 V between phases, but no 230 V between phase and N."
+},
+"Salidas de seguridad no cierran": {
+"eu": "Segurtasun-irteerak ez dira ixten",
+"en": "Safety outputs do not close"
+},
+"El relé se arma pero 13-14, 23-24 y 33-34 no dan continuidad.": {
+"eu": "Errelea armatzen da baina 13-14, 23-24 eta 33-34k ez dute jarraitutasunik ematen.",
+"en": "The relay arms but 13-14, 23-24 and 33-34 show no continuity."
+},
+"No detecta": {
+"eu": "Ez du detektatzen",
+"en": "Does not detect"
+},
+"Siempre detecta": {
+"eu": "Beti detektatzen du",
+"en": "Always detects"
+},
+"Tiene 24 V en BN-BU pero la salida BK nunca da tensión.": {
+"eu": "BN-BUn 24 V ditu baina BK irteerak ez du inoiz tentsiorik ematen.",
+"en": "It has 24 V on BN-BU but output BK never gives voltage."
+},
+"La salida BK da 24 V aunque no haya nada delante.": {
+"eu": "BK irteerak 24 V ematen ditu aurrean ezer ez egon arren.",
+"en": "Output BK gives 24 V even with nothing in front."
+},
+"Bobina de la electroválvula cortada": {
+"eu": "Elektrobalbularen bobina etena",
+"en": "Open solenoid valve coil"
+},
+"La válvula no conmuta aunque llega tensión. La bobina A1-A2 mide OL.": {
+"eu": "Balbulak ez du kommutatzen tentsioa iritsi arren. A1-A2 bobinak OL neurtzen du.",
+"en": "The valve does not switch although voltage arrives. Coil A1-A2 reads OL."
+},
+"Búsqueda de averías": {
+"eu": "Matxuren bilaketa",
+"en": "Fault finding"
 }
 });

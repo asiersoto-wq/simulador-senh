@@ -1,0 +1,155 @@
+Averías ||| Matxurak ||| Faults
+Editor de averías ||| Matxura-editorea ||| Fault editor
+Averías ocultas del montaje: el profesor las crea y el alumnado las busca con el polímetro ||| Muntaiaren matxura ezkutuak: irakasleak sortzen ditu eta ikasleek polimetroarekin bilatzen dituzte ||| Hidden faults in the assembly: the teacher creates them and students find them with the multimeter
+Aparato averiado ||| Gailu matxuratua ||| Faulty device
+Cable cortado ||| Kable etena ||| Broken cable
+Cable con falso contacto ||| Kontaktu faltsua duen kablea ||| Cable with intermittent contact
+Cable mal conectado ||| Gaizki konektatutako kablea ||| Wrongly connected cable
+Cable cortado o con falso contacto ||| Kable etena edo kontaktu faltsuarekin ||| Broken cable or intermittent contact
+Cable ||| Kablea ||| Cable
+Tipo ||| Mota ||| Type
+Aparato ||| Gailua ||| Device
+Avería ||| Matxura ||| Fault
+Borne A ||| A bornea ||| Terminal A
+Borne B ||| B bornea ||| Terminal B
+Extremo ||| Muturra ||| End
+Llevarlo al borne ||| Eraman borne honetara ||| Move it to terminal
+parcial ||| partziala ||| partial
+pendiente ||| zain ||| pending
+reparada ||| konponduta ||| repaired
+reparadas ||| konponduta ||| repaired
+avería por encontrar ||| matxura aurkitzeko ||| fault to find
+averías por encontrar ||| matxura aurkitzeko ||| faults to find
+cable sustituido ||| kablea ordezkatuta ||| cable replaced
+Averías del montaje ||| Muntaiaren matxurak ||| Faults in the assembly
+Añadir avería ||| Gehitu matxura ||| Add fault
+Avería al azar ||| Ausazko matxura ||| Random fault
+Quitar todas ||| Kendu guztiak ||| Remove all
+No hay averías. ||| Ez dago matxurarik. ||| There are no faults.
+Intentos fallidos del alumnado: ||| Ikasleen saiakera okerrak: ||| Failed student attempts:
+Intentos fallidos: ||| Saiakera okerrak: ||| Failed attempts:
+Volver a dejar pendientes ||| Berriro zain utzi ||| Set as pending again
+Avería añadida al azar. ||| Ausazko matxura gehitu da. ||| Random fault added.
+No hay nada en el montaje donde meter una avería. ||| Muntaian ez dago matxurarik sartzeko lekurik. ||| There is nothing in the assembly to put a fault in.
+Monta primero los aparatos del esquema. ||| Muntatu lehenik eskemako gailuak. ||| First mount the devices of the diagram.
+Todavía no hay cables en el montaje. ||| Muntaian ez dago oraindik kablerik. ||| There are no cables in the assembly yet.
+Las averías quedan ocultas para el alumnado. Para encontrarlas usa el polímetro y anótalas en el botón Averías. ||| Matxurak ezkutuan geratzen dira ikasleentzat. Aurkitzeko, erabili polimetroa eta idatzi Matxurak botoian. ||| Faults stay hidden from students. To find them, use the multimeter and record them with the Faults button.
+El cable se ve bien, pero el conductor está roto por dentro: no da continuidad. ||| Kablea ondo ikusten da, baina eroalea barrutik hautsita dago: ez du jarraitutasunik ematen. ||| The cable looks fine, but the conductor is broken inside: there is no continuity.
+El conductor está medio roto: unas veces conduce y otras no. ||| Eroalea erdi hautsita dago: batzuetan eroaten du eta besteetan ez. ||| The conductor is half broken: sometimes it conducts and sometimes it does not.
+El cable se mueve de verdad al borne equivocado: se puede ver revisando el cableado. ||| Kablea benetan mugitzen da borne okerrera: kableatua berrikusita ikus daiteke. ||| The cable is really moved to the wrong terminal: it can be seen by checking the wiring.
+Une dos bornes por dentro del armario sin que se vea. Con tensión salta la protección. ||| Bi borne lotzen ditu armairu barruan, ikusi gabe. Tentsioarekin babesa jauzi egiten da. ||| Joins two terminals inside the cabinet without it being visible. With voltage the protection trips.
+Elige dos bornes distintos. ||| Aukeratu bi borne desberdin. ||| Choose two different terminals.
+Ese cable ya no existe. ||| Kable hori ez dago jada. ||| That cable no longer exists.
+Elige un borne distinto de los del cable. ||| Aukeratu kablearenak ez den beste borne bat. ||| Choose a terminal other than the cable's own.
+Esa avería ya está puesta. ||| Matxura hori jarrita dago jada. ||| That fault is already set.
+Este montaje no tiene averías. ||| Muntaia honek ez du matxurarik. ||| This assembly has no faults.
+Sin tensión (modo Montar) mide continuidad y resistencia. Con tensión (modo Probar) mide tensiones. Cuando sepas qué falla, anótalo aquí para repararlo. ||| Tentsiorik gabe (Muntatu modua) neurtu jarraitutasuna eta erresistentzia. Tentsioarekin (Probatu modua) neurtu tentsioak. Zer huts egiten duen dakizunean, idatzi hemen konpontzeko. ||| Without voltage (Assemble mode) measure continuity and resistance. With voltage (Test mode) measure voltages. When you know what is wrong, record it here to repair it.
+¿Qué has encontrado? ||| Zer aurkitu duzu? ||| What have you found?
+Reparar ||| Konpondu ||| Repair
+¡Todas las averías están reparadas! ||| Matxura guztiak konponduta daude! ||| All faults are repaired!
+Correcto. Avería reparada. ||| Zuzena. Matxura konponduta. ||| Correct. Fault repaired.
+Correcto. El cable vuelve a su borne. ||| Zuzena. Kablea bere bornera itzuli da. ||| Correct. The cable goes back to its terminal.
+No es eso. Sigue midiendo. ||| Ez da hori. Jarraitu neurtzen. ||| That is not it. Keep measuring.
+Montaje con averías. ||| Muntaia matxurekin. ||| Assembly with faults.
+Queda 1 avería por encontrar. ||| Matxura 1 dago aurkitzeko. ||| 1 fault left to find.
+Quedan {0} averías por encontrar. ||| {0} matxura daude aurkitzeko. ||| {0} faults left to find.
+Búscalas con el polímetro y anótalas en ||| Bilatu polimetroarekin eta idatzi hemen: ||| Find them with the multimeter and record them in
+Cortocircuito ||| Zirkuitulaburra ||| Short circuit
+: ha saltado la protección. Busca la avería con el polímetro sin tensión. ||| : babesa jauzi da. Bilatu matxura polimetroarekin tentsiorik gabe. ||| : the protection has tripped. Find the fault with the multimeter without voltage.
+Bobina cortada ||| Bobina etena ||| Open coil
+Bobina en cortocircuito ||| Bobina zirkuitulaburrean ||| Short-circuited coil
+Espiras de la bobina en cortocircuito ||| Bobinaren espirak zirkuitulaburrean ||| Shorted coil turns
+Bloqueado mecánicamente ||| Mekanikoki blokeatuta ||| Mechanically jammed
+Contactos principales soldados ||| Kontaktu nagusiak soldatuta ||| Main contacts welded
+Polo 5-6 quemado ||| 5-6 poloa erreta ||| Pole 5-6 burnt
+Contacto 1-2 picado ||| 1-2 kontaktua zulatuta ||| Pitted contact 1-2
+Auxiliar 13-14 no cierra ||| 13-14 laguntzailea ez da ixten ||| Auxiliary 13-14 does not close
+Auxiliar 21-22 siempre abierto ||| 21-22 laguntzailea beti irekita ||| Auxiliary 21-22 always open
+El contactor no cierra aunque llegan 24 V a A1-A2. La bobina A1-A2 mide OL. ||| Kontaktorea ez da ixten A1-A2ra 24 V iritsi arren. A1-A2 bobinak OL neurtzen du. ||| The contactor does not close although 24 V reaches A1-A2. Coil A1-A2 reads OL.
+Al dar la orden de marcha salta la protección. La bobina mide casi 0 Ω. ||| Martxa agindua ematean babesa jauzi egiten da. Bobinak ia 0 Ω neurtzen du. ||| When the start command is given the protection trips. The coil reads almost 0 Ω.
+El contactor zumba y no llega a cerrar. La bobina mide unos 80 Ω en vez de 240 Ω. ||| Kontaktoreak burrunba egiten du eta ez da ixten. Bobinak 80 Ω inguru neurtzen ditu, 240 Ω beharrean. ||| The contactor hums and does not close. The coil reads about 80 Ω instead of 240 Ω.
+Llegan 24 V a la bobina y mide bien, pero los contactos no cambian. ||| Bobinara 24 V iristen dira eta ondo neurtzen du, baina kontaktuak ez dira aldatzen. ||| 24 V reaches the coil and it measures fine, but the contacts do not change.
+El motor no para: 1-2, 3-4 y 5-6 dan continuidad aunque el contactor esté en reposo. ||| Motorra ez da gelditzen: 1-2, 3-4 eta 5-6k jarraitutasuna ematen dute kontaktorea pausagunean egon arren. ||| The motor does not stop: 1-2, 3-4 and 5-6 show continuity even with the contactor at rest.
+El contactor cierra pero el motor zumba y no arranca: le falta una fase. 5-6 no da continuidad cerrado. ||| Kontaktorea ixten da baina motorrak burrunba egiten du eta ez da abiatzen: fase bat falta zaio. 5-6k ez du jarraitutasunik ematen itxita. ||| The contactor closes but the motor hums and does not start: a phase is missing. 5-6 shows no continuity when closed.
+Falso contacto: la fase de 1-2 se corta a ratos y el motor tironea. ||| Kontaktu faltsua: 1-2ko fasea tarteka mozten da eta motorrak tirakadak egiten ditu. ||| Intermittent contact: the phase on 1-2 cuts out now and then and the motor jerks.
+Solo funciona mientras se mantiene pulsada la marcha: no hay realimentación. ||| Martxa sakatuta dagoen bitartean bakarrik dabil: ez dago atxikipenik. ||| It only works while start is held down: there is no self-holding.
+Lo que pasa por el 21-22 (enclavamiento, piloto de paro...) nunca recibe tensión. ||| 21-22tik pasatzen dena (blokeoa, geldiune-pilotua...) ez da inoiz tentsioz elikatzen. ||| Whatever goes through 21-22 (interlock, stop lamp...) never gets voltage.
+El temporizador no arranca aunque llega tensión a A1-A2. La bobina A1-A2 mide OL. ||| Tenporizadorea ez da abiatzen A1-A2ra tentsioa iritsi arren. A1-A2 bobinak OL neurtzen du. ||| The timer does not start although voltage reaches A1-A2. Coil A1-A2 reads OL.
+Contacto 67-68 no cierra ||| 67-68 kontaktua ez da ixten ||| Contact 67-68 does not close
+Contacto 55-56 abierto ||| 55-56 kontaktua irekita ||| Contact 55-56 open
+Pasa el tiempo pero el contacto 67-68 nunca cierra. ||| Denbora pasatzen da baina 67-68 kontaktua ez da inoiz ixten. ||| The time passes but contact 67-68 never closes.
+Lo que pasa por el 55-56 no recibe tensión ni antes del tiempo. ||| 55-56tik pasatzen denak ez du tentsiorik jasotzen, ezta denbora baino lehen ere. ||| Whatever goes through 55-56 gets no voltage, not even before the time.
+No cierra (contacto gastado) ||| Ez da ixten (kontaktu higatua) ||| Does not close (worn contact)
+Enganchado (siempre cerrado) ||| Trabatuta (beti itxita) ||| Stuck (always closed)
+Falso contacto ||| Kontaktu faltsua ||| Intermittent contact
+Al pulsar no pasa nada: 13-14 no da continuidad pulsado. ||| Sakatzean ez da ezer gertatzen: 13-14k ez du jarraitutasunik ematen sakatuta. ||| Nothing happens when pressed: 13-14 shows no continuity when pressed.
+El circuito arranca solo: 13-14 da continuidad sin pulsar. ||| Zirkuitua bakarrik abiatzen da: 13-14k jarraitutasuna ematen du sakatu gabe. ||| The circuit starts by itself: 13-14 shows continuity without pressing.
+Unas veces arranca y otras no. ||| Batzuetan abiatzen da eta besteetan ez. ||| Sometimes it starts and sometimes it does not.
+Contacto abierto ||| Kontaktua irekita ||| Open contact
+No abre (contacto soldado) ||| Ez da irekitzen (kontaktu soldatua) ||| Does not open (welded contact)
+El circuito no arranca nunca: 11-12 no da continuidad en reposo. ||| Zirkuitua ez da inoiz abiatzen: 11-12k ez du jarraitutasunik ematen pausagunean. ||| The circuit never starts: 11-12 shows no continuity at rest.
+El paro no para: 11-12 da continuidad aunque se pulse. ||| Geldiuneak ez du gelditzen: 11-12k jarraitutasuna ematen du sakatuta ere. ||| Stop does not stop: 11-12 shows continuity even when pressed.
+El circuito se para solo de vez en cuando. ||| Zirkuitua bakarrik gelditzen da noizean behin. ||| The circuit stops by itself now and then.
+No cierra ||| Ez da ixten ||| Does not close
+Siempre cerrado ||| Beti itxita ||| Always closed
+Al girarlo no pasa nada: 13-14 no da continuidad. ||| Biratzean ez da ezer gertatzen: 13-14k ez du jarraitutasunik ematen. ||| Nothing happens when turned: 13-14 shows no continuity.
+13-14 da continuidad en las dos posiciones. ||| 13-14k jarraitutasuna ematen du bi posizioetan. ||| 13-14 shows continuity in both positions.
+Canal 1 (11-12) abierto ||| 1. kanala (11-12) irekita ||| Channel 1 (11-12) open
+Canal 2 (21-22) abierto ||| 2. kanala (21-22) irekita ||| Channel 2 (21-22) open
+Canal 1 soldado (no abre) ||| 1. kanala soldatuta (ez da irekitzen) ||| Channel 1 welded (does not open)
+El relé de seguridad no rearma: el canal 1 no da continuidad. ||| Segurtasun-erreleak ez du berrarmatzen: 1. kanalak ez du jarraitutasunik ematen. ||| The safety relay does not reset: channel 1 shows no continuity.
+El relé de seguridad no rearma: el canal 2 no da continuidad. ||| Segurtasun-erreleak ez du berrarmatzen: 2. kanalak ez du jarraitutasunik ematen. ||| The safety relay does not reset: channel 2 shows no continuity.
+Al pulsar la seta solo abre un canal: el relé da discrepancia. ||| Perretxikoa sakatzean kanal bakarra irekitzen da: erreleak desadostasuna ematen du. ||| When the mushroom button is pressed only one channel opens: the relay shows a discrepancy.
+Contacto 13-14 no cierra ||| 13-14 kontaktua ez da ixten ||| Contact 13-14 does not close
+Contacto 21-22 abierto ||| 21-22 kontaktua irekita ||| Contact 21-22 open
+Contacto 11-12 abierto ||| 11-12 kontaktua irekita ||| Contact 11-12 open
+El cilindro llega pero el final de carrera no da señal. ||| Zilindroa iristen da baina ibilbide-amaierak ez du seinalerik ematen. ||| The cylinder arrives but the limit switch gives no signal.
+El 21-22 no da continuidad en reposo. ||| 21-22k ez du jarraitutasunik ematen pausagunean. ||| 21-22 shows no continuity at rest.
+Hay presión pero el presostato no da señal. ||| Presioa dago baina presostatoak ez du seinalerik ematen. ||| There is pressure but the pressure switch gives no signal.
+El 11-12 no da continuidad sin presión. ||| 11-12k ez du jarraitutasunik ematen presiorik gabe. ||| 11-12 shows no continuity without pressure.
+Contacto 95-96 abierto ||| 95-96 kontaktua irekita ||| Contact 95-96 open
+Polo 3-4 cortado ||| 3-4 poloa etena ||| Pole 3-4 open
+El mando no recibe tensión aunque el térmico no está disparado: 95-96 mide OL. ||| Aginteak ez du tentsiorik jasotzen erlaitz termikoa jauzi gabe egon arren: 95-96k OL neurtzen du. ||| The control circuit gets no voltage although the overload is not tripped: 95-96 reads OL.
+El motor zumba y no arranca: falta una fase después del térmico. ||| Motorrak burrunba egiten du eta ez da abiatzen: fase bat falta da termikoaren ondoren. ||| The motor hums and does not start: a phase is missing after the overload relay.
+Polo 1-2 abierto ||| 1-2 poloa irekita ||| Pole 1-2 open
+Polo 3-4 abierto ||| 3-4 poloa irekita ||| Pole 3-4 open
+Borne 1-2 flojo ||| 1-2 bornea solte ||| Loose terminal 1-2
+Está armado pero no sale tensión por el 2. ||| Armatuta dago baina 2tik ez da tentsiorik ateratzen. ||| It is switched on but no voltage comes out of 2.
+La tensión se va y vuelve: falso contacto en el polo 1-2. ||| Tentsioa joan eta itzuli egiten da: kontaktu faltsua 1-2 poloan. ||| The voltage goes and comes back: intermittent contact on pole 1-2.
+Está armado pero falta la fase de 3-4: el motor no arranca. ||| Armatuta dago baina 3-4ko fasea falta da: motorra ez da abiatzen. ||| It is switched on but the phase on 3-4 is missing: the motor does not start.
+Está armado pero falta la fase de 3-4. ||| Armatuta dago baina 3-4ko fasea falta da. ||| It is switched on but the phase on 3-4 is missing.
+Lámpara fundida ||| Lanpara erreta ||| Blown lamp
+El piloto no luce aunque X1-X2 tiene tensión. La lámpara mide OL. ||| Pilotua ez da pizten X1-X2k tentsioa izan arren. Lanparak OL neurtzen du. ||| The pilot lamp does not light although X1-X2 has voltage. The lamp reads OL.
+Sirena averiada ||| Sirena matxuratuta ||| Faulty siren
+No suena aunque X1-X2 tiene tensión. Mide OL. ||| Ez du jotzen X1-X2k tentsioa izan arren. OL neurtzen du. ||| It does not sound although X1-X2 has voltage. It reads OL.
+Devanado U cortado ||| U harilkatua etena ||| Winding U open
+Espiras en cortocircuito en W ||| Espirak zirkuitulaburrean W-n ||| Shorted turns in W
+Rodamientos agarrotados ||| Errodamenduak trabatuta ||| Seized bearings
+El motor zumba y no arranca. U mide OL respecto a V y W. ||| Motorrak burrunba egiten du eta ez da abiatzen. U-k OL neurtzen du V eta W-rekiko. ||| The motor hums and does not start. U reads OL to V and W.
+Gira con ruido y se calienta. Entre fases no mide igual: las que tocan W miden menos. ||| Zaratarekin biratzen du eta berotu egiten da. Faseen artean ez du berdin neurtzen: W ukitzen dutenek gutxiago neurtzen dute. ||| It runs noisily and heats up. The readings between phases differ: those involving W read lower.
+Llegan las tres fases y los devanados miden bien, pero el eje no gira. ||| Hiru faseak iristen dira eta harilkatuek ondo neurtzen dute, baina ardatzak ez du biratzen. ||| All three phases arrive and the windings measure fine, but the shaft does not turn.
+Devanado U1-U2 cortado ||| U1-U2 harilkatua etena ||| Winding U1-U2 open
+Espiras en cortocircuito en W1-W2 ||| Espirak zirkuitulaburrean W1-W2n ||| Shorted turns in W1-W2
+El motor zumba y no arranca. U1-U2 mide OL. ||| Motorrak burrunba egiten du eta ez da abiatzen. U1-U2k OL neurtzen du. ||| The motor hums and does not start. U1-U2 reads OL.
+Gira con ruido y se calienta. W1-W2 mide menos que U1-U2 y V1-V2. ||| Zaratarekin biratzen du eta berotu egiten da. W1-W2k U1-U2k eta V1-V2k baino gutxiago neurtzen du. ||| It runs noisily and heats up. W1-W2 reads less than U1-U2 and V1-V2.
+Fuente averiada (sin salida) ||| Iturria matxuratuta (irteerarik gabe) ||| Faulty power supply (no output)
+Llegan 230 V a L-N pero no salen 24 V por L+ L-. ||| L-Nra 230 V iristen dira baina L+ L-tik ez dira 24 V ateratzen. ||| 230 V reaches L-N but no 24 V comes out of L+ L-.
+Primario cortado ||| Primarioa etena ||| Open primary
+No hay 24 V en a-b. El primario L-N mide OL. ||| a-b-n ez dago 24 V-rik. L-N primarioak OL neurtzen du. ||| There is no 24 V on a-b. The primary L-N reads OL.
+Falta la fase L1 ||| L1 fasea falta da ||| Phase L1 missing
+Falta la fase L2 ||| L2 fasea falta da ||| Phase L2 missing
+Falta la fase L3 ||| L3 fasea falta da ||| Phase L3 missing
+Neutro cortado ||| Neutroa etena ||| Open neutral
+No llega tensión por L1: entre L1 y N se miden 0 V. ||| L1etik ez da tentsiorik iristen: L1 eta N artean 0 V neurtzen dira. ||| No voltage arrives on L1: 0 V is measured between L1 and N.
+No llega tensión por L2: entre L2 y N se miden 0 V. ||| L2tik ez da tentsiorik iristen: L2 eta N artean 0 V neurtzen dira. ||| No voltage arrives on L2: 0 V is measured between L2 and N.
+No llega tensión por L3: entre L3 y N se miden 0 V. ||| L3tik ez da tentsiorik iristen: L3 eta N artean 0 V neurtzen dira. ||| No voltage arrives on L3: 0 V is measured between L3 and N.
+Las fases tienen 400 V entre ellas, pero entre fase y N no hay 230 V. ||| Faseen artean 400 V daude, baina fasearen eta N-ren artean ez dago 230 V-rik. ||| There is 400 V between phases, but no 230 V between phase and N.
+Salidas de seguridad no cierran ||| Segurtasun-irteerak ez dira ixten ||| Safety outputs do not close
+El relé se arma pero 13-14, 23-24 y 33-34 no dan continuidad. ||| Errelea armatzen da baina 13-14, 23-24 eta 33-34k ez dute jarraitutasunik ematen. ||| The relay arms but 13-14, 23-24 and 33-34 show no continuity.
+No detecta ||| Ez du detektatzen ||| Does not detect
+Siempre detecta ||| Beti detektatzen du ||| Always detects
+Tiene 24 V en BN-BU pero la salida BK nunca da tensión. ||| BN-BUn 24 V ditu baina BK irteerak ez du inoiz tentsiorik ematen. ||| It has 24 V on BN-BU but output BK never gives voltage.
+La salida BK da 24 V aunque no haya nada delante. ||| BK irteerak 24 V ematen ditu aurrean ezer ez egon arren. ||| Output BK gives 24 V even with nothing in front.
+Bobina de la electroválvula cortada ||| Elektrobalbularen bobina etena ||| Open solenoid valve coil
+La válvula no conmuta aunque llega tensión. La bobina A1-A2 mide OL. ||| Balbulak ez du kommutatzen tentsioa iritsi arren. A1-A2 bobinak OL neurtzen du. ||| The valve does not switch although voltage arrives. Coil A1-A2 reads OL.
+Búsqueda de averías ||| Matxuren bilaketa ||| Fault finding

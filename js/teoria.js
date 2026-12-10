@@ -219,6 +219,44 @@
       ]
     },
     {
+      id: 'aver', g: 'e',
+      t: { es: 'Búsqueda de averías', eu: 'Matxuren bilaketa', en: 'Fault finding' },
+      b: {
+        es: `<ol><li><b>Observa el síntoma</b>: ¿qué hace y qué no hace? ¿El contactor cierra? ¿El motor zumba? ¿Salta la protección?</li>
+<li><b>Con tensión, mide tensiones</b> siguiendo el circuito desde la fuente hacia la carga: donde la tensión desaparece, ahí está la avería. Un contacto cerrado mide 0 V; uno abierto mide la tensión de la fuente.</li>
+<li><b>Quita la tensión y mide continuidad y resistencia</b> del cable o aparato sospechoso.</li>
+<li><b>Repara</b> y vuelve a probar.</li></ol>
+<p><b>Valores normales en el simulador</b>: bobina del contactor LC1D09BD ≈ 240 Ω · bobina del temporizador ≈ 1500 Ω · piloto ≈ 1200 Ω · devanado del motor ≈ 4 Ω (8 Ω entre dos fases) · contacto cerrado y cable ≈ 0 Ω.</p>
+<ul><li><b>OL en una bobina</b>: bobina cortada. <b>Casi 0 Ω</b>: bobina en cortocircuito. <b>Menos de lo normal</b>: espiras en corto.</li>
+<li><b>Falta de fase</b>: el motor zumba y no arranca. Mide las tres tensiones entre fases antes y después de cada aparato.</li>
+<li><b>Contactos soldados</b>: el motor no para. <b>Auxiliar 13-14 que no cierra</b>: el motor solo funciona mientras pulsas marcha.</li>
+<li><b>Falso contacto</b>: funciona a ratos. Mueve el cable mientras mides.</li></ul>`,
+        eu: `<ol><li><b>Begiratu sintomari</b>: zer egiten du eta zer ez? Kontaktorea ixten da? Motorrak burrunba egiten du? Babesa jauzi da?</li>
+<li><b>Tentsioarekin, neurtu tentsioak</b> zirkuituari jarraituz iturritik kargara: tentsioa desagertzen den lekuan dago matxura. Kontaktu itxi batek 0 V neurtzen ditu; ireki batek iturriaren tentsioa.</li>
+<li><b>Kendu tentsioa eta neurtu jarraitutasuna eta erresistentzia</b> susmagarria den kablean edo gailuan.</li>
+<li><b>Konpondu</b> eta probatu berriro.</li></ol>
+<p><b>Simulagailuko balio normalak</b>: LC1D09BD kontaktorearen bobina ≈ 240 Ω · tenporizadorearen bobina ≈ 1500 Ω · pilotua ≈ 1200 Ω · motorraren harilkatua ≈ 4 Ω (8 Ω bi faseren artean) · kontaktu itxia eta kablea ≈ 0 Ω.</p>
+<ul><li><b>OL bobina batean</b>: bobina etena. <b>Ia 0 Ω</b>: bobina zirkuitulaburrean. <b>Normala baino gutxiago</b>: espirak laburrean.</li>
+<li><b>Fase falta</b>: motorrak burrunba egiten du eta ez da abiatzen. Neurtu faseen arteko hiru tentsioak gailu bakoitzaren aurretik eta ondoren.</li>
+<li><b>Kontaktu soldatuak</b>: motorra ez da gelditzen. <b>Ixten ez den 13-14 laguntzailea</b>: motorra martxa sakatzen duzun bitartean bakarrik dabil.</li>
+<li><b>Kontaktu faltsua</b>: tarteka dabil. Mugitu kablea neurtzen duzun bitartean.</li></ul>`,
+        en: `<ol><li><b>Observe the symptom</b>: what does it do and not do? Does the contactor close? Does the motor hum? Does the protection trip?</li>
+<li><b>With power on, measure voltages</b> following the circuit from the source to the load: where the voltage disappears, that is where the fault is. A closed contact reads 0 V; an open one reads the source voltage.</li>
+<li><b>Switch off and measure continuity and resistance</b> of the suspect cable or device.</li>
+<li><b>Repair</b> and test again.</li></ol>
+<p><b>Normal values in the simulator</b>: LC1D09BD contactor coil ≈ 240 Ω · timer coil ≈ 1500 Ω · pilot lamp ≈ 1200 Ω · motor winding ≈ 4 Ω (8 Ω between two phases) · closed contact and cable ≈ 0 Ω.</p>
+<ul><li><b>OL on a coil</b>: open coil. <b>Almost 0 Ω</b>: shorted coil. <b>Less than normal</b>: shorted turns.</li>
+<li><b>Missing phase</b>: the motor hums and does not start. Measure the three phase-to-phase voltages before and after each device.</li>
+<li><b>Welded contacts</b>: the motor does not stop. <b>Auxiliary 13-14 not closing</b>: the motor only runs while you hold start.</li>
+<li><b>Intermittent contact</b>: it works on and off. Move the cable while measuring.</li></ul>`
+      },
+      q: [
+        { q: { es: 'El contactor no cierra y su bobina mide OL. ¿Qué le pasa?', eu: 'Kontaktorea ez da ixten eta bobinak OL neurtzen du. Zer gertatzen zaio?', en: 'The contactor does not close and its coil reads OL. What is wrong?' }, a: { es: 'La bobina está cortada.', eu: 'Bobina etena dago.', en: 'The coil is open.' } },
+        { q: { es: 'El motor solo funciona mientras se pulsa marcha. ¿Qué contacto revisas?', eu: 'Motorra martxa sakatzen den bitartean bakarrik dabil. Zein kontaktu berrikusten duzu?', en: 'The motor only runs while start is held. Which contact do you check?' }, a: { es: 'El auxiliar 13-14 del contactor (la realimentación) y sus cables.', eu: 'Kontaktorearen 13-14 laguntzailea (atxikipena) eta haren kableak.', en: 'The contactor auxiliary 13-14 (self-holding) and its cables.' } },
+        { q: { es: '¿Por qué hay que medir la continuidad sin tensión?', eu: 'Zergatik neurtu behar da jarraitutasuna tentsiorik gabe?', en: 'Why must continuity be measured without power?' }, a: { es: 'Porque el polímetro inyecta su propia corriente: con tensión la medida es falsa y se puede dañar.', eu: 'Polimetroak bere korrontea injektatzen duelako: tentsioarekin neurketa faltsua da eta honda daiteke.', en: 'Because the meter injects its own current: with power the reading is wrong and it can be damaged.' } }
+      ]
+    },
+    {
       id: 'neu', g: 'n',
       t: { es: 'Neumática básica', eu: 'Oinarrizko pneumatika', en: 'Basic pneumatics' },
       b: {

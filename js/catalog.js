@@ -488,8 +488,10 @@
   const EPOT = ['L1', 'L2', 'L3', 'N', 'PE', 'DCP', 'DCN', 'ACA', 'ACB'];
   // la tierra (PE) solo hace cortocircuito con la red; unirla a la parte de 24 V (0 V a tierra) está permitido
   const clash = (x, y) => x !== y && EPOT.includes(x) && EPOT.includes(y) && !((x === 'PE' && !['L1', 'L2', 'L3', 'N'].includes(y)) || (y === 'PE' && !['L1', 'L2', 'L3', 'N'].includes(x)));
-  S.simulate = function (devices, wires, now, dt, world) {
+  S.simulate = function (devices, wires, now, dt, world, fx) {
     world = world || S.world; curWorld = world;
+    // fx: averías del editor de averías { dev:{tag:{drop:Set,add:[],noRun}}, dead:Set, noSrc:Set, pending }
+    const fdev = tag => fx && fx.dev && fx.dev[tag];
     now = now || 0; dt = dt || 0;
     const base = new Map();
     const add = (m, a, b) => { (m.get(a) || m.set(a, []).get(a)).push(b); (m.get(b) || m.set(b, []).get(b)).push(a); };
@@ -501,6 +503,7 @@
       vent: n => { const s = pot.get(n); return !!s && (s.has('R') || s.has('T')); },
       has: (n, x) => { const s = pot.get(n); return !!s && s.has(x); },
       energ: (tag, a, b) => {
+        if (fx && fx.dead && fx.dead.has(`${tag}:${a}-${b}`)) return false;
         const A = pot.get(`${tag}:${a}`), B = pot.get(`${tag}:${b}`); if (!A || !B) return false;
         for (const x of A) for (const y of B) if (clash(x, y)) return true;
         return false;
@@ -518,13 +521,16 @@
       const g = new Map(); base.forEach((v, k) => g.set(k, v.slice()));
       let sig = ''; lastG = g;
       for (const [tag, d] of Object.entries(devices)) {
-        const pairs = S.DEV[d.type].conduct(d.st, d.p, cprev, tag);
+        let pairs = S.DEV[d.type].conduct(d.st, d.p, cprev, tag);
+        const f = fdev(tag);
+        if (f) { if (f.drop) pairs = pairs.filter(([a, b]) => !f.drop.has(a + '-' + b) && !f.drop.has(b + '-' + a)); if (f.add) pairs = pairs.concat(f.add); }
         pairs.forEach(([a, b]) => add(g, `${tag}:${a}`, `${tag}:${b}`)); sig += tag + JSON.stringify(pairs);
       }
       const pot = new Map();
       for (const [tag, d] of Object.entries(devices)) {
         const src = S.DEV[d.type].src; if (!src) continue;
         for (const [t, ph] of Object.entries(src(d.p, d.st))) {
+          if (fx && fx.noSrc && fx.noSrc.has(`${tag}:${t}`)) continue;
           const start = `${tag}:${t}`, seen = new Set([start]), q = [start];
           while (q.length) { const n = q.pop(); (pot.get(n) || pot.set(n, new Set()).get(n)).add(ph); (g.get(n) || []).forEach(m => { if (!seen.has(m)) { seen.add(m); q.push(m); } }); }
         }
@@ -540,6 +546,7 @@
       prevSig = sig;
     }
     res.g = lastG;
+    if (fx && fx.pending) res.pending = true;
     if (it >= 60) { res.osc = true; res.notes.push('El circuito oscila: revisa los enclavamientos.'); }
     const ctx = ctxOf(res.pot);
     for (const [n, set] of res.pot) if (set.has('P') && set.has('R')) res.leak = n;
@@ -565,6 +572,7 @@
         const idx = ph.map(p => ['L1', 'L2', 'L3'].indexOf(p)), fed = idx.filter(i => i >= 0).length;
         if (!res.short && fed === 3 && new Set(idx).size === 3) { const inv = (idx[0] > idx[1]) + (idx[0] > idx[2]) + (idx[1] > idx[2]); res.run[tag] = inv % 2 === 0 ? 1 : -1; }
         else { res.run[tag] = 0; if (fed === 2 || (fed === 3 && new Set(idx).size < 3)) res.notes.push(`${tag}: le falta una fase, el motor no arranca.`); }
+        if (fdev(tag) && fdev(tag).noRun) res.run[tag] = 0;
         d.st.run = res.run[tag];
       }
       if (d.type === 'm6') {
@@ -579,6 +587,7 @@
           else res.notes.push(`${tag}: los puentes de la placa de bornes no son ni estrella ni triángulo.`);
         } else if (fed === 2 || (fed === 3 && new Set(idx).size < 3)) res.notes.push(`${tag}: le falta una fase, el motor no arranca.`);
         res.run[tag] = conn ? (((idx[0] > idx[1]) + (idx[0] > idx[2]) + (idx[1] > idx[2])) % 2 === 0 ? 1 : -1) : 0;
+        if (fdev(tag) && fdev(tag).noRun) res.run[tag] = 0;
         d.st.run = res.run[tag]; d.st.conn = conn; res.conn = res.conn || {}; res.conn[tag] = conn;
       }
       if (def.sensor) res.en[tag] = !!(d.st.pw && d.st.det);

@@ -946,21 +946,26 @@
     });
   }
   const afterConn = () => { clearHelp(); rebuildConns(); refreshState(); S.emit('asm'); m3.renderSide(); };
+  m3.afterConn = afterConn;
   m3.deleteConn = id => { S.asm.cables = S.asm.cables.filter(c => c.id !== id); m3.selConn = null; afterConn(); };
   m3.clearCables = () => { S.asm.cables = []; m3.selConn = null; afterConn(); };
   function cancelPending() { m3.pending = null; if (preview) { world.remove(preview); preview = null; } hover(null); }
 
   // ---------- estado y prueba ----------
   function stOf(tag, type) { if (!m3.st[tag]) m3.st[tag] = Object.assign({}, (S.DEV[type] && S.DEV[type].init) || {}); return m3.st[tag]; }
+  // cables que ve la simulación: los del montaje con las averías de cable (cortados, cortocircuitos ocultos)
+  const simWires = now => { let cs = S.asm.cables.concat(virtualConns()); if (S.averias) cs = S.averias.cables(cs, now); return cs.map(c => [normNode(c.a), normNode(c.b)]); };
+  m3.simWires = simWires;
+  m3.refresh = () => refreshState();
   // ---------- datos para el polímetro ----------
   m3.measureCtx = () => {
     const list = pieces().filter(pc => pc.build !== 'kmaux');
-    const wires = S.asm.cables.concat(virtualConns()).map(c => [normNode(c.a), normNode(c.b)]);
+    const wires = simWires(0);
     if (m3.mode === 'test' && m3.sim) return { res: m3.sim, devs: m3.simDevs || {}, powered: true };
     // montaje sin tensión: se calcula qué está unido sin fuentes
     const d = {};
     list.forEach(pc => { if (!S.DEV[pc.type].src) d[pc.tag] = { type: pc.type, st: Object.assign({}, (S.DEV[pc.type] && S.DEV[pc.type].init) || {}), p: simP(pc) }; });
-    const res = S.simulate(d, wires, 0, 0); res.pot = new Map();
+    const res = S.simulate(d, wires, 0, 0, null, S.averias && S.averias.fx(0)); res.pot = new Map();
     list.forEach(pc => { if (!d[pc.tag]) d[pc.tag] = { type: pc.type, st: {}, p: pc.p }; });
     return { res, devs: d, powered: false };
   };
@@ -986,7 +991,8 @@
       list.forEach(pc => { if (pc.build !== 'kmaux') d[pc.tag] = { type: pc.type, st: stOf(pc.tag, pc.type), p: simP(pc) }; });
       const pw0 = {}; list.forEach(pc => { if (pc.type === 'usr') pw0[pc.tag] = !!stOf(pc.tag).pw; });
       Object.entries(d).forEach(([tag, v]) => { if (v.type === 'km') v.st.noAux = !(S.asm.pos[tag + '+aux'] && mounted(tag + '+aux')); });
-      m3.sim = S.simulate(d, S.asm.cables.concat(virtualConns()).map(c => [normNode(c.a), normNode(c.b)]), (performance.now() - (m3.t0 || 0)) / 1000, dt || 0); m3.simDevs = d;
+      const now = (performance.now() - (m3.t0 || 0)) / 1000;
+      m3.sim = S.simulate(d, simWires(now), now, dt || 0, null, S.averias && S.averias.fx(now)); m3.simDevs = d;
       // un USR10 que se acaba de guardar arranca con la nueva configuración al volver a darle tensión
       if (Object.keys(pw0).filter(tag => { const now = !!stOf(tag).pw; if (now !== pw0[tag]) { S.usrFw.power(tag, now); return true; } }).length) setTimeout(() => m3.renderSide());
     } else m3.sim = null;
@@ -1024,6 +1030,7 @@
     const fb = document.getElementById('simInfo');
     if (fb) {
       if (!m3.sim) fb.textContent = '';
+      else if (m3.sim.short && S.averias && S.averias.hidden()) fb.innerHTML = `<b class="bad">Cortocircuito</b>: ha saltado la protección. Busca la avería con el polímetro sin tensión.`;
       else if (m3.sim.short) fb.innerHTML = `<b class="bad">Cortocircuito</b> en ${S.esc(m3.sim.short)}. Revisa el cableado.`;
       else {
         const on = Object.entries(m3.sim.en).filter(([, v]) => v).map(([k]) => k);

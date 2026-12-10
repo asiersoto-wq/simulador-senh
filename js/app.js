@@ -315,6 +315,7 @@
     document.getElementById('lockNote').hidden = !S.isLocked();
     document.getElementById('btnHelp').hidden = !(S.teacher || S.settings.helpEnabled);
     S.renderProps(); S.renderSchematic();
+    if (S.averias) S.averias.ui();
   }
   function teacherDialog() {
     if (!S.teacher) {
@@ -397,6 +398,7 @@
     const canHelp = S.teacher || S.settings.helpEnabled;
     if (!S.schemWires().length) { fb.className = 'feedback bad on'; fb.innerHTML = '<b>No hay esquema con el que comparar.</b> Dibuja o abre un esquema en la pestaña 1.'; return; }
     if (r.schemErrors.length) { fb.className = 'feedback bad on'; fb.innerHTML = `<b>El esquema tiene errores.</b> ${esc(r.schemErrors[0])}`; return; }
+    if (S.averias.hidden()) { const n = S.averias.active().length; fb.className = 'feedback bad on'; fb.innerHTML = `<b>Montaje con averías.</b> ${n === 1 ? 'Queda 1 avería por encontrar.' : `Quedan ${n} averías por encontrar.`} Búscalas con el polímetro y anótalas en <button id="fbFault" class="mini">Averías</button>`; document.getElementById('fbFault').onclick = () => S.averias.diag(); S.m3.clearHelp(); return; }
     if (r.ok && !S.asm.covered) { fb.className = 'feedback good on'; fb.innerHTML = '<b>El cableado es correcto.</b> Último paso: tapa las canaletas.'; S.m3.clearHelp(); return; }
     if (r.ok) { fb.className = 'feedback good on'; fb.innerHTML = '<b>Correcto.</b> El montaje coincide con el esquema y las canaletas están tapadas.'; S.m3.clearHelp(); return; }
     fb.className = 'feedback bad on';
@@ -426,6 +428,8 @@
     document.getElementById('btnClrDuct').onclick = () => S.m3.ready && modal('Quitar canaletas', '<p>Se quitarán todas las canaletas que has añadido. Los cables seguirán conectados.</p>', [{ label: 'Cancelar' }, { label: 'Quitar canaletas añadidas', cls: 'danger', fn: () => S.m3.clearDucts() }]);
     document.getElementById('btnBg').onclick = e => S.m3.ready && S.m3.setBackdrop(e.currentTarget.getAttribute('aria-pressed') !== 'true');
     document.getElementById('btnCheck').onclick = check;
+    document.getElementById('btnFault').onclick = () => S.m3.ready && S.averias.editor();
+    S.on('asm', () => S.averias.ui());
     document.getElementById('btnHelp').onclick = () => { if (!S.m3.ready) return; check(); if (S.m3.last) S.m3.showHelp(S.m3.last); };
     document.getElementById('btnClear').onclick = () => modal('Quitar todos los cables', '<p>Se borrarán todos los cables del montaje 3D. Los aparatos se quedan donde están.</p>', [{ label: 'Cancelar' }, { label: 'Quitar cables', cls: 'danger', fn: () => S.m3.clearCables() }]);
     document.getElementById('colors').innerHTML = Object.entries(S.CABLE).map(([k, c]) => `<button class="swatch" data-color="${k}" title="${k}" aria-pressed="${k === 'marron'}"><i style="background:${c}"></i><span>${k}</span></button>`).join('');

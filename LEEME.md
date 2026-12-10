@@ -111,3 +111,14 @@ En el montaje 3D, el botón «Polímetro» abre un polímetro que hay que config
 - **Corriente:** con la sonda roja en 10A y el polímetro en serie (las puntas a los dos lados de un contacto abierto o de un cable quitado). Si se pone en paralelo con la fuente, o con la sonda roja en 10A se mide tensión, se funde el fusible del polímetro y hay que pulsar «Cambiar fusible».
 - Los avisos explican cada error: la sonda negra fuera de COM, la roja en el borne equivocado, las puntas sin colocar…
 - **En las gafas VR:** el botón «Polímetro» del menú muestra el polímetro a la derecha del menú. Con el rayo del mando se gira la ruleta, se elige la sonda, se enchufa en 10A, COM o VΩ y se tocan los bornes del montaje, igual que en el PC. La lectura también aparece en la línea de texto del menú.
+
+## Editor de averías (montaje 3D)
+- **Profesor** (modo profesor activo): botón **Averías** en la barra del montaje 3D. Permite añadir averías ocultas al montaje final:
+  - **Aparato averiado**: catálogo de averías típicas por aparato (contactor: bobina cortada, bobina en corto, espiras en corto, bloqueo mecánico, contactos soldados, polo quemado, contacto picado, auxiliar 13-14 que no cierra...; pulsadores, seta, finales de carrera, presostato, térmico, magnetotérmicos, pilotos, sirena, motores, fuente, transformador, red, sensores, electroválvulas y relé de seguridad). Las marcadas como *parcial* solo se notan a ratos o midiendo valores anormales.
+  - **Cable cortado** (no se ve, no da continuidad) y **cable con falso contacto** (corta a ratos).
+  - **Cable mal conectado**: el extremo del cable se lleva de verdad a otro borne.
+  - **Cortocircuito** oculto entre dos bornes cualesquiera.
+  - **Avería al azar**, lista de averías con su estado (pendiente / reparada) e intentos fallidos del alumnado.
+- **Alumnado**: si el montaje tiene averías, Comprobar avisa de cuántas quedan y el botón **Averías** abre el diagnóstico: eligen qué han encontrado (aparato y avería, cable, cortocircuito entre dos bornes) y, si aciertan, se repara. Un cable cortado también se repara sustituyéndolo.
+- El polímetro mide las averías (OL en bobinas cortadas, 80 Ω en espiras en corto, 0 Ω en cortocircuitos, falta de tensión...). Las averías se guardan con el montaje.
+- Pestaña Teoría: tema «Búsqueda de averías».
