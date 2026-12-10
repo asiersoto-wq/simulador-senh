@@ -716,21 +716,26 @@
     xr.canvas = document.createElement('canvas'); xr.canvas.width = 1280; xr.canvas.height = 360;
     xr.menu = new T.Mesh(new T.PlaneGeometry(64, 18), new T.MeshBasicMaterial({ map: new T.CanvasTexture(xr.canvas) }));
     xr.menu.position.set(0, -36, 16); xr.menu.rotation.x = -0.7; xr.menu.visible = false; world.add(xr.menu);
+    // polímetro en las gafas: panel a la derecha del menú
+    xr.mcanvas = document.createElement('canvas'); xr.mcanvas.width = S.meter.VRW; xr.mcanvas.height = S.meter.VRH;
+    xr.meter = new T.Mesh(new T.PlaneGeometry(20, 20 * S.meter.VRH / S.meter.VRW), new T.MeshBasicMaterial({ map: new T.CanvasTexture(xr.mcanvas) }));
+    xr.meter.position.set(46, -24, 18); xr.meter.rotation.set(-0.45, -0.45, 0); xr.meter.visible = false; world.add(xr.meter);
+    S.meter.onDraw = () => { const on = S.meter.on && renderer.xr.isPresenting; xr.meter.visible = on; if (on) { S.meter.drawCanvas(xr.mcanvas); xr.meter.material.map.needsUpdate = true; } };
     for (let i = 0; i < 2; i++) {
       const c = renderer.xr.getController(i);
       const line = new T.Line(new T.BufferGeometry().setFromPoints([new T.Vector3(0, 0, 0), new T.Vector3(0, 0, -1)]), new T.LineBasicMaterial({ color: '#ff8a1f' }));
       line.scale.z = 3; c.add(line); c.add(new T.Mesh(new T.SphereGeometry(0.01, 12, 8), new T.MeshBasicMaterial({ color: '#ff8a1f' })));
       c.addEventListener('connected', e => { c.userData.gp = e.data && e.data.gamepad; });
-      c.addEventListener('selectstart', () => { m3.activeCtrl = c; rayFromCtrl(c); if (!menuHit(true)) downAt(); c.userData.sel = true; });
+      c.addEventListener('selectstart', () => { m3.activeCtrl = c; rayFromCtrl(c); if (!menuHit(true) && !meterHit(true)) downAt(); c.userData.sel = true; });
       c.addEventListener('selectend', () => { rayFromCtrl(c); upAt(); c.userData.sel = false; });
       c.addEventListener('squeezestart', () => { cancelPending(); m3.vrSay('Conexión cancelada.'); });
       scene.add(c); xr.ctrls.push(c);
     }
     renderer.xr.addEventListener('sessionstart', () => {
       S.setTab && S.setTab('m3d');
-      world.scale.setScalar(0.01); world.position.set(0, 1.2, -0.85); xr.menu.visible = true; drawMenu();
+      world.scale.setScalar(0.01); world.position.set(0, 1.2, -0.85); xr.menu.visible = true; drawMenu(); S.meter.onDraw();
     });
-    renderer.xr.addEventListener('sessionend', () => { world.scale.setScalar(1); world.position.set(0, 0, 0); xr.menu.visible = false; resize(); m3.front(); });
+    renderer.xr.addEventListener('sessionend', () => { world.scale.setScalar(1); world.position.set(0, 0, 0); xr.menu.visible = false; xr.meter.visible = false; resize(); m3.front(); });
   }
   function rayFromCtrl(c) {
     tmpM.identity().extractRotation(c.matrixWorld);
@@ -749,8 +754,9 @@
       xr.btns.push({ id, x, y, w, h });
     };
     btn('mount', 'Montar', 10, 10, 220, 110, m3.mode === 'mount'); btn('test', 'Probar', 240, 10, 220, 110, m3.mode === 'test');
-    btn('check', 'Comprobar', 470, 10, 280, 110, false);
-    if (S.teacher || S.settings.helpEnabled) btn('help', 'Ayuda', 760, 10, 200, 110, false);
+    btn('check', 'Comprobar', 470, 10, 220, 110, false);
+    if (S.teacher || S.settings.helpEnabled) btn('help', 'Ayuda', 700, 10, 160, 110, false);
+    btn('meter', 'Polímetro', 870, 10, 170, 110, !!S.meter.on);
     btn('exit', 'Salir VR', 1050, 10, 220, 110, false);
     Object.entries(S.CABLE).forEach(([k, c], i) => btn('col:' + k, k.split('-')[0], 10 + i * 148, 135, 140, 90, m3.color === k, c));
     btn('duct', 'Canaleta', 900, 135, 95, 90, !!m3.ductMode); btn('cover', 'Tapas', 1000, 135, 95, 90, !!S.asm.covered);
@@ -760,6 +766,13 @@
     xr.menu.material.map.needsUpdate = true;
   }
   m3.vrSay = t => { xr.text = t; if (renderer && renderer.xr.isPresenting) drawMenu(); };
+  function meterHit(click) {
+    if (!xr.meter || !xr.meter.visible) return false;
+    const h = ray.intersectObject(xr.meter)[0]; if (!h) return false;
+    if (click) S.meter.clickAt(h.uv.x * S.meter.VRW, (1 - h.uv.y) * S.meter.VRH);
+    return true;
+  }
+  m3._meterVR = { show: () => { xr.meter.visible = true; S.meter.drawCanvas(xr.mcanvas); }, click: (u, v) => S.meter.clickAt(u * S.meter.VRW, v * S.meter.VRH) };
   function menuHit(click) {
     if (!xr.menu.visible) return false;
     const h = ray.intersectObject(xr.menu)[0]; if (!h) return false;
@@ -774,6 +787,7 @@
     else if (b.id === 'del') { if (m3.selConn) m3.deleteConn(m3.selConn); else if (m3.selDuct) m3.deleteDuct(m3.selDuct); }
     else if (b.id === 'duct') m3.setDuctMode(!m3.ductMode);
     else if (b.id === 'cover') m3.setCovered(!S.asm.covered);
+    else if (b.id === 'meter') S.meter.show(!S.meter.on);
     else if (b.id.startsWith('col:')) { m3.color = b.id.slice(4); document.querySelectorAll('[data-color]').forEach(x => x.setAttribute('aria-pressed', x.dataset.color === m3.color)); }
     drawMenu(); return true;
   }
@@ -786,7 +800,7 @@
     });
     const c = m3.activeCtrl || xr.ctrls[1] || xr.ctrls[0]; if (!c) return;
     rayFromCtrl(c);
-    if (!c.userData.sel && menuHit(false)) { hover(null); return; }
+    if (!c.userData.sel && (menuHit(false) || meterHit(false))) { hover(null); return; }
     moveAt();
   }
   m3._xrTest = { show: () => { xr.menu.visible = true; drawMenu(); }, click: (cx, cy) => { rayFromMouse({ clientX: cx, clientY: cy }); return menuHit(true); }, text: () => xr.text, menuPos: () => { const v = new T.Vector3(); xr.menu.getWorldPosition(v); return v; } };

@@ -188,12 +188,62 @@
     beep(r.beep);
     if (r.alert && r.alert !== lastAlert) S.toast(tr(r.alert));
     lastAlert = r.alert || '';
-    render();
+    render(); if (M.onDraw) M.onDraw();
     const say = `${tr('Polímetro')}: ${M.dial === 'off' ? 'OFF' : (r.text || '') + ' ' + (r.unit || '')}${r.alert ? ' · ' + tr(r.alert) : ''}`;
     if (S.m3.vrSay && say !== lastSay && S.m3.inVR && S.m3.inVR()) S.m3.vrSay(say);
     lastSay = say;
   }
   M.update = update;
+
+  // ---------- versión para las gafas VR: el mismo polímetro dibujado en un lienzo ----------
+  M.VRW = 520; M.VRH = 1120;
+  let vrBtns = [];
+  M.drawCanvas = c => {
+    const g = c.getContext('2d'), k = 2, cx = 130, cy = 205;
+    g.clearRect(0, 0, M.VRW, M.VRH); g.fillStyle = '#23272b'; g.fillRect(0, 0, M.VRW, M.VRH);
+    const rr = (x, y, w, h, r, fill, stroke, lw) => { g.beginPath(); g.roundRect ? g.roundRect(x * k, y * k, w * k, h * k, r * k) : g.rect(x * k, y * k, w * k, h * k); if (fill) { g.fillStyle = fill; g.fill(); } if (stroke) { g.strokeStyle = stroke; g.lineWidth = lw * k; g.stroke(); } };
+    const circ = (x, y, r, fill, stroke, lw) => { g.beginPath(); g.arc(x * k, y * k, r * k, 0, Math.PI * 2); if (fill) { g.fillStyle = fill; g.fill(); } if (stroke) { g.strokeStyle = stroke; g.lineWidth = lw * k; g.stroke(); } };
+    const txt = (t, x, y, font, col, al) => { g.font = font; g.fillStyle = col; g.textAlign = al || 'center'; g.textBaseline = 'alphabetic'; g.fillText(t, x * k, y * k); };
+    rr(6, 6, 248, 388, 26, '#f2c200', '#b38f00', 3); rr(22, 22, 216, 350, 16, '#2b2f33');
+    rr(40, 38, 180, 70, 6, '#b9c6a8', '#111', 2);
+    if (M.text) txt(M.text, 205, 88, `700 ${44 * k}px "Courier New", monospace`, '#111', 'right');
+    if (M.dial !== 'off' && M.text) txt((DIAL.find(d => d[0] === M.dial) || [])[1], 208, 102, `700 ${13 * k}px Arial`, '#111', 'right');
+    if (M.beep) txt('·)))', 50, 58, `700 ${13 * k}px Arial`, '#111', 'left');
+    circ(cx, cy, 48, '#111', '#555', 3);
+    const ang = deg((DIAL.find(d => d[0] === M.dial) || DIAL[0])[2]);
+    g.save(); g.translate(cx * k, cy * k); g.rotate(ang + Math.PI / 2); g.fillStyle = '#3a3f44'; g.fillRect(-9 * k, -46 * k, 18 * k, 92 * k);
+    g.fillStyle = '#fff'; g.beginPath(); g.moveTo(0, -50 * k); g.lineTo(-7 * k, -36 * k); g.lineTo(7 * k, -36 * k); g.fill(); g.restore();
+    vrBtns = [];
+    DIAL.forEach(([id, lab, a]) => {
+      const x = cx + 72 * Math.cos(deg(a)), y = cy + 72 * Math.sin(deg(a));
+      circ(x, y, 17, id === M.dial ? '#e8590c' : '#3a3f44', id === M.dial ? '#fff' : '#666', 1.5); txt(lab, x, y + 5, `700 ${13 * k}px Arial`, '#eee');
+      vrBtns.push({ x: (x - 20) * k, y: (y - 20) * k, w: 40 * k, h: 40 * k, fn: () => { M.dial = id; } });
+    });
+    JACKS.forEach(([id, x]) => {
+      const who = M.jack.red === id ? 'red' : M.jack.black === id ? 'black' : '';
+      circ(x, 330, 15, id === 'COM' ? '#111' : '#7a1010', '#ccc', 2);
+      if (who) circ(x, 330, 10, who === 'red' ? '#e03131' : '#111', '#fff', 2.5); else circ(x, 330, 5, '#000');
+      txt(id, x, 362, `700 ${13 * k}px Arial`, '#eee');
+      vrBtns.push({ x: (x - 22) * k, y: 305 * k, w: 44 * k, h: 64 * k, fn: () => { const other = M.active === 'red' ? 'black' : 'red'; if (M.jack[M.active] === id) M.jack[M.active] = null; else { if (M.jack[other] === id) M.jack[other] = null; M.jack[M.active] = id; } } });
+    });
+    const btn = (label, x, y, w, h, on, col, fn) => {
+      g.fillStyle = on ? '#e8590c' : '#3a4046'; g.fillRect(x, y, w, h);
+      if (col) { g.fillStyle = col; g.beginPath(); g.arc(x + 34, y + h / 2, 14, 0, Math.PI * 2); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 3; g.stroke(); }
+      g.fillStyle = '#fff'; let fs = 30; g.font = `700 ${fs}px Arial`; while (fs > 18 && g.measureText(label).width > w - (col ? 70 : 16)) g.font = `700 ${fs -= 2}px Arial`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(label, x + w / 2 + (col ? 24 : 0), y + h / 2);
+      vrBtns.push({ x, y, w, h, fn });
+    };
+    btn(tr('Sonda roja'), 10, 815, 245, 80, M.active === 'red', '#e03131', () => { M.active = 'red'; });
+    btn(tr('Sonda negra'), 265, 815, 245, 80, M.active === 'black', '#111', () => { M.active = 'black'; });
+    g.fillStyle = '#f1f3f5'; g.font = '500 26px Arial'; g.textAlign = 'left'; g.textBaseline = 'top';
+    g.fillText(`${tr('Roja')}: ${M.tip.red || '—'}   ${tr('Negra')}: ${M.tip.black || '—'}`, 14, 908);
+    // mensaje en varias líneas
+    const words = tr(M.msg || 'Elige una sonda y haz clic en un borne del polímetro para enchufarla, o en un borne del montaje para tocarlo con la punta.').split(' ');
+    let line = '', y = 946; g.font = '500 24px Arial';
+    words.forEach(w => { const t = line ? line + ' ' + w : w; if (g.measureText(t).width > M.VRW - 28) { g.fillText(line, 14, y); y += 30; line = w; } else line = t; }); if (line && y < 1030) g.fillText(line, 14, y);
+    btn(tr('Retirar puntas'), 10, 1035, M.fuse ? 500 : 245, 75, false, null, () => { M.tip = { red: null, black: null }; S.m3.setProbes(null, null); });
+    if (!M.fuse) btn(tr('Cambiar fusible'), 265, 1035, 245, 75, false, null, () => { M.fuse = true; });
+  };
+  M.clickAt = (px, py) => { const b = vrBtns.find(b => px >= b.x && px <= b.x + b.w && py >= b.y && py <= b.y + b.h); if (b) { b.fn(); update(); } return !!b; };
   M.place = node => {
     M.tip[M.active] = node;
     S.m3.setProbes(M.tip.red, M.tip.black);
@@ -204,6 +254,7 @@
     M.on = on; const box = document.getElementById('pmBox'); if (box) box.hidden = !on;
     const b = document.getElementById('btnMeter'); if (b) b.setAttribute('aria-pressed', on);
     if (!on) { beep(false); S.m3.setProbes && S.m3.setProbes(null, null); } else { S.m3.setProbes(M.tip.red, M.tip.black); update(); }
+    if (M.onDraw) M.onDraw();
   };
   M._req = req; M._volt = volt;
 })();
