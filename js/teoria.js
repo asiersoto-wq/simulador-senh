@@ -312,6 +312,41 @@
       ]
     },
     {
+      id: 'casc', g: 'n',
+      t: { es: 'Método cascada', eu: 'Kaskada metodoa', en: 'Cascade method' },
+      b: {
+        es: `<p>Con válvulas biestables, si un final de carrera sigue dando señal cuando llega la orden contraria, la válvula queda con los dos pilotajes a la vez y se bloquea. El <b>método cascada</b> lo evita: corta la secuencia en <b>grupos</b> y solo da aire a la <b>línea</b> del grupo que está trabajando.</p>
+<ol><li><b>Escribe la secuencia</b>, por ejemplo A+ B+ B- A-.</li>
+<li><b>Haz los grupos</b>: empieza un grupo nuevo cuando un cilindro se repetiría. A+ B+ / B- A- → 2 grupos.</li>
+<li><b>Líneas y memorias</b>: una línea por grupo (L1, L2...) y una válvula de memoria 5/2 biestable menos que líneas. Solo una línea tiene aire; al empezar, la última.</li>
+<li><b>Primer movimiento de cada grupo</b>: se pilota directamente desde su línea.</li>
+<li><b>Resto de movimientos</b>: los da el final de carrera del movimiento anterior, alimentado desde la línea del grupo.</li>
+<li><b>Cambio de grupo</b>: el final de carrera del último movimiento del grupo pilota las memorias para pasar a la línea siguiente. El del último grupo pasa por el pulsador de marcha y activa L1.</li></ol>
+<p>Nombres: a0 = cilindro A dentro, a1 = A fuera. En el esquema, botón <b>Cascada</b>: escribe la secuencia y el asistente saca los grupos, la tabla de fases y dibuja el circuito paso a paso.</p>`,
+        eu: `<p>Balbula biegonkorrekin, ibilbide-amaiera batek seinalea ematen jarraitzen badu kontrako agindua iristen denean, balbulak bi pilotajeak batera ditu eta blokeatu egiten da. <b>Kaskada metodoak</b> hori saihesten du: sekuentzia <b>taldetan</b> zatitzen du eta lanean ari den taldearen <b>lerroari</b> bakarrik ematen dio airea.</p>
+<ol><li><b>Idatzi sekuentzia</b>, adibidez A+ B+ B- A-.</li>
+<li><b>Egin taldeak</b>: hasi talde berri bat zilindro bat errepikatuko litzatekeenean. A+ B+ / B- A- → 2 talde.</li>
+<li><b>Lerroak eta memoriak</b>: lerro bat talde bakoitzeko (L1, L2...) eta lerroak baino 5/2 memoria-balbula biegonkor bat gutxiago. Lerro batek bakarrik du airea; hasieran, azkenak.</li>
+<li><b>Talde bakoitzeko lehen mugimendua</b>: bere lerrotik zuzenean pilotatzen da.</li>
+<li><b>Gainerako mugimenduak</b>: aurreko mugimenduaren ibilbide-amaierak ematen ditu, taldearen lerrotik elikatuta.</li>
+<li><b>Talde-aldaketa</b>: taldeko azken mugimenduaren ibilbide-amaierak memoriak pilotatzen ditu hurrengo lerrora pasatzeko. Azken taldekoa martxa-pultsadoretik pasatzen da eta L1 aktibatzen du.</li></ol>
+<p>Izenak: a0 = A zilindroa barruan, a1 = A kanpoan. Eskeman, <b>Kaskada</b> botoia: idatzi sekuentzia eta laguntzaileak taldeak eta fase-taula ateratzen ditu eta zirkuitua urratsez urrats marrazten du.</p>`,
+        en: `<p>With bistable valves, if a limit valve is still signalling when the opposite command arrives, the valve gets both pilot signals at once and locks. The <b>cascade method</b> avoids this: it splits the sequence into <b>groups</b> and only supplies air to the <b>line</b> of the group that is working.</p>
+<ol><li><b>Write the sequence</b>, e.g. A+ B+ B- A-.</li>
+<li><b>Make the groups</b>: start a new group when a cylinder would repeat. A+ B+ / B- A- → 2 groups.</li>
+<li><b>Lines and memories</b>: one line per group (L1, L2...) and one 5/2 bistable memory valve fewer than lines. Only one line has air; at the start, the last one.</li>
+<li><b>First movement of each group</b>: piloted directly from its line.</li>
+<li><b>Other movements</b>: given by the limit valve of the previous movement, supplied from the group line.</li>
+<li><b>Group change</b>: the limit valve of the last movement in the group pilots the memories to switch to the next line. The one in the last group goes through the start button and activates L1.</li></ol>
+<p>Names: a0 = cylinder A retracted, a1 = A extended. In the diagram, <b>Cascade</b> button: type the sequence and the assistant works out the groups and phase table and draws the circuit step by step.</p>`
+      },
+      q: [
+        { q: { es: '¿Cuántos grupos y válvulas de memoria tiene A+ B+ B- A-?', eu: 'Zenbat talde eta memoria-balbula ditu A+ B+ B- A- sekuentziak?', en: 'How many groups and memory valves does A+ B+ B- A- have?' }, a: { es: '2 grupos (A+ B+ / B- A-), 2 líneas y 1 válvula de memoria.', eu: '2 talde (A+ B+ / B- A-), 2 lerro eta memoria-balbula 1.', en: '2 groups (A+ B+ / B- A-), 2 lines and 1 memory valve.' } },
+        { q: { es: '¿Qué da el primer movimiento de cada grupo?', eu: 'Zerk ematen du talde bakoitzeko lehen mugimendua?', en: 'What triggers the first movement of each group?' }, a: { es: 'La propia línea del grupo, en cuanto recibe aire.', eu: 'Taldearen lerroak berak, airea jaso bezain laster.', en: 'The group line itself, as soon as it gets air.' } },
+        { q: { es: '¿Por qué hace falta la cascada?', eu: 'Zergatik behar da kaskada?', en: 'Why is the cascade needed?' }, a: { es: 'Para que una válvula biestable no reciba a la vez el pilotaje 14 y el 12, porque se quedaría bloqueada.', eu: 'Balbula biegonkor batek 14 eta 12 pilotajeak batera jaso ez ditzan, blokeatuta geratuko litzatekeelako.', en: 'So that a bistable valve never gets pilots 14 and 12 at the same time, because it would lock.' } }
+      ]
+    },
+    {
       id: 'hid', g: 'h',
       t: { es: 'Hidráulica básica', eu: 'Oinarrizko hidraulika', en: 'Basic hydraulics' },
       b: {

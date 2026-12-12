@@ -36,7 +36,7 @@
   const typeOf = s => { const d = S.SYM[s.k].dev; return d === '*' ? (sch.types && sch.types.get(s.tag)) : d; };
 
   S.symTerms = s => S.SYM[s.k].terms(s, propsOf(s.tag)).map(([t, x, y]) => { const [rx, ry] = rot(x, y, s.r || 0); return { t, x: s.x + rx, y: s.y + ry, lx: x, ly: y }; });
-  const symBox = s => { const b = S.SYM[s.k].box; const pts = [rot(b[0], b[1], s.r), rot(b[2], b[3], s.r)]; return [Math.min(pts[0][0], pts[1][0]) + s.x, Math.min(pts[0][1], pts[1][1]) + s.y, Math.max(pts[0][0], pts[1][0]) + s.x, Math.max(pts[0][1], pts[1][1]) + s.y]; };
+  const symBox = s => { const b = typeof S.SYM[s.k].box === 'function' ? S.SYM[s.k].box(s) : S.SYM[s.k].box; const pts = [rot(b[0], b[1], s.r), rot(b[2], b[3], s.r)]; return [Math.min(pts[0][0], pts[1][0]) + s.x, Math.min(pts[0][1], pts[1][1]) + s.y, Math.max(pts[0][0], pts[1][0]) + s.x, Math.max(pts[0][1], pts[1][1]) + s.y]; };
   S.nodeOf = (s, t) => `${s.tag}:${t}`;
   const termPos = end => { const s = symById(end[0]); if (!s) return null; const t = S.symTerms(s).find(t => t.t === end[1]); return t ? [t.x, t.y] : null; };
   const domOf = end => { const s = symById(end[0]); const ty = s && typeOf(s); return ty ? S.termDom(ty, end[1]) : (S.SYM[s.k].dev === '*' ? 'e' : null); };
@@ -427,7 +427,7 @@
   function buildPalette() {
     const items = [];
     document.getElementById('palette').innerHTML = S.PALETTE.map(([g, list], gi) => `<details ${gi < 6 ? 'open' : ''}><summary>${esc(g)}</summary><div class="pgrid">${list.map(([k, name, p]) => {
-      const d = S.SYM[k], b = d.box, i = items.push({ k, p: p || null }) - 1;
+      const d = S.SYM[k], b = typeof d.box === 'function' ? d.box({ p: p || {} }) : d.box, i = items.push({ k, p: p || null }) - 1;
       const pp = Object.assign({ term: 'L1', color: 'verde', side: '14' }, d.dev !== '*' ? S.devProps(d.dev, p) : {}, p || {});
       return `<button class="pbtn" data-place="${i}" title="${esc(name || d.name)}" draggable="true"><svg viewBox="${b[0] - 6} ${b[1] - 6} ${b[2] - b[0] + 12} ${b[3] - b[1] + 12}"><g class="sym">${d.draw({ p: pp, tag: '' }, {}, pp)}</g></svg><span>${esc(name || d.name)}</span></button>`;
     }).join('')}</div></details>`).join('');

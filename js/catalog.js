@@ -251,6 +251,9 @@
     // regulador de caudal unidireccional: libre de 1 a 2 (antirretorno), estrangulado de 2 a 1 según la apertura
     vrc: { name: 'Regulador de caudal unidireccional', prefix: '1V', dom: 'p', place: 'board', termsFor: () => ['1', '2'], conduct: () => [['1', '2']],
       props: ['ap'], defaults: { ap: '100' }, action: () => 'adjust' },
+    // distribuidor de una línea de presión (método cascada): las 8 salidas están unidas
+    pdist: { name: 'Distribuidor de línea (8 salidas)', prefix: 'L', dom: 'p', place: 'board', termsFor: () => PD_T,
+      conduct: () => PD_T.slice(1).map(t => ['1', t]) },
     cse: { name: 'Cilindro de simple efecto', prefix: '1A', dom: 'p', place: 'board', termsFor: () => ['A'], cyl: 'single' },
     cda: { name: 'Cilindro de doble efecto', prefix: '1A', dom: 'p', place: 'board', termsFor: () => ['A', 'B'], cyl: 'double' },
 
@@ -278,6 +281,7 @@
   S.TERM_ALIAS = { fa: { 'L+2': 'L+', 'L-2': 'L-' } };
   S.termDom = (type, t) => { const d = S.DEV[type]; return d.dom !== 'e' && COILT.includes(t) ? 'e' : d.dom; };
   // bornes del S7-1200 según el modelo
+  const PD_T = ['1', '2', '3', '4', '5', '6', '7', '8'];
   const PLC_DI = ['I0.0', 'I0.1', 'I0.2', 'I0.3', 'I0.4', 'I0.5', 'I0.6', 'I0.7', 'I1.0', 'I1.1', 'I1.2', 'I1.3', 'I1.4', 'I1.5'];
   const PLC_DQ = ['Q0.0', 'Q0.1', 'Q0.2', 'Q0.3', 'Q0.4', 'Q0.5', 'Q0.6', 'Q0.7', 'Q1.0', 'Q1.1'];
   S.PLC_DI = PLC_DI; S.PLC_DQ = PLC_DQ;
@@ -306,6 +310,7 @@
   const PRESS = ax => `<rect x="${ax - 8}" y="-7" width="14" height="16"/>` + T(ax - 1, 5, 'P', 'sm');
   const MUSH = ax => P(`M${ax - 2},-10 A10 10 0 0 0 ${ax - 2},12`) + L(ax - 2, -10, ax - 2, 12) + L(ax - 2, 1, ax + 6, 1);
   const DASH = (x1, x2) => L(x1, 1, x2, 1, 'dash');
+  const PD_X = [0, 40, 80, 120, 160, 200, 240, 280];
   const TERMS2 = (a, b) => [[a, 0, -40], [b, 0, 40]];
   const TERMS3 = [['1', -40, -40], ['2', -40, 40], ['3', 0, -40], ['4', 0, 40], ['5', 40, -40], ['6', 40, 40]];
   // marca de temporización (paracaídas): TON abre a un lado, TOFF al otro
@@ -495,6 +500,10 @@
     vrc: { dev: 'vrc', name: 'Regulador unidireccional', box: [-20, -40, 34, 40], terms: () => TERMS2('2', '1'),
       draw: (s, st, p) => T(-30, 26, (st.ap != null ? st.ap : +(p.ap != null ? p.ap : 100)) + ' %', 'sm') + L(0, -40, 0, 40) + P('M-6,-12 Q0,0 -6,12') + P('M6,-12 Q0,0 6,12') + L(0, -24, 22, -24) + L(22, -24, 22, -11) + L(22, 6, 22, 24) + L(0, 24, 22, 24) + `<circle cx="22" cy="-5" r="6"/>` + P('M15,-3 L22,6 L29,-3') + L(-10, 12, 10, -12) },
     cse: { dev: 'cse', name: 'Cilindro simple efecto', box: [-62, -16, 150, 40], terms: () => [['A', -40, 40]], draw: cylDraw(true) },
+    pdist: { dev: 'pdist', name: 'Línea de presión (distribuidor)', noTn: true,
+      box: s => { const xs = (s.p && s.p.xs) || PD_X; return [Math.min(...xs) - 10, -12, Math.max(...xs) + 10, 12]; },
+      terms: s => ((s.p && s.p.xs) || PD_X).map((x, i) => [String(i + 1), x, 0]),
+      draw: s => { const xs = (s.p && s.p.xs) || PD_X; return L(Math.min(...xs), 0, Math.max(...xs), 0, 'pline') + xs.map(x => `<circle cx="${x}" cy="0" r="3" class="fill"/>`).join(''); } },
     cda: { dev: 'cda', name: 'Cilindro doble efecto', box: [-62, -16, 150, 40], terms: () => [['A', -40, 40], ['B', 20, 40]], draw: cylDraw(false) },
     // hidráulica
     src_h: { dev: 'src_h', name: 'Grupo hidráulico', box: [-18, -40, 58, 40], terms: () => [['P', 0, -40], ['T', 40, -40]],
@@ -521,7 +530,7 @@
       ['km_na', 'Bloque aux. NA 53-54', { pair: '53-54' }], ['km_nc', 'Bloque aux. NC 61-62', { pair: '61-62' }]]],
     ['Temporizador', [['kt_bob', 'Bobina TON', { mode: 'TON', T: 3 }], ['kt_bob', 'Bobina TOFF', { mode: 'TOFF', T: 3 }], ['kt_bob', 'Bobina TON/TOFF', { mode: 'TONOFF', T: 3 }], ['kt_na'], ['kt_nc']]],
     ['Receptores', [['h'], ['ha'], ['m3', 'Motor 3~ (U V W)'], ['m6', 'Motor 3~ de 6 bornes']]],
-    ['Neumática', [['src_p'], ['v32', '3/2 NC pulsador', { mando: 'pulsador' }], ['v32', '3/2 NC rodillo', { mando: 'rodillo' }], ['v32', '3/2 NC pilotada', { mando: 'piloto' }],
+    ['Neumática', [['src_p'], ['pdist', 'Línea de presión (distribuidor)'], ['v32', '3/2 NC pulsador', { mando: 'pulsador' }], ['v32', '3/2 NC rodillo', { mando: 'rodillo' }], ['v32', '3/2 NC pilotada', { mando: 'piloto' }],
       ['v52', '5/2 pilotada', { mando: 'piloto' }], ['v52', '5/2 biestable', { mando: 'biestable-piloto' }], ['vor'], ['vand'], ['vrc'], ['cse'], ['cda']]],
     ['Electroneumática', [['v32', '3/2 electroválvula', { mando: 'solenoide' }], ['v52', '5/2 electroválvula', { mando: 'solenoide' }], ['v52', '5/2 biestable eléctrica', { mando: 'biestable-solenoide' }],
       ['sol', 'Bobina Y14', { side: '14' }], ['sol', 'Bobina Y12', { side: '12' }]]],

@@ -135,3 +135,13 @@ En el montaje 3D, el botón «Polímetro» abre un polímetro que hay que config
   - Sin conexión, las salidas se fuerzan a mano para probar el cableado.
   - Con la pasarela (`pasarela/senh_pasarela_s7.py`, ver `pasarela/LEEME.md`), el programa de TIA Portal en PLCSIM Advanced o en una CPU real recibe las entradas del simulador y mueve sus salidas.
 - **Averías del autómata**: entrada averiada, salida averiada, relé con falso contacto y fuente de sensores sin tensión.
+
+## Neumática: asistente del método cascada
+- En la pestaña Esquema, el botón **Cascada** abre el asistente. Se escribe la secuencia (por ejemplo `A+ B+ B- A-`) o se elige un ejemplo. Admite hasta 4 cilindros de doble efecto, cada uno con una salida y una vuelta, y hasta 4 grupos.
+- El asistente muestra:
+  1. **Grupos**: la secuencia se corta cuando un cilindro se repetiría. Sale una línea por grupo y una válvula de memoria menos que líneas.
+  2. **Tabla de fases**: para cada movimiento, de qué línea sale el aire, qué lo activa (la línea o un final de carrera a0, a1, b0...) y qué pilotaje mueve. También los cambios de grupo y la marcha.
+  3. **Dibujo paso a paso**: (1) aire, cilindros y válvulas 5/2 biestables; (2) líneas y memorias; (3) primer movimiento de cada grupo; (4) finales de carrera dentro del grupo; (5) cambios de grupo y marcha SM. Con **Dibujar todo** se dibuja entero de una vez.
+- Nuevo aparato **Línea de presión (distribuidor)**: un bloque con 8 salidas unidas, que se dibuja como la línea del grupo en el esquema y se monta en el panel de fluidos en 3D.
+- El circuito generado se simula (pulsar SM) y se monta en el Montaje 3D.
+- En Teoría hay un tema nuevo: «Método cascada».

@@ -390,6 +390,7 @@
     m.querySelectorAll('[data-sample]').forEach(b => b.onclick = () => { if (!S.samplesOpen()) return S.toast('Los ejemplos están bloqueados.'); load2(S.SAMPLES[b.dataset.sample].build()); m.hidden = true; });
   }
   function load2(doc) { S.doc = doc; S.asm = { pos: {}, cables: [], variant: {} }; afterLoad(); save(); }
+  S.loadDoc = load2;
 
   // ---------- comprobar ----------
   function check() {
@@ -430,6 +431,8 @@
     document.getElementById('btnBg').onclick = e => S.m3.ready && S.m3.setBackdrop(e.currentTarget.getAttribute('aria-pressed') !== 'true');
     document.getElementById('btnCheck').onclick = check;
     document.querySelectorAll('.btnPlc').forEach(b => b.onclick = () => S.plc.show(document.getElementById('plcBox').hidden));
+    document.getElementById('btnCasc').onclick = () => S.cascada.show(document.getElementById('cascBox').hidden);
+    document.getElementById('cascX').onclick = () => S.cascada.show(false);
     document.getElementById('plcX').onclick = () => S.plc.show(false);
     S.on('doc', () => S.plc.ui());
     document.getElementById('btnFault').onclick = () => S.m3.ready && S.averias.editor();

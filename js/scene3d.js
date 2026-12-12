@@ -372,6 +372,12 @@
     vor(g, tag) { g.add(box(3.4, 2.4, 2, MAT.alu, 0, 0, 1)); screw(g, '2', 0, 0.5, 2, false, 'p'); screw(g, 'X', -1.1, -0.5, 2, true, 'p'); screw(g, 'Y', 1.1, -0.5, 2, true, 'p'); g.add(label(tag + ' O', 1.6, 0.5, -1.0, 0.9, 2.01, { size: 60 })); return { w: 3.4, h: 3.4 }; },
     vand(g, tag) { g.add(box(3.4, 2.4, 2, mat('#9aa1a7'), 0, 0, 1)); screw(g, '2', 0, 0.5, 2, false, 'p'); screw(g, 'X', -1.1, -0.5, 2, true, 'p'); screw(g, 'Y', 1.1, -0.5, 2, true, 'p'); g.add(label(tag + ' Y', 1.6, 0.5, -1.0, 0.9, 2.01, { size: 60 })); return { w: 3.4, h: 3.4 }; },
     vrc(g, tag) { g.add(box(2, 3.6, 2, MAT.alu, 0, 0, 1)); const kn = cyl(0.6, 0.8, MAT.dark, 0.9, 0, 1.3, 'x'); kn.add(box(0.85, 0.12, 1.25, mat('#f2c200'), 0, 0, 0)); g.add(kn); g.userData.knob = kn; screw(g, '2', 0, 1.0, 2, false, 'p'); screw(g, '1', 0, -1.0, 2, true, 'p'); g.add(label(tag, 1.4, 0.5, 0, 1.9, 0.1, { size: 60 })); return { w: 3, h: 4.6 }; },
+    pdist(g, tag) { // distribuidor de 8 salidas: entrada 1 a la izquierda
+      g.add(box(10.4, 1.8, 1.6, MAT.alu, 0, 0, 0.8));
+      for (let i = 0; i < 8; i++) screw(g, String(i + 1), -4.55 + i * 1.3, -0.1, 1.6, true, 'p');
+      g.add(label(tag, 1.6, 0.7, -6.2, 0, 0.9, { size: 80, bg: '#ffffff' }));
+      return { w: 12, h: 2.6 };
+    },
     cse: (g, tag) => cylinder(g, tag, false, 'p'),
     cda: (g, tag) => cylinder(g, tag, true, 'p'),
     hcd: (g, tag) => cylinder(g, tag, true, 'h'),

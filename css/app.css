@@ -288,3 +288,30 @@ button.help{border-color:var(--acc);color:var(--acc)}
 .plcconn .okc{color:#1d7a3a}
 .plchelp code{background:#f1f3f5;padding:1px 4px;border-radius:4px;font-size:12px}
 .plchelp ol{padding-left:20px;display:grid;gap:6px}
+.sym .pline{stroke-width:3.5}
+/* asistente método cascada */
+.cascbox{position:absolute;right:12px;top:64px;width:430px;max-height:calc(100% - 80px);overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 28px #0003;z-index:4;padding:8px 12px}
+.cascbox h4{margin:12px 0 6px}
+.cslab{display:grid;gap:4px;font-size:13px;font-weight:600}
+.cslab input{font:600 16px monospace;padding:6px 8px;letter-spacing:.04em}
+.csex{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.csex .mini{font-family:monospace}
+.csbad{background:#fde8e8;color:#9b1c1c;padding:6px 10px;border-radius:6px;font-size:13px}
+.csgroups{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font:700 15px monospace}
+.csgroups i{color:#888;font-style:normal}
+.csg{display:grid;gap:2px;padding:4px 8px;border-radius:6px;border:2px solid}
+.csg b{font:600 11px system-ui,sans-serif}
+.g0{--gc:#1c7ed6}.g1{--gc:#e8590c}.g2{--gc:#2f9e44}.g3{--gc:#9c36b5}
+.csg{border-color:var(--gc);background:color-mix(in srgb,var(--gc) 10%,#fff)}
+.cstab{width:100%;border-collapse:collapse;font-size:12px}
+.cstab th{text-align:left;border-bottom:1px solid var(--line);padding:3px 4px}
+.cstab td{padding:3px 4px;border-bottom:1px solid #eef0f2}
+.cstab tr td:first-child{border-left:4px solid var(--gc)}
+.cstab tr.chg td{background:#f6f7f9;font-style:italic}
+.cssteps{padding-left:18px;display:grid;gap:6px;margin:0}
+.cssteps li{display:flex;gap:8px;align-items:flex-start;justify-content:space-between}
+.cssteps li p{margin:2px 0 0;font-size:12px;color:#555}
+.cssteps li.done b{color:#1d7a3a}
+.cssteps li.next b{color:#c2410c}
+.csbtns{display:flex;gap:8px;margin-top:10px}
+.cssteps li>div{flex:1;min-width:0}.cssteps li>button{flex-shrink:0}

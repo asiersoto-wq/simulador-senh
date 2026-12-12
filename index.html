@@ -42,10 +42,12 @@
         <button id="sUndo" title="Deshacer (Ctrl+Z)">Deshacer</button>
         <button id="sFit">Ajustar vista</button>
         <button class="btnPlc" hidden aria-pressed="false" title="Entradas, salidas y conexión con TIA Portal del autómata S7-1200">Autómata</button>
+        <button id="btnCasc" aria-pressed="false" title="Asistente de neumática por el método cascada: de la secuencia al esquema, paso a paso">Cascada</button>
         <div class="wcolors" id="wColors" role="group" aria-label="Color del cable" data-notr></div>
         <span id="lockNote" class="lock" hidden>Esquema bloqueado por el profesor</span>
         <span id="schStatus" class="status"></span>
       </div>
+      <div id="cascBox" class="cascbox" hidden><div class="pmh"><b>Método cascada</b><button class="mini" id="cascX" aria-label="Cerrar el asistente de cascada">Cerrar</button></div><div id="cascBody" data-notr></div></div>
       <svg id="sch" role="application" aria-label="Lienzo del esquema"></svg>
       <p id="schHint" class="hint"></p>
     </div>
@@ -135,6 +137,7 @@
 <script src="js/polimetro.js"></script>
 <script src="js/averias.js"></script>
 <script src="js/plc.js"></script>
+<script src="js/cascada.js"></script>
 <script src="js/taller.js"></script>
 <script src="js/teoria.js"></script>
 <script src="js/app.js"></script>

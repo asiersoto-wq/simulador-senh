@@ -3243,5 +3243,197 @@ window.SENH=window.SENH||{};SENH.i18nLoad({
 "La CPU funciona, pero entre L+ y M de la fuente de sensores hay 0 V.": {
 "eu": "CPUak funtzionatzen du, baina sentsore-iturriaren L+ eta M artean 0 V daude.",
 "en": "The CPU works, but there is 0 V between L+ and M of the sensor supply."
+},
+"Cascada": {
+"eu": "Kaskada",
+"en": "Cascade"
+},
+"Método cascada": {
+"eu": "Kaskada metodoa",
+"en": "Cascade method"
+},
+"Asistente de neumática por el método cascada: de la secuencia al esquema, paso a paso": {
+"eu": "Kaskada metodoko pneumatika-laguntzailea: sekuentziatik eskemara, urratsez urrats",
+"en": "Pneumatics assistant using the cascade method: from the sequence to the diagram, step by step"
+},
+"Cerrar el asistente de cascada": {
+"eu": "Itxi kaskada-laguntzailea",
+"en": "Close the cascade assistant"
+},
+"Secuencia de movimientos": {
+"eu": "Mugimenduen sekuentzia",
+"en": "Movement sequence"
+},
+"1. Grupos": {
+"eu": "1. Taldeak",
+"en": "1. Groups"
+},
+"Grupo": {
+"eu": "Taldea",
+"en": "Group"
+},
+"Se corta la secuencia cada vez que un cilindro se repetiría dentro del mismo grupo.": {
+"eu": "Sekuentzia zilindro bat talde berean errepikatuko litzatekeen bakoitzean mozten da.",
+"en": "The sequence is cut every time a cylinder would repeat within the same group."
+},
+"Resultado:": {
+"eu": "Emaitza:",
+"en": "Result:"
+},
+"líneas": {
+"eu": "lerro",
+"en": "lines"
+},
+"y": {
+"eu": "eta",
+"en": "and"
+},
+"válvula de memoria": {
+"eu": "memoria-balbula",
+"en": "memory valve"
+},
+"válvulas de memoria": {
+"eu": "memoria-balbula",
+"en": "memory valves"
+},
+"2. Tabla de fases": {
+"eu": "2. Fase-taula",
+"en": "2. Phase table"
+},
+"Fase": {
+"eu": "Fasea",
+"en": "Phase"
+},
+"Aire de": {
+"eu": "Airea nondik",
+"en": "Air from"
+},
+"Lo activa": {
+"eu": "Aktibatzen du",
+"en": "Triggered by"
+},
+"Pilota": {
+"eu": "Pilotatzen du",
+"en": "Pilots"
+},
+"Marcha → L1": {
+"eu": "Martxa → L1",
+"en": "Start → L1"
+},
+"Cambio a": {
+"eu": "Aldaketa:",
+"en": "Change to"
+},
+"la línea": {
+"eu": "lerroa",
+"en": "line"
+},
+"Finales de carrera: a0 = A dentro, a1 = A fuera (igual b0, b1...). Son válvulas 3/2 de rodillo.": {
+"eu": "Ibilbide-amaierak: a0 = A barruan, a1 = A kanpoan (berdin b0, b1...). Arrabol-balbula 3/2 dira.",
+"en": "Limit valves: a0 = A retracted, a1 = A extended (same for b0, b1...). They are 3/2 roller valves."
+},
+"3. Dibujar paso a paso": {
+"eu": "3. Urratsez urrats marraztu",
+"en": "3. Draw step by step"
+},
+"Dibujar": {
+"eu": "Marraztu",
+"en": "Draw"
+},
+"Redibujar": {
+"eu": "Berriro marraztu",
+"en": "Redraw"
+},
+"Dibujar todo": {
+"eu": "Dena marraztu",
+"en": "Draw all"
+},
+"Dibujar la cascada": {
+"eu": "Kaskada marraztu",
+"en": "Draw the cascade"
+},
+"Se sustituirá el esquema actual por el de la cascada. Si quieres conservarlo, guárdalo antes.": {
+"eu": "Uneko eskema kaskadakoarekin ordezkatuko da. Gorde nahi baduzu, gorde lehenago.",
+"en": "The current diagram will be replaced by the cascade one. If you want to keep it, save it first."
+},
+"Sustituir el esquema": {
+"eu": "Eskema ordezkatu",
+"en": "Replace the diagram"
+},
+"En Simular pulsa SM (marcha) para empezar el ciclo. En el Montaje 3D se monta en el panel de neumática.": {
+"eu": "Simulatu moduan sakatu SM (martxa) zikloa hasteko. 3D muntaian pneumatika-panelean muntatzen da.",
+"en": "In Simulate press SM (start) to begin the cycle. In the 3D assembly it is mounted on the pneumatics panel."
+},
+"Aire, cilindros y válvulas de potencia": {
+"eu": "Airea, zilindroak eta potentzia-balbulak",
+"en": "Air, cylinders and power valves"
+},
+"Líneas y válvulas de memoria": {
+"eu": "Lerroak eta memoria-balbulak",
+"en": "Lines and memory valves"
+},
+"Primer movimiento de cada grupo": {
+"eu": "Talde bakoitzeko lehen mugimendua",
+"en": "First movement of each group"
+},
+"Finales de carrera dentro de cada grupo": {
+"eu": "Ibilbide-amaierak talde bakoitzaren barruan",
+"en": "Limit valves within each group"
+},
+"Cambios de grupo y marcha": {
+"eu": "Talde-aldaketak eta martxa",
+"en": "Group changes and start"
+},
+"Cada cilindro de doble efecto lleva su válvula 5/2 biestable pilotada. Pilotar 14 hace salir el cilindro (+) y pilotar 12 lo hace entrar (-). Las válvulas de potencia se alimentan directamente de la presión P.": {
+"eu": "Efektu bikoitzeko zilindro bakoitzak bere 5/2 balbula biegonkor pilotatua du. 14 pilotatzeak zilindroa ateratzen du (+) eta 12 pilotatzeak sartzen du (-). Potentzia-balbulak P presiotik zuzenean elikatzen dira.",
+"en": "Each double-acting cylinder has its own piloted 5/2 bistable valve. Piloting 14 extends the cylinder (+) and piloting 12 retracts it (-). The power valves are supplied directly from pressure P."
+},
+"Hay una línea por grupo (L1, L2...) y una válvula de memoria 5/2 biestable menos que líneas. Las memorias van en cadena: solo una línea tiene aire cada vez. Al empezar, la última línea es la que tiene aire.": {
+"eu": "Lerro bat dago talde bakoitzeko (L1, L2...) eta lerroak baino 5/2 memoria-balbula biegonkor bat gutxiago. Memoriak katean doaz: lerro batek bakarrik du airea aldi bakoitzean. Hasieran, azken lerroak du airea.",
+"en": "There is one line per group (L1, L2...) and one 5/2 bistable memory valve fewer than lines. The memories are chained: only one line has air at a time. At the start, the last line has air."
+},
+"El primer movimiento de cada grupo se pilota directamente desde su línea: en cuanto la línea recibe aire, el movimiento empieza.": {
+"eu": "Talde bakoitzeko lehen mugimendua bere lerrotik zuzenean pilotatzen da: lerroak airea jaso bezain laster, mugimendua hasten da.",
+"en": "The first movement of each group is piloted directly from its line: as soon as the line gets air, the movement starts."
+},
+"Los demás movimientos del grupo los da el final de carrera del movimiento anterior, alimentado desde la línea de ese grupo.": {
+"eu": "Taldeko gainerako mugimenduak aurreko mugimenduaren ibilbide-amaierak ematen ditu, talde horren lerrotik elikatuta.",
+"en": "The other movements of the group are given by the limit valve of the previous movement, supplied from that group's line."
+},
+"El final de carrera del último movimiento de cada grupo cambia de línea pilotando las memorias. El del último grupo pasa por el pulsador de marcha SM y activa L1 para empezar un ciclo nuevo.": {
+"eu": "Talde bakoitzeko azken mugimenduaren ibilbide-amaierak lerroz aldatzen du memoriak pilotatuz. Azken taldekoa SM martxa-pultsadoretik pasatzen da eta L1 aktibatzen du ziklo berri bat hasteko.",
+"en": "The limit valve of the last movement of each group changes line by piloting the memories. The one in the last group goes through the SM start button and activates L1 to start a new cycle."
+},
+"Escribe la secuencia con letras de cilindro (A, B, C, D) y + o -, por ejemplo: A+ B+ B- A-": {
+"eu": "Idatzi sekuentzia zilindro-letrekin (A, B, C, D) eta + edo -, adibidez: A+ B+ B- A-",
+"en": "Write the sequence with cylinder letters (A, B, C, D) and + or -, for example: A+ B+ B- A-"
+},
+"Hay algo que no se entiende en la secuencia. Usa solo A, B, C, D seguidas de + o -.": {
+"eu": "Sekuentzian zerbait ez da ulertzen. Erabili A, B, C, D bakarrik, + edo - ondoren.",
+"en": "Part of the sequence cannot be understood. Use only A, B, C, D followed by + or -."
+},
+"El cilindro {0} tiene que salir una vez y volver una vez ({1}+ y después {2}-). En este asistente cada cilindro hace un solo ciclo.": {
+"eu": "{0} zilindroak behin atera eta behin itzuli behar du ({1}+ eta gero {2}-). Laguntzaile honetan zilindro bakoitzak ziklo bakarra egiten du.",
+"en": "Cylinder {0} must extend once and retract once ({1}+ then {2}-). In this assistant each cylinder does a single cycle."
+},
+"Con esta secuencia no hace falta cascada.": {
+"eu": "Sekuentzia honekin ez da kaskadarik behar.",
+"en": "This sequence does not need a cascade."
+},
+"Salen más de 4 grupos: el asistente llega hasta 4 líneas.": {
+"eu": "4 talde baino gehiago ateratzen dira: laguntzaileak 4 lerro arte iristen da.",
+"en": "More than 4 groups: the assistant goes up to 4 lines."
+},
+"Línea de presión (distribuidor)": {
+"eu": "Presio-lerroa (banagailua)",
+"en": "Pressure line (manifold)"
+},
+"Distribuidor de línea (8 salidas)": {
+"eu": "Lerro-banagailua (8 irteera)",
+"en": "Line manifold (8 outlets)"
+},
+"Cascada {0}": {
+"eu": "Kaskada {0}",
+"en": "Cascade {0}"
 }
 });
