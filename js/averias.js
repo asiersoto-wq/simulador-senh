@@ -92,6 +92,12 @@
     ],
     usr: [['out', 'Salidas de seguridad no cierran', 'El relé se arma pero 13-14, 23-24 y 33-34 no dan continuidad.', { drop: ['13-14', '23-24', '33-34'] }]]
   };
+  CAT.plc = [
+    ['in0', 'Entrada I0.0 averiada', 'Llegan 24 V entre I0.0 y 1M, pero su LED no se enciende y el programa no la ve.', { dead: ['I0.0-1M'] }],
+    ['out0', 'Salida Q0.0 averiada', 'El LED de Q0.0 se enciende pero la salida no da tensión (relé o transistor quemado).', { drop: ['1L-Q0.0', '3L+-Q0.0'] }],
+    ['out_int', 'Relé de Q0.1 con falso contacto', 'La salida Q0.1 se corta a ratos aunque su LED está encendido.', { drop: ['1L-Q0.1', '3L+-Q0.1'], int: true }, P],
+    ['sens', 'Fuente de sensores L+ M sin tensión', 'La CPU funciona, pero entre L+ y M de la fuente de sensores hay 0 V.', { noSrc: ['L+S', 'MS'], drop: ['L+-L+S'] }]
+  ];
   CAT.q3m = CAT.q3;
   ['sfe', 'sin', 'sca'].forEach(t => CAT[t] = [
     ['nodet', 'No detecta', 'Tiene 24 V en BN-BU pero la salida BK nunca da tensión.', { drop: ['BN-BK'] }],

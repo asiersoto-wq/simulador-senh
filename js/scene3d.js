@@ -194,6 +194,46 @@
       return { w: 3.4, h: 6.6 };
     },
     usr(g, tag) { return usr10(g, tag); },
+    // Siemens S7-1200 (1214C: 110 × 100 × 75 mm; 1215C: 130 mm de ancho). Se dibuja algo más ancho que el real para que se puedan
+    // cablear con comodidad sus 20 bornes de arriba (alimentación, fuente de sensores, 1M e I0.0-I1.5) y los 12 de abajo (comunes y Q0.0-Q1.1)
+    plc(g, tag, p) {
+      p = p || {}; const cpu = p.cpu || '1214dc', W = cpu === '1215dc' ? 15.5 : 14, H = 10, D = 7.5;
+      const body = mat('#40464c'), front = mat('#596067'), strip = mat('#2c3035'), flap = mat('#7b858e');
+      g.add(box(W, H, D - 0.6, body, 0, 0, (D - 0.6) / 2));
+      g.add(box(W - 0.3, H - 3.6, 0.7, front, 0, 0, D - 0.25));
+      g.add(box(W - 0.3, 1.55, 0.5, strip, 0, 4.0, D - 0.6)); g.add(box(W - 0.3, 1.55, 0.5, strip, 0, -4.0, D - 0.6));
+      g.add(box(W - 0.3, 0.25, 0.9, flap, 0, 4.95, D - 0.75)); g.add(box(W - 0.3, 0.25, 0.9, flap, 0, -4.95, D - 0.75));
+      const lbl = (t, x, y, lw, opt) => { const l = label(t, lw, 0.34, x, y, D + 0.11, Object.assign({ size: 76, fg: '#f1f3f5', pw: Math.round(128 * lw / 0.34), ph: 128 }, opt || {})); l.raycast = () => { }; g.add(l); return l; };
+      const row = (terms, y, below) => {
+        const pitch = (W - 1.2) / (terms.length - 1), x0 = -(W - 1.2) / 2, xs = {};
+        terms.forEach((t, k) => {
+          const x = x0 + k * pitch; xs[t] = x; screwSmall(g, t, x, y, D - 0.35);
+          const shown = t === 'L+S' ? 'L+' : t === 'MS' ? 'M' : t;
+          lbl(shown, x, y + (below ? 1 : -1) * (k % 2 ? 1.25 : 0.82), Math.max(0.5, 0.2 * shown.length + 0.14), { bg: 'rgba(20,22,25,0.85)' });
+        });
+        return xs;
+      };
+      const top = row([...S.plcPower(cpu), 'L+S', 'MS', '1M', ...S.PLC_DI], 4.05, false);
+      const bot = row([...S.plcCommons(cpu), ...S.PLC_DQ], -4.05, true);
+      // LED de entradas y salidas sobre su borne
+      const ledM = c => mat('#1b1e21', { emissive: c, emissiveIntensity: 0 });
+      g.userData.plcI = {}; g.userData.plcQ = {};
+      S.PLC_DI.forEach(a => { const l = box(0.34, 0.22, 0.12, ledM('#2bd94a'), top[a], 2.2, D + 0.13); g.add(l); g.userData.plcI[a] = l; });
+      S.PLC_DQ.forEach(a => { const l = box(0.34, 0.22, 0.12, ledM('#2bd94a'), bot[a], -2.2, D + 0.13); g.add(l); g.userData.plcQ[a] = l; });
+      lbl('DI a', (top['I0.0'] + top['I0.7']) / 2, 1.75, 1.1, { fg: '#cfd4d9' }); lbl('DI b', (top['I1.0'] + top['I1.5']) / 2, 1.75, 1.1, { fg: '#cfd4d9' });
+      lbl(S.plcAC(cpu) ? 'DQ a  (relé)' : 'DQ a  24 VDC', (bot[S.PLC_DQ[0]] + bot[S.PLC_DQ[7]]) / 2, -1.75, 2.6, { fg: '#cfd4d9' });
+      // estado de la CPU
+      const x0 = -W / 2 + 0.9;
+      g.userData.plcRun = box(0.42, 0.26, 0.12, ledM('#2bd94a'), x0, 0.9, D + 0.13); g.add(g.userData.plcRun);
+      g.userData.plcErr = box(0.42, 0.26, 0.12, ledM('#ff3b30'), x0, 0.35, D + 0.13); g.add(g.userData.plcErr);
+      lbl('RUN/STOP', x0 + 1.15, 0.9, 1.6, { fg: '#cfd4d9' }); lbl('ERROR', x0 + 0.95, 0.35, 1.2, { fg: '#cfd4d9' });
+      lbl('SIMATIC S7-1200', 0.9, 0.95, 4.6, { size: 84, fg: '#ffffff' });
+      lbl(S.PLC_NAME[cpu] || '', 0.9, 0.35, 4.6, { fg: '#e9ecef' });
+      lbl(tag, 0.9, -0.45, 1.4, { size: 90, fg: '#1b1e21', bg: '#e9ecef' });
+      // puerto PROFINET (abajo)
+      g.add(box(1.4, 0.5, 1.4, mat('#15171a'), W / 2 - 1.8, -H / 2 - 0.05, 3.2));
+      return { w: W, h: H };
+    },
     pse(g, tag) {
       g.add(box(4.4, 6.4, 3.4, mat('#f2c200'), 0, 0, 1.7));
       g.add(cyl(1.5, 0.3, mat('#f2c200'), 0, 0.4, 3.5, 'z'));
@@ -1004,6 +1044,13 @@
       if (u.lever) u.lever.position.y = (m3.mode === 'test' ? st.on : true) ? 0.6 : -0.6;
       if (u.head && u.type === 'pse') u.head.position.z = st.on ? 3.6 : 3.9;
       else if (u.head && u.type !== 'sel') u.head.position.z = st.pressed ? 2.95 : 3.3;
+      if (u.plcI) {
+        const on = m3.mode === 'test', pw = on && st.pw, q = st.q || {}, i = st.i || {}, run = pw && S.plc && !/STOP|sin conexión/.test(S.plc.runText(u.tag));
+        Object.entries(u.plcI).forEach(([a, l]) => { l.material.emissiveIntensity = pw && i[a] ? 1.6 : 0; });
+        Object.entries(u.plcQ).forEach(([a, l]) => { l.material.emissiveIntensity = pw && q[a] ? 1.6 : 0; });
+        u.plcRun.material.emissive.set(run ? '#2bd94a' : '#ff9f1c'); u.plcRun.material.emissiveIntensity = pw ? 1.6 : 0;
+        u.plcErr.material.emissiveIntensity = 0;
+      }
       if (u.usrLeds) {
         const now = (performance.now() - (m3.t0 || 0)) / 1000, on = m3.mode === 'test' && st.pw;
         u.usrLeds[0].material.emissiveIntensity = on && st.ch1 ? 1.6 : 0; u.usrLeds[2].material.emissiveIntensity = on && st.ch2 ? 1.6 : 0;

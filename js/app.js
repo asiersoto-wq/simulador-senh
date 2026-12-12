@@ -316,6 +316,7 @@
     document.getElementById('btnHelp').hidden = !(S.teacher || S.settings.helpEnabled);
     S.renderProps(); S.renderSchematic();
     if (S.averias) S.averias.ui();
+    if (S.plc) S.plc.ui();
   }
   function teacherDialog() {
     if (!S.teacher) {
@@ -428,6 +429,9 @@
     document.getElementById('btnClrDuct').onclick = () => S.m3.ready && modal('Quitar canaletas', '<p>Se quitarán todas las canaletas que has añadido. Los cables seguirán conectados.</p>', [{ label: 'Cancelar' }, { label: 'Quitar canaletas añadidas', cls: 'danger', fn: () => S.m3.clearDucts() }]);
     document.getElementById('btnBg').onclick = e => S.m3.ready && S.m3.setBackdrop(e.currentTarget.getAttribute('aria-pressed') !== 'true');
     document.getElementById('btnCheck').onclick = check;
+    document.querySelectorAll('.btnPlc').forEach(b => b.onclick = () => S.plc.show(document.getElementById('plcBox').hidden));
+    document.getElementById('plcX').onclick = () => S.plc.show(false);
+    S.on('doc', () => S.plc.ui());
     document.getElementById('btnFault').onclick = () => S.m3.ready && S.averias.editor();
     S.on('asm', () => S.averias.ui());
     document.getElementById('btnHelp').onclick = () => { if (!S.m3.ready) return; check(); if (S.m3.last) S.m3.showHelp(S.m3.last); };

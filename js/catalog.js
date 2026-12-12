@@ -19,6 +19,7 @@
     mando: { label: 'Mando' },
     ucfg: { label: 'Configuración [C]', options: [['C.01', 'C.01 · contactos equivalentes (2 NC / OSSD)'], ['C.02', 'C.02 · contactos antivalentes (NA + NC)'], ['C.03', 'C.03 · alfombra / borde sensible'], ['C.04', 'C.04 · mando bimanual']] },
     ureset: { label: 'Rearme [r]', options: [['r.01', 'r.01 · manual (X1, al soltar el pulsador)'], ['r.02', 'r.02 · automático']] },
+    cpu: { label: 'Modelo de CPU', options: [['1214dc', 'CPU 1214C DC/DC/DC (6ES7214-1AG40-0XB0)'], ['1214ac', 'CPU 1214C AC/DC/Rly (6ES7214-1BG40-0XB0)'], ['1215dc', 'CPU 1215C DC/DC/DC (6ES7215-1AG40-0XB0)']] },
     udelay: { label: 'Retardo [d]', options: [['d.--', 'd.-- · sin retardo'], ['d.01', 'd.01 · retardo a la desconexión'], ['d.02', 'd.02 · retardo a la conexión'], ['d.03', 'd.03 · desvío de tiempo'], ['d.04', 'd.04 · reinicio de tiempo']] }
   };
   const MANDO = {
@@ -193,6 +194,24 @@
         s.x4 = !manual; // en rearme automático X4 alimenta el circuito de prueba X1/X4
         return sig() !== before;
       } },
+    // Siemens S7-1200: 14 entradas digitales (I0.0-I1.5, común 1M) y 10 salidas (Q0.0-Q1.1).
+    // AC/DC/Rly: alimentación L1 N 230 V, salidas por relé en dos grupos (1L: Q0.0-Q0.4, 2L: Q0.5-Q1.1) y fuente de sensores L+ M (aquí L+S, MS).
+    // DC/DC/DC: alimentación L+ M 24 V (pasa a L+S MS), salidas a transistor que dan la tensión de 3L+.
+    plc: { name: 'Autómata Siemens S7-1200', prefix: 'KF', dom: 'e', place: 'rail', props: ['cpu'], defaults: { cpu: '1214dc' },
+      termsFor: p => S.plcTerms(p.cpu),
+      src: (p, s) => s && s.pw && S.plcAC(p.cpu) ? { 'L+S': 'DCP', MS: 'DCN' } : {},
+      conduct: (s, p) => {
+        const ac = S.plcAC(p.cpu), out = ac ? [] : [['L+', 'L+S'], ['M', 'MS']];
+        if (s.pw && s.q) PLC_DQ.forEach((q, i) => { if (s.q[q]) out.push([ac ? (i < 5 ? '1L' : '2L') : '3L+', q]); });
+        return out;
+      },
+      update: (s, p, ctx, tag) => {
+        const ac = S.plcAC(p.cpu), pw = ac ? ctx.energ(tag, 'L1', 'N') : ctx.energ(tag, 'L+', 'M');
+        const i = {}; PLC_DI.forEach(a => { i[a] = pw && ctx.energ(tag, a, '1M'); });
+        const q = pw && S.plc ? S.plc.outputs(tag, i, p) : {};
+        const sig = JSON.stringify([pw, i, q]); if (sig === s.sig) return false;
+        s.sig = sig; s.pw = pw; s.i = i; s.q = q; if (!pw && S.plc) S.plc.seenOff(tag); return true;
+      } },
     pse: { name: 'Seta de emergencia 2 canales', prefix: 'S', dom: 'e', place: 'panel', termsFor: () => ['11', '12', '21', '22'], action: () => 'toggle',
       conduct: s => s.on ? [] : [['11', '12'], ['21', '22']] },
     h: { name: 'Piloto de señalización', prefix: 'H', dom: 'e', place: 'panel', termsFor: () => ['X1', 'X2'], props: ['color'], defaults: { color: 'verde' } },
@@ -258,6 +277,15 @@
   // bornes repetidos en el aparato real que en el esquema son uno solo (puenteados por dentro)
   S.TERM_ALIAS = { fa: { 'L+2': 'L+', 'L-2': 'L-' } };
   S.termDom = (type, t) => { const d = S.DEV[type]; return d.dom !== 'e' && COILT.includes(t) ? 'e' : d.dom; };
+  // bornes del S7-1200 según el modelo
+  const PLC_DI = ['I0.0', 'I0.1', 'I0.2', 'I0.3', 'I0.4', 'I0.5', 'I0.6', 'I0.7', 'I1.0', 'I1.1', 'I1.2', 'I1.3', 'I1.4', 'I1.5'];
+  const PLC_DQ = ['Q0.0', 'Q0.1', 'Q0.2', 'Q0.3', 'Q0.4', 'Q0.5', 'Q0.6', 'Q0.7', 'Q1.0', 'Q1.1'];
+  S.PLC_DI = PLC_DI; S.PLC_DQ = PLC_DQ;
+  S.plcAC = cpu => cpu === '1214ac';
+  S.PLC_NAME = { '1214dc': 'CPU 1214C DC/DC/DC', '1214ac': 'CPU 1214C AC/DC/Rly', '1215dc': 'CPU 1215C DC/DC/DC' };
+  S.plcPower = cpu => S.plcAC(cpu) ? ['L1', 'N', 'PE'] : ['L+', 'M', 'PE'];
+  S.plcCommons = cpu => S.plcAC(cpu) ? ['1L', '2L'] : ['3L+', '3M'];
+  S.plcTerms = cpu => [...S.plcPower(cpu), 'L+S', 'MS', '1M', ...PLC_DI, ...S.plcCommons(cpu), ...PLC_DQ];
   S.devProps = (type, p) => Object.assign({}, S.DEV[type].defaults, p || {});
 
   S.COLORS = { verde: '#2f9e44', rojo: '#e03131', amarillo: '#f2b705', azul: '#1c7ed6', blanco: '#f1f3f5', negro: '#25282b' };
@@ -399,6 +427,22 @@
         `<circle cx="-4" cy="11" r="4" class="${st.ch1 ? 'fill' : ''}"/><circle cx="8" cy="11" r="4" class="${st.ch2 ? 'fill' : ''}"/>` +
         (st.fault ? T(-40, 36, st.fault === 'dis' ? '¡discrepancia!' : '¡cortocircuito ' + st.fault + '!', 'sm') : '') +
         NO(60, st.out) + NO(100, st.out) + NO(140, st.out) + NC(180, st.out) + L(44, 0, 196, 0, 'dash') },
+    // autómata S7-1200 en tres símbolos con la misma etiqueta: CPU y alimentación, entradas y salidas
+    plc_cpu: { dev: 'plc', noTn: true, name: 'Autómata S7-1200: CPU y alimentación', box: [-50, -40, 130, 40],
+      terms: (s, p) => { p = p || s.p || {}; const pw = S.plcPower(p.cpu); return [[pw[0], -40, -40], [pw[1], -20, -40], [pw[2], 0, -40], ['L+S', 80, 40], ['MS', 100, 40]]; },
+      draw: (s, st, p) => (p = p || {}, '') + `<rect x="-50" y="-22" width="170" height="44" class="coil${st.pw ? ' on' : ''}"/>` + [-40, -20, 0].map(x => L(x, -40, x, -22)).join('') + L(80, 22, 80, 40) + L(100, 22, 100, 40) +
+        T(-46, -10, 'SIMATIC S7-1200', 'sm', 'start') + T(-46, 2, S.PLC_NAME[p.cpu] || '', 'sm', 'start') + T(-46, 15, st.pw ? (S.plc && S.plc.runText ? S.plc.runText(s.tag) : 'RUN') : 'sin tensión', 'sm', 'start') +
+        T(-37, -30, S.plcPower(p.cpu)[0], 'sm', 'start') + T(-17, -30, S.plcPower(p.cpu)[1], 'sm', 'start') + T(3, -30, 'PE', 'sm', 'start') + T(83, 36, 'L+', 'sm', 'start') + T(103, 36, 'M', 'sm', 'start') + T(90, -8, '24V', 'sm') + T(90, 4, 'sensores', 'sm') },
+    plc_di: { dev: 'plc', noTn: true, name: 'Autómata S7-1200: entradas DI', box: [-60, -40, 280, 40],
+      terms: () => [['1M', -40, 40], ...S.PLC_DI.map((a, i) => [a, i * 20, -40])],
+      draw: (s, st) => `<rect x="-56" y="-22" width="332" height="44" class="coil"/>` + L(-40, 22, -40, 40) + T(-37, 36, '1M', 'sm', 'start') + T(-50, -6, 'DI', 'sm', 'start') +
+        S.PLC_DI.map((a, i) => L(i * 20, -40, i * 20, -22) + `<circle cx="${i * 20}" cy="-12" r="4" class="${st.i && st.i[a] ? 'fill' : ''}" style="${st.i && st.i[a] ? 'fill:#2f9e44;stroke:#2f9e44' : ''}"/>` +
+          `<text x="${i * 20 + 3}" y="16" class="sm" transform="rotate(-90 ${i * 20 + 3} 16)" text-anchor="start">${a}</text>`).join('') },
+    plc_dq: { dev: 'plc', noTn: true, name: 'Autómata S7-1200: salidas DQ', box: [-80, -40, 200, 40],
+      terms: (s, p) => { p = p || s.p || {}; const c = S.plcCommons(p.cpu); return [[c[0], -60, -40], [c[1], -40, -40], ...S.PLC_DQ.map((q, i) => [q, i * 20, 40])]; },
+      draw: (s, st, p) => { p = p || {}; const c = S.plcCommons(p.cpu); return `<rect x="-76" y="-22" width="272" height="44" class="coil"/>` + L(-60, -40, -60, -22) + L(-40, -40, -40, -22) + T(-60, -12, c[0], 'sm') + T(-40, 2, c[1], 'sm') + T(-70, 16, S.plcAC(p.cpu) ? 'DQ relé' : 'DQ 24V', 'sm', 'start') +
+        S.PLC_DQ.map((q, i) => L(i * 20, 22, i * 20, 40) + `<circle cx="${i * 20}" cy="12" r="4" class="${st.q && st.q[q] ? 'fill' : ''}" style="${st.q && st.q[q] ? 'fill:#e8590c;stroke:#e8590c' : ''}"/>` +
+          `<text x="${i * 20 + 3}" y="-18" class="sm" transform="rotate(90 ${i * 20 + 3} -18)" text-anchor="start">${q}</text>`).join(''); } },
     usr_na: { dev: 'usr', name: 'Salida de seguridad NA', box: [-20, -40, 20, 40], sprops: ['pair'], pairs: ['13-14', '23-24', '33-34'],
       terms: s => TERMS2(...((s.p.pair || '13-14').split('-'))), draw: (s, st) => NO(0, st.out) + L(-16, -2, -8, -2) },
     usr_nc: { dev: 'usr', name: 'Salida NC 41-42', box: [-20, -40, 24, 40], terms: () => TERMS2('41', '42'), draw: (s, st) => NC(0, st.out) },
@@ -470,6 +514,7 @@
     ['Protección', [['q2', 'Magnetotérmico 2P'], ['q3m', 'Magnetotérmico 3P'], ['rcd2', 'Diferencial 2P'], ['rcd4', 'Diferencial 4P'], ['q3', 'Guardamotor 3P'], ['ft_pot'], ['ft_95'], ['ft_97']]],
     ['Bornero', [['xb', 'Borne de bornero', { num: '1' }]]],
     ['Mando', [['pna'], ['pnc'], ['sel'], ['fc_na'], ['fc_nc'], ['prs_nc', 'Presostato NC'], ['prs_na', 'Presostato NA']]],
+    ['Autómata', [['plc_cpu', 'S7-1200: CPU y alimentación'], ['plc_di', 'S7-1200: entradas I0.0-I1.5'], ['plc_dq', 'S7-1200: salidas Q0.0-Q1.1']]],
     ['Seguridad', [['usr', 'Relé de seguridad USR10'], ['pse_1', 'Seta emergencia canal 1'], ['pse_2', 'Seta emergencia canal 2']]],
     ['Sensores', [['sfe', 'Fotoeléctrico PNP'], ['sin', 'Inductivo PNP'], ['sca', 'Capacitivo PNP']]],
     ['Contactor', [['km_bob'], ['km_pot'], ['km_na', 'Auxiliar NA 13-14', { pair: '13-14' }], ['km_nc', 'Auxiliar NC 21-22', { pair: '21-22' }],

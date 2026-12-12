@@ -1,0 +1,40 @@
+Autómata ||| Automata ||| PLC
+Autómata S7-1200 ||| S7-1200 automata ||| S7-1200 PLC
+Autómata Siemens S7-1200 ||| Siemens S7-1200 automata ||| Siemens S7-1200 PLC
+Modelo de CPU ||| CPU eredua ||| CPU model
+Autómata S7-1200: CPU y alimentación ||| S7-1200 automata: CPUa eta elikadura ||| S7-1200 PLC: CPU and power supply
+Autómata S7-1200: entradas DI ||| S7-1200 automata: DI sarrerak ||| S7-1200 PLC: DI inputs
+Autómata S7-1200: salidas DQ ||| S7-1200 automata: DQ irteerak ||| S7-1200 PLC: DQ outputs
+S7-1200: CPU y alimentación ||| S7-1200: CPUa eta elikadura ||| S7-1200: CPU and power supply
+S7-1200: entradas I0.0-I1.5 ||| S7-1200: I0.0-I1.5 sarrerak ||| S7-1200: inputs I0.0-I1.5
+S7-1200: salidas Q0.0-Q1.1 ||| S7-1200: Q0.0-Q1.1 irteerak ||| S7-1200: outputs Q0.0-Q1.1
+Entradas, salidas y conexión con TIA Portal del autómata S7-1200 ||| S7-1200 automataren sarrerak, irteerak eta TIA Portalekiko konexioa ||| Inputs, outputs and TIA Portal connection of the S7-1200 PLC
+Cerrar panel del autómata ||| Itxi automataren panela ||| Close PLC panel
+sin tensión ||| tentsiorik gabe ||| no power
+Sin tensión ||| Tentsiorik gabe ||| No power
+sensores ||| sentsoreak ||| sensors
+DQ relé ||| DQ errelea ||| DQ relay
+RUN · forzado manual ||| RUN · eskuz behartuta ||| RUN · manual forcing
+RUN · TIA Portal ||| RUN · TIA Portal ||| RUN · TIA Portal
+STOP · TIA Portal ||| STOP · TIA Portal ||| STOP · TIA Portal
+sin conexión con la CPU ||| CPUarekin konexiorik gabe ||| no connection with the CPU
+Pasarela TIA Portal ||| TIA Portal pasabidea ||| TIA Portal bridge
+Conectar ||| Konektatu ||| Connect
+Desconectar ||| Deskonektatu ||| Disconnect
+Cómo conectar ||| Nola konektatu ||| How to connect
+Conectar con TIA Portal ||| Konektatu TIA Portalekin ||| Connect to TIA Portal
+Conectado a la pasarela ||| Pasabidera konektatuta ||| Connected to the bridge
+Conectando… ||| Konektatzen… ||| Connecting…
+Sin conexión: las salidas se fuerzan a mano. ||| Konexiorik gabe: irteerak eskuz behartzen dira. ||| Not connected: outputs are forced by hand.
+No se encuentra la pasarela. ¿Está en marcha en este ordenador? ||| Ez da pasabidea aurkitzen. Martxan al dago ordenagailu honetan? ||| The bridge was not found. Is it running on this computer?
+Pasa a Probar (o Simular) para dar tensión. ||| Pasatu Probatu (edo Simulatu) modura tentsioa emateko. ||| Switch to Test (or Simulate) to apply power.
+Pulsa una salida para forzarla. ||| Sakatu irteera bat behartzeko. ||| Click an output to force it.
+Forzar ||| Behartu ||| Force
+Entrada I0.0 averiada ||| I0.0 sarrera matxuratuta ||| Faulty input I0.0
+Salida Q0.0 averiada ||| Q0.0 irteera matxuratuta ||| Faulty output Q0.0
+Relé de Q0.1 con falso contacto ||| Q0.1eko errelea kontaktu faltsuarekin ||| Q0.1 relay with intermittent contact
+Fuente de sensores L+ M sin tensión ||| L+ M sentsore-iturria tentsiorik gabe ||| Sensor supply L+ M without voltage
+Llegan 24 V entre I0.0 y 1M, pero su LED no se enciende y el programa no la ve. ||| I0.0 eta 1M artean 24 V iristen dira, baina bere LEDa ez da pizten eta programak ez du ikusten. ||| 24 V reaches I0.0-1M, but its LED does not light and the program does not see it.
+El LED de Q0.0 se enciende pero la salida no da tensión (relé o transistor quemado). ||| Q0.0ren LEDa pizten da baina irteerak ez du tentsiorik ematen (errele edo transistore erreta). ||| The Q0.0 LED lights but the output gives no voltage (burnt relay or transistor).
+La salida Q0.1 se corta a ratos aunque su LED está encendido. ||| Q0.1 irteera tarteka mozten da bere LEDa piztuta egon arren. ||| Output Q0.1 cuts out now and then although its LED is on.
+La CPU funciona, pero entre L+ y M de la fuente de sensores hay 0 V. ||| CPUak funtzionatzen du, baina sentsore-iturriaren L+ eta M artean 0 V daude. ||| The CPU works, but there is 0 V between L+ and M of the sensor supply.

@@ -28,6 +28,7 @@
       case 'm6': return [[n('U1'), n('U2'), 4], [n('V1'), n('V2'), 4], [n('W1'), n('W2'), 4]];
       case 'v32': case 'v52': case 'v42': case 'v43': return [[n('A1'), n('A2'), 230], [n('B1'), n('B2'), 230]];
       case 'tr': return [[n('L'), n('N'), 60], [n('a'), n('b'), 1.5]];
+      case 'plc': return S.PLC_DI.map(t => [n(t), n('1M'), 4700]);
       default: return [];
     }
   }

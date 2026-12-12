@@ -122,3 +122,16 @@ En el montaje 3D, el botón «Polímetro» abre un polímetro que hay que config
 - **Alumnado**: si el montaje tiene averías, Comprobar avisa de cuántas quedan y el botón **Averías** abre el diagnóstico: eligen qué han encontrado (aparato y avería, cable, cortocircuito entre dos bornes) y, si aciertan, se repara. Un cable cortado también se repara sustituyéndolo.
 - El polímetro mide las averías (OL en bobinas cortadas, 80 Ω en espiras en corto, 0 Ω en cortocircuitos, falta de tensión...). Las averías se guardan con el montaje.
 - Pestaña Teoría: tema «Búsqueda de averías».
+
+## Autómata Siemens S7-1200
+- Modelos (propiedad «Modelo de CPU»): **1214C DC/DC/DC**, **1214C AC/DC/Rly** y **1215C DC/DC/DC**. Tienen 14 entradas I0.0-I1.5 (común 1M), 10 salidas Q0.0-Q1.1 y fuente de sensores 24 V (L+ M).
+  - AC/DC/Rly: se alimenta con L1 N a 230 V y tiene salidas por relé en dos grupos (1L: Q0.0-Q0.4; 2L: Q0.5-Q1.1).
+  - DC/DC/DC: se alimenta con L+ M a 24 V y tiene salidas a transistor alimentadas por 3L+ / 3M.
+  - Las entradas analógicas no se simulan.
+- **Esquema**: grupo «Autómata» con tres símbolos de la misma etiqueta (por ejemplo KF1): CPU y alimentación, entradas DI y salidas DQ.
+- **3D**: va en el carril con sus LED de entradas, salidas y RUN. Todos sus bornes se cablean; la lupa muestra el nombre del borne.
+- **Botón Autómata** (esquema y montaje 3D):
+  - Muestra entradas y salidas.
+  - Sin conexión, las salidas se fuerzan a mano para probar el cableado.
+  - Con la pasarela (`pasarela/senh_pasarela_s7.py`, ver `pasarela/LEEME.md`), el programa de TIA Portal en PLCSIM Advanced o en una CPU real recibe las entradas del simulador y mueve sus salidas.
+- **Averías del autómata**: entrada averiada, salida averiada, relé con falso contacto y fuente de sensores sin tensión.

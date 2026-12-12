@@ -3083,5 +3083,165 @@ window.SENH=window.SENH||{};SENH.i18nLoad({
 "Búsqueda de averías": {
 "eu": "Matxuren bilaketa",
 "en": "Fault finding"
+},
+"Autómata": {
+"eu": "Automata",
+"en": "PLC"
+},
+"Autómata S7-1200": {
+"eu": "S7-1200 automata",
+"en": "S7-1200 PLC"
+},
+"Autómata Siemens S7-1200": {
+"eu": "Siemens S7-1200 automata",
+"en": "Siemens S7-1200 PLC"
+},
+"Modelo de CPU": {
+"eu": "CPU eredua",
+"en": "CPU model"
+},
+"Autómata S7-1200: CPU y alimentación": {
+"eu": "S7-1200 automata: CPUa eta elikadura",
+"en": "S7-1200 PLC: CPU and power supply"
+},
+"Autómata S7-1200: entradas DI": {
+"eu": "S7-1200 automata: DI sarrerak",
+"en": "S7-1200 PLC: DI inputs"
+},
+"Autómata S7-1200: salidas DQ": {
+"eu": "S7-1200 automata: DQ irteerak",
+"en": "S7-1200 PLC: DQ outputs"
+},
+"S7-1200: CPU y alimentación": {
+"eu": "S7-1200: CPUa eta elikadura",
+"en": "S7-1200: CPU and power supply"
+},
+"S7-1200: entradas I0.0-I1.5": {
+"eu": "S7-1200: I0.0-I1.5 sarrerak",
+"en": "S7-1200: inputs I0.0-I1.5"
+},
+"S7-1200: salidas Q0.0-Q1.1": {
+"eu": "S7-1200: Q0.0-Q1.1 irteerak",
+"en": "S7-1200: outputs Q0.0-Q1.1"
+},
+"Entradas, salidas y conexión con TIA Portal del autómata S7-1200": {
+"eu": "S7-1200 automataren sarrerak, irteerak eta TIA Portalekiko konexioa",
+"en": "Inputs, outputs and TIA Portal connection of the S7-1200 PLC"
+},
+"Cerrar panel del autómata": {
+"eu": "Itxi automataren panela",
+"en": "Close PLC panel"
+},
+"sin tensión": {
+"eu": "tentsiorik gabe",
+"en": "no power"
+},
+"Sin tensión": {
+"eu": "Tentsiorik gabe",
+"en": "No power"
+},
+"sensores": {
+"eu": "sentsoreak",
+"en": "sensors"
+},
+"DQ relé": {
+"eu": "DQ errelea",
+"en": "DQ relay"
+},
+"RUN · forzado manual": {
+"eu": "RUN · eskuz behartuta",
+"en": "RUN · manual forcing"
+},
+"RUN · TIA Portal": {
+"eu": "RUN · TIA Portal",
+"en": "RUN · TIA Portal"
+},
+"STOP · TIA Portal": {
+"eu": "STOP · TIA Portal",
+"en": "STOP · TIA Portal"
+},
+"sin conexión con la CPU": {
+"eu": "CPUarekin konexiorik gabe",
+"en": "no connection with the CPU"
+},
+"Pasarela TIA Portal": {
+"eu": "TIA Portal pasabidea",
+"en": "TIA Portal bridge"
+},
+"Conectar": {
+"eu": "Konektatu",
+"en": "Connect"
+},
+"Desconectar": {
+"eu": "Deskonektatu",
+"en": "Disconnect"
+},
+"Cómo conectar": {
+"eu": "Nola konektatu",
+"en": "How to connect"
+},
+"Conectar con TIA Portal": {
+"eu": "Konektatu TIA Portalekin",
+"en": "Connect to TIA Portal"
+},
+"Conectado a la pasarela": {
+"eu": "Pasabidera konektatuta",
+"en": "Connected to the bridge"
+},
+"Conectando…": {
+"eu": "Konektatzen…",
+"en": "Connecting…"
+},
+"Sin conexión: las salidas se fuerzan a mano.": {
+"eu": "Konexiorik gabe: irteerak eskuz behartzen dira.",
+"en": "Not connected: outputs are forced by hand."
+},
+"No se encuentra la pasarela. ¿Está en marcha en este ordenador?": {
+"eu": "Ez da pasabidea aurkitzen. Martxan al dago ordenagailu honetan?",
+"en": "The bridge was not found. Is it running on this computer?"
+},
+"Pasa a Probar (o Simular) para dar tensión.": {
+"eu": "Pasatu Probatu (edo Simulatu) modura tentsioa emateko.",
+"en": "Switch to Test (or Simulate) to apply power."
+},
+"Pulsa una salida para forzarla.": {
+"eu": "Sakatu irteera bat behartzeko.",
+"en": "Click an output to force it."
+},
+"Forzar": {
+"eu": "Behartu",
+"en": "Force"
+},
+"Entrada I0.0 averiada": {
+"eu": "I0.0 sarrera matxuratuta",
+"en": "Faulty input I0.0"
+},
+"Salida Q0.0 averiada": {
+"eu": "Q0.0 irteera matxuratuta",
+"en": "Faulty output Q0.0"
+},
+"Relé de Q0.1 con falso contacto": {
+"eu": "Q0.1eko errelea kontaktu faltsuarekin",
+"en": "Q0.1 relay with intermittent contact"
+},
+"Fuente de sensores L+ M sin tensión": {
+"eu": "L+ M sentsore-iturria tentsiorik gabe",
+"en": "Sensor supply L+ M without voltage"
+},
+"Llegan 24 V entre I0.0 y 1M, pero su LED no se enciende y el programa no la ve.": {
+"eu": "I0.0 eta 1M artean 24 V iristen dira, baina bere LEDa ez da pizten eta programak ez du ikusten.",
+"en": "24 V reaches I0.0-1M, but its LED does not light and the program does not see it."
+},
+"El LED de Q0.0 se enciende pero la salida no da tensión (relé o transistor quemado).": {
+"eu": "Q0.0ren LEDa pizten da baina irteerak ez du tentsiorik ematen (errele edo transistore erreta).",
+"en": "The Q0.0 LED lights but the output gives no voltage (burnt relay or transistor)."
+},
+"La salida Q0.1 se corta a ratos aunque su LED está encendido.": {
+"eu": "Q0.1 irteera tarteka mozten da bere LEDa piztuta egon arren.",
+"en": "Output Q0.1 cuts out now and then although its LED is on."
+},
+"La CPU funciona, pero entre L+ y M de la fuente de sensores hay 0 V.": {
+"eu": "CPUak funtzionatzen du, baina sentsore-iturriaren L+ eta M artean 0 V daude.",
+"en": "The CPU works, but there is 0 V between L+ and M of the sensor supply."
 }
 });

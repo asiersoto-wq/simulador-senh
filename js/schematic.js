@@ -163,7 +163,7 @@
         (s.k === 'red' ? '' : `<text class="tag" x="${bx[0] - 6}" y="${s.y + 4}" text-anchor="end">${esc(s.tag || '?')}</text>`);
       S.symTerms(s).forEach(t => {
         const [ox, oy] = rot(t.lx < 0 ? -5 : 5, t.ly < 0 ? 13 : -5, s.r || 0);
-        if (s.k !== 'red' && s.k !== 'xb') h += `<text class="tn" x="${t.x + ox}" y="${t.y + oy}" text-anchor="${(t.lx < 0) !== (((s.r || 0) % 360) === 180) ? 'end' : 'start'}">${esc(t.t)}</text>`;
+        if (s.k !== 'red' && s.k !== 'xb' && !def.noTn) h += `<text class="tn" x="${t.x + ox}" y="${t.y + oy}" text-anchor="${(t.lx < 0) !== (((s.r || 0) % 360) === 180) ? 'end' : 'start'}">${esc(t.t)}</text>`;
         h += `<circle class="term" data-sym="${s.id}" data-term="${esc(t.t)}" cx="${t.x}" cy="${t.y}" r="5"/>`;
       });
       h += '</g>';

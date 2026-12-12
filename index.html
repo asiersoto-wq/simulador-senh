@@ -41,6 +41,7 @@
         </div>
         <button id="sUndo" title="Deshacer (Ctrl+Z)">Deshacer</button>
         <button id="sFit">Ajustar vista</button>
+        <button class="btnPlc" hidden aria-pressed="false" title="Entradas, salidas y conexión con TIA Portal del autómata S7-1200">Autómata</button>
         <div class="wcolors" id="wColors" role="group" aria-label="Color del cable" data-notr></div>
         <span id="lockNote" class="lock" hidden>Esquema bloqueado por el profesor</span>
         <span id="schStatus" class="status"></span>
@@ -61,6 +62,7 @@
         <div class="seg" role="group" aria-label="Vista"><button data-view="all">General</button><button data-view="panel">Armario</button><button data-view="board">Fluidos</button></div>
         <button id="btnMeter" aria-pressed="false" title="Medir con el polímetro: tensión, corriente, resistencia y continuidad">Polímetro</button>
         <button id="btnDuct" aria-pressed="false" title="Dibujar una canaleta en el armario: clic donde empieza y clic donde acaba">Canaleta</button>
+        <button class="btnPlc" hidden aria-pressed="false" title="Entradas, salidas y conexión con TIA Portal del autómata S7-1200">Autómata</button>
         <button id="btnFault" hidden title="Averías ocultas del montaje: el profesor las crea y el alumnado las busca con el polímetro">Averías</button>
         <button id="btnCheck" class="primary">Comprobar</button>
         <button id="btnHelp" class="help" hidden>Ayuda</button>
@@ -120,6 +122,7 @@
 <div id="toast" class="toast" role="status"></div>
 <input type="file" id="fileIn" accept=".json,application/json" hidden>
 
+<div id="plcBox" class="plcbox" hidden><div class="pmh"><b>Autómata S7-1200</b><button class="mini" id="plcX" aria-label="Cerrar panel del autómata">Cerrar</button></div><div id="plcBody" data-notr></div></div>
 <script src="js/vendor/three.min.js"></script>
 <script src="js/vendor/OrbitControls.js"></script>
 <script src="js/i18n.js"></script>
@@ -131,6 +134,7 @@
 <script src="js/scene3d.js"></script>
 <script src="js/polimetro.js"></script>
 <script src="js/averias.js"></script>
+<script src="js/plc.js"></script>
 <script src="js/taller.js"></script>
 <script src="js/teoria.js"></script>
 <script src="js/app.js"></script>
