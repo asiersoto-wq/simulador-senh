@@ -372,12 +372,15 @@
     vor(g, tag) { g.add(box(3.4, 2.4, 2, MAT.alu, 0, 0, 1)); screw(g, '2', 0, 0.5, 2, false, 'p'); screw(g, 'X', -1.1, -0.5, 2, true, 'p'); screw(g, 'Y', 1.1, -0.5, 2, true, 'p'); g.add(label(tag + ' O', 1.6, 0.5, -1.0, 0.9, 2.01, { size: 60 })); return { w: 3.4, h: 3.4 }; },
     vand(g, tag) { g.add(box(3.4, 2.4, 2, mat('#9aa1a7'), 0, 0, 1)); screw(g, '2', 0, 0.5, 2, false, 'p'); screw(g, 'X', -1.1, -0.5, 2, true, 'p'); screw(g, 'Y', 1.1, -0.5, 2, true, 'p'); g.add(label(tag + ' Y', 1.6, 0.5, -1.0, 0.9, 2.01, { size: 60 })); return { w: 3.4, h: 3.4 }; },
     vrc(g, tag) { g.add(box(2, 3.6, 2, MAT.alu, 0, 0, 1)); const kn = cyl(0.6, 0.8, MAT.dark, 0.9, 0, 1.3, 'x'); kn.add(box(0.85, 0.12, 1.25, mat('#f2c200'), 0, 0, 0)); g.add(kn); g.userData.knob = kn; screw(g, '2', 0, 1.0, 2, false, 'p'); screw(g, '1', 0, -1.0, 2, true, 'p'); g.add(label(tag, 1.4, 0.5, 0, 1.9, 0.1, { size: 60 })); return { w: 3, h: 4.6 }; },
-    pdist(g, tag) { // distribuidor de 8 salidas: entrada 1 a la izquierda
-      g.add(box(10.4, 1.8, 1.6, MAT.alu, 0, 0, 0.8));
-      for (let i = 0; i < 8; i++) screw(g, String(i + 1), -4.55 + i * 1.3, -0.1, 1.6, true, 'p');
-      g.add(label(tag, 1.6, 0.7, -6.2, 0, 0.9, { size: 80, bg: '#ffffff' }));
-      return { w: 12, h: 2.6 };
+    pdist(g, tag, p) { // línea de presión: regleta de aluminio con n tomas unidas por dentro
+      const n = +((p && p.tomas) || 8), L = n * 1.3 + 0.2;
+      g.add(box(L, 1.8, 1.6, MAT.alu, 0, 0, 0.8));
+      g.add(box(L, 0.18, 0.05, mat('#2f6fbf'), 0, 0.72, 1.62));
+      for (let i = 0; i < n; i++) screw(g, String(i + 1), -L / 2 + 0.75 + i * 1.3, -0.1, 1.6, true, 'p');
+      return { w: L + 0.4, h: 2.6 };
     },
+    mano: (g, tag) => gauge(g, tag, 'p', 10),
+    manoh: (g, tag) => gauge(g, tag, 'h', 100),
     cse: (g, tag) => cylinder(g, tag, false, 'p'),
     cda: (g, tag) => cylinder(g, tag, true, 'p'),
     hcd: (g, tag) => cylinder(g, tag, true, 'h'),
@@ -463,6 +466,22 @@
     if (d.label) { g.shadowBlur = 0; g.font = '600 15px Arial, sans-serif'; g.textAlign = 'left'; g.fillStyle = '#9aa3ab'; g.fillText(S.tr(d.label), 6, 12); }
     if (d.cur >= 0) { g.shadowBlur = 0; g.fillStyle = '#ff4a30'; g.fillRect(96 + (d.cur - 1) * 37 - 15, 84, 30, 6); }
     D.tex.needsUpdate = true;
+  }
+  // manómetro de esfera: la aguja (userData.needle) gira con la presión
+  function gauge(g, tag, kind, full) {
+    g.add(box(1.2, 1.2, 1.4, MAT.brass, 0, -2.1, 0.7));
+    screw(g, '1', 0, -2.1, 1.4, true, kind);
+    const rim = cyl(1.55, 0.6, MAT.dark, 0, 0.4, 1.6, 'z'); g.add(rim);
+    const can = document.createElement('canvas'); can.width = can.height = 256; const c = can.getContext('2d');
+    c.fillStyle = '#f7f7f2'; c.beginPath(); c.arc(128, 128, 124, 0, 7); c.fill();
+    c.strokeStyle = '#222'; c.fillStyle = '#222'; c.lineWidth = 4; c.textAlign = 'center'; c.font = 'bold 26px sans-serif';
+    for (let i = 0; i <= 10; i++) { const a = (-135 + 27 * i) * Math.PI / 180, s = Math.sin(a), k = -Math.cos(a); c.beginPath(); c.moveTo(128 + 100 * s, 128 + 100 * k); c.lineTo(128 + 116 * s, 128 + 116 * k); c.stroke(); if (i % 2 === 0) c.fillText(String(full * i / 10), 128 + 78 * s, 128 + 78 * k + 9); }
+    c.font = 'bold 24px sans-serif'; c.fillText('bar', 128, 190);
+    const face = new T.Mesh(new T.CircleGeometry(1.4, 40), new T.MeshBasicMaterial({ map: new T.CanvasTexture(can) })); face.position.set(0, 0.4, 1.92); g.add(face);
+    const nd = new T.Group(); nd.position.set(0, 0.4, 1.96); nd.add(box(0.08, 1.15, 0.04, mat('#d22d2d'), 0, 0.5, 0)); nd.add(cyl(0.12, 0.06, MAT.dark, 0, 0, 0.02, 'z')); g.add(nd);
+    nd.rotation.z = 135 * Math.PI / 180; g.userData.needle = nd; g.userData.gaugeFull = full;
+    g.add(label(tag, 1.4, 0.55, 0, 2.4, 0.1, { size: 70 }));
+    return { w: 3.4, h: 5.2 };
   }
   function screwSmall(g, term, x, y, z, below) {
     const s = cyl(0.22, 0.2, MAT.screw.clone(), x, y, z + 0.1, 'z'); s.add(box(0.34, 0.05, 0.06, MAT.dark, 0, 0.1, 0));
@@ -1050,6 +1069,7 @@
       if (u.lever) u.lever.position.y = (m3.mode === 'test' ? st.on : true) ? 0.6 : -0.6;
       if (u.head && u.type === 'pse') u.head.position.z = st.on ? 3.6 : 3.9;
       else if (u.head && u.type !== 'sel') u.head.position.z = st.pressed ? 2.95 : 3.3;
+      if (u.needle) { const bar = m3.mode === 'test' ? (st.bar || 0) : 0; u.needle.rotation.z = (135 - 270 * Math.min(1, bar / u.gaugeFull)) * Math.PI / 180; }
       if (u.plcI) {
         const on = m3.mode === 'test', pw = on && st.pw, q = st.q || {}, i = st.i || {}, run = pw && S.plc && !/STOP|sin conexión/.test(S.plc.runText(u.tag));
         Object.entries(u.plcI).forEach(([a, l]) => { l.material.emissiveIntensity = pw && i[a] ? 1.6 : 0; });

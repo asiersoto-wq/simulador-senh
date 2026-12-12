@@ -317,6 +317,7 @@
     S.renderProps(); S.renderSchematic();
     if (S.averias) S.averias.ui();
     if (S.plc) S.plc.ui();
+    const bc = document.getElementById('btnCasc'); bc.hidden = !S.teacher; if (!S.teacher && S.cascada) S.cascada.show(false);
   }
   function teacherDialog() {
     if (!S.teacher) {

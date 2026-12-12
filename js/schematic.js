@@ -222,6 +222,7 @@
         if (k === 'term') f += `<label>Conductor ${sel('pp_term', ['L1', 'L2', 'L3', 'N', 'PE'].map(x => [x, x]), s.p.term, locked)}</label>`;
         if (k === 'pair') f += `<label>Bornes ${sel('pp_pair', def.pairs.map(x => [x, x + (def.dev !== 'km' ? '' : ['13-14', '21-22'].includes(x) ? ' (contactor)' : ' (bloque auxiliar frontal)')]), s.p.pair || def.pairs[0], locked)}</label>`;
         if (k === 'num') f += `<label>Número de borne ${sel('pp_num', S.XB_N.map(x => [x, x]), s.p.num || '1', locked)}</label>`;
+        if (k === 'sep') f += `<label>Separación entre tomas ${sel('pp_sep', [['40', '40 (juntas)'], ['80', '80'], ['120', '120'], ['160', '160'], ['200', '200 (muy separadas)']], s.p.sep || '80', locked)}</label>`;
         if (k === 'side') f += `<label>Bobina ${sel('pp_side', [['14', 'Y14 (lado 14 / a)'], ['12', 'Y12 (lado 12 / b)']], s.p.side || '14', locked)}</label>`;
       });
       if (dev) dev.props.forEach(k => {
@@ -244,6 +245,7 @@
       if (tag) { tag.addEventListener('focus', snapDoc); tag.addEventListener('input', () => { s.tag = tag.value.toUpperCase().replace(/[^A-Z0-9_-]/g, ''); changed(); }); tag.addEventListener('change', renderProps); }
       el.querySelectorAll('select[id^=pp_],input[id^=pp_]').forEach(inp => inp.addEventListener('change', () => {
         snapDoc(); const k = inp.id.slice(3); const v = inp.type === 'number' ? Math.max(0.1, +inp.value || 1) : inp.type === 'range' ? String(Math.round(+inp.value)) : inp.value;
+        if (k === 'sep' || k === 'tomas') S.doc.symbols.filter(o => o.tag === s.tag).forEach(o => { if (o.p) delete o.p.xs; });
         if ((def.sprops || []).includes(k)) s.p[k] = v;
         else S.doc.symbols.filter(o => o.tag === s.tag).forEach(o => { o.p = o.p || {}; o.p[k] = v; });
         changed(); renderProps();

@@ -3435,5 +3435,61 @@ window.SENH=window.SENH||{};SENH.i18nLoad({
 "Cascada {0}": {
 "eu": "Kaskada {0}",
 "en": "Cascade {0}"
+},
+"Línea de presión con tomas": {
+"eu": "Harguneak dituen presio-lerroa",
+"en": "Pressure line with taps"
+},
+"Número de tomas": {
+"eu": "Hargune kopurua",
+"en": "Number of taps"
+},
+"4 tomas": {
+"eu": "4 hargune",
+"en": "4 taps"
+},
+"6 tomas": {
+"eu": "6 hargune",
+"en": "6 taps"
+},
+"8 tomas": {
+"eu": "8 hargune",
+"en": "8 taps"
+},
+"10 tomas": {
+"eu": "10 hargune",
+"en": "10 taps"
+},
+"12 tomas": {
+"eu": "12 hargune",
+"en": "12 taps"
+},
+"Separación entre tomas": {
+"eu": "Harguneen arteko tartea",
+"en": "Spacing between taps"
+},
+"40 (juntas)": {
+"eu": "40 (elkarren ondoan)",
+"en": "40 (close)"
+},
+"200 (muy separadas)": {
+"eu": "200 (oso bananduta)",
+"en": "200 (far apart)"
+},
+"Manómetro": {
+"eu": "Manometroa",
+"en": "Pressure gauge"
+},
+"Manómetro hidráulico": {
+"eu": "Manometro hidraulikoa",
+"en": "Hydraulic pressure gauge"
+},
+"Solución cascada": {
+"eu": "Kaskada-soluzioa",
+"en": "Cascade solution"
+},
+"Solo profesor: genera la solución de una cascada a partir de la secuencia": {
+"eu": "Irakaslea soilik: kaskada baten soluzioa sortzen du sekuentziatik",
+"en": "Teacher only: generates the solution of a cascade from the sequence"
 }
 });

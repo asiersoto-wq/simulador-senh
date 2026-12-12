@@ -322,7 +322,7 @@
 <li><b>Primer movimiento de cada grupo</b>: se pilota directamente desde su línea.</li>
 <li><b>Resto de movimientos</b>: los da el final de carrera del movimiento anterior, alimentado desde la línea del grupo.</li>
 <li><b>Cambio de grupo</b>: el final de carrera del último movimiento del grupo pilota las memorias para pasar a la línea siguiente. El del último grupo pasa por el pulsador de marcha y activa L1.</li></ol>
-<p>Nombres: a0 = cilindro A dentro, a1 = A fuera. En el esquema, botón <b>Cascada</b>: escribe la secuencia y el asistente saca los grupos, la tabla de fases y dibuja el circuito paso a paso.</p>`,
+<p>Nombres: a0 = cilindro A dentro, a1 = A fuera. Para montarlo, cada línea (P, L1, L2...) es una <b>Línea de presión con tomas</b>: a sus tomas se conectan las válvulas y los finales de carrera de ese grupo. Pon un <b>manómetro</b> en cada línea para ver cuál tiene aire en cada momento. El método <b>paso a paso</b> se monta igual, con una línea por paso.</p>`,
         eu: `<p>Balbula biegonkorrekin, ibilbide-amaiera batek seinalea ematen jarraitzen badu kontrako agindua iristen denean, balbulak bi pilotajeak batera ditu eta blokeatu egiten da. <b>Kaskada metodoak</b> hori saihesten du: sekuentzia <b>taldetan</b> zatitzen du eta lanean ari den taldearen <b>lerroari</b> bakarrik ematen dio airea.</p>
 <ol><li><b>Idatzi sekuentzia</b>, adibidez A+ B+ B- A-.</li>
 <li><b>Egin taldeak</b>: hasi talde berri bat zilindro bat errepikatuko litzatekeenean. A+ B+ / B- A- → 2 talde.</li>
@@ -330,7 +330,7 @@
 <li><b>Talde bakoitzeko lehen mugimendua</b>: bere lerrotik zuzenean pilotatzen da.</li>
 <li><b>Gainerako mugimenduak</b>: aurreko mugimenduaren ibilbide-amaierak ematen ditu, taldearen lerrotik elikatuta.</li>
 <li><b>Talde-aldaketa</b>: taldeko azken mugimenduaren ibilbide-amaierak memoriak pilotatzen ditu hurrengo lerrora pasatzeko. Azken taldekoa martxa-pultsadoretik pasatzen da eta L1 aktibatzen du.</li></ol>
-<p>Izenak: a0 = A zilindroa barruan, a1 = A kanpoan. Eskeman, <b>Kaskada</b> botoia: idatzi sekuentzia eta laguntzaileak taldeak eta fase-taula ateratzen ditu eta zirkuitua urratsez urrats marrazten du.</p>`,
+<p>Izenak: a0 = A zilindroa barruan, a1 = A kanpoan. Muntatzeko, lerro bakoitza (P, L1, L2...) <b>Harguneak dituen presio-lerro</b> bat da: bere hargunetara talde horretako balbulak eta ibilbide-amaierak konektatzen dira. Jarri <b>manometro</b> bat lerro bakoitzean une bakoitzean zeinek duen airea ikusteko. <b>Urratsez urratseko</b> metodoa berdin muntatzen da, urrats bakoitzeko lerro batekin.</p>`,
         en: `<p>With bistable valves, if a limit valve is still signalling when the opposite command arrives, the valve gets both pilot signals at once and locks. The <b>cascade method</b> avoids this: it splits the sequence into <b>groups</b> and only supplies air to the <b>line</b> of the group that is working.</p>
 <ol><li><b>Write the sequence</b>, e.g. A+ B+ B- A-.</li>
 <li><b>Make the groups</b>: start a new group when a cylinder would repeat. A+ B+ / B- A- → 2 groups.</li>
@@ -338,7 +338,7 @@
 <li><b>First movement of each group</b>: piloted directly from its line.</li>
 <li><b>Other movements</b>: given by the limit valve of the previous movement, supplied from the group line.</li>
 <li><b>Group change</b>: the limit valve of the last movement in the group pilots the memories to switch to the next line. The one in the last group goes through the start button and activates L1.</li></ol>
-<p>Names: a0 = cylinder A retracted, a1 = A extended. In the diagram, <b>Cascade</b> button: type the sequence and the assistant works out the groups and phase table and draws the circuit step by step.</p>`
+<p>Names: a0 = cylinder A retracted, a1 = A extended. To build it, each line (P, L1, L2...) is a <b>Pressure line with taps</b>: the valves and limit valves of that group connect to its taps. Put a <b>pressure gauge</b> on each line to see which one has air at any time. The <b>step-by-step</b> method is built the same way, with one line per step.</p>`
       },
       q: [
         { q: { es: '¿Cuántos grupos y válvulas de memoria tiene A+ B+ B- A-?', eu: 'Zenbat talde eta memoria-balbula ditu A+ B+ B- A- sekuentziak?', en: 'How many groups and memory valves does A+ B+ B- A- have?' }, a: { es: '2 grupos (A+ B+ / B- A-), 2 líneas y 1 válvula de memoria.', eu: '2 talde (A+ B+ / B- A-), 2 lerro eta memoria-balbula 1.', en: '2 groups (A+ B+ / B- A-), 2 lines and 1 memory valve.' } },

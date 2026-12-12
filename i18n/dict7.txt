@@ -1,0 +1,14 @@
+Línea de presión con tomas ||| Harguneak dituen presio-lerroa ||| Pressure line with taps
+Número de tomas ||| Hargune kopurua ||| Number of taps
+4 tomas ||| 4 hargune ||| 4 taps
+6 tomas ||| 6 hargune ||| 6 taps
+8 tomas ||| 8 hargune ||| 8 taps
+10 tomas ||| 10 hargune ||| 10 taps
+12 tomas ||| 12 hargune ||| 12 taps
+Separación entre tomas ||| Harguneen arteko tartea ||| Spacing between taps
+40 (juntas) ||| 40 (elkarren ondoan) ||| 40 (close)
+200 (muy separadas) ||| 200 (oso bananduta) ||| 200 (far apart)
+Manómetro ||| Manometroa ||| Pressure gauge
+Manómetro hidráulico ||| Manometro hidraulikoa ||| Hydraulic pressure gauge
+Solución cascada ||| Kaskada-soluzioa ||| Cascade solution
+Solo profesor: genera la solución de una cascada a partir de la secuencia ||| Irakaslea soilik: kaskada baten soluzioa sortzen du sekuentziatik ||| Teacher only: generates the solution of a cascade from the sequence
