@@ -384,6 +384,113 @@
     cse: (g, tag) => cylinder(g, tag, false, 'p'),
     cda: (g, tag) => cylinder(g, tag, true, 'p'),
     hcd: (g, tag) => cylinder(g, tag, true, 'h'),
+    // ----- producción y tratamiento del aire -----
+    comp: (g, tag) => compressor(g, tag, false),
+    compv: (g, tag) => compressor(g, tag, true),
+    frl(g, tag) {
+      g.add(box(3.2, 3.4, 2.6, MAT.alu, 0, 1.2, 1.3));
+      g.add(cyl(1.0, 2.6, new T.MeshStandardMaterial({ color: '#cfe3f2', transparent: true, opacity: 0.55 }), 0, -1.8, 1.3));
+      g.add(cyl(0.7, 1.0, MAT.dark, 0, 3.4, 1.3));
+      const rim = cyl(0.95, 0.4, MAT.dark, 1.9, 1.6, 1.6, 'z'); g.add(rim);
+      { const fc = new T.Mesh(new T.CircleGeometry(0.8, 24), MAT.white); fc.position.set(1.9, 1.6, 1.81); g.add(fc); }
+      const nd = new T.Group(); nd.position.set(1.9, 1.6, 1.85); nd.add(box(0.06, 0.7, 0.03, mat('#d22d2d'), 0, 0.3, 0)); g.add(nd);
+      nd.rotation.z = 135 * Math.PI / 180; g.userData.needle = nd; g.userData.gaugeFull = 10;
+      screw(g, '2', -0.8, 2.2, 2.6, false, 'p'); screw(g, '1', -0.8, 0.2, 2.6, true, 'p');
+      g.add(label(tag + ' FRL', 2.2, 0.55, 0, -3.6, 0.1, { size: 60 }));
+      return { w: 4.4, h: 8 };
+    },
+    fr: (g, tag) => airUnit(g, tag, 'FR', '#3b6ea8', true),
+    dep_v(g, tag) {
+      g.add(cyl(1.6, 6, mat('#5b7fa3', { metalness: 0.3 }), 0, 0, 1.8)); { const e = new T.Mesh(new T.SphereGeometry(1.6, 20, 12), mat('#5b7fa3', { metalness: 0.3 })); e.position.set(0, 3, 1.8); g.add(e); }
+      { const e = new T.Mesh(new T.SphereGeometry(1.6, 20, 12), mat('#5b7fa3', { metalness: 0.3 })); e.position.set(0, -3, 1.8); g.add(e); }
+      screw(g, '2', 0, 2.2, 3.4, false, 'p'); screw(g, '1', 0, -2.2, 3.4, true, 'p');
+      g.add(label(tag, 1.6, 0.6, 0, 0, 3.42, { size: 70, fg: '#fff', bg: '#5b7fa3' }));
+      return { w: 3.6, h: 9.4 };
+    },
+    dep_h(g, tag) {
+      const m = mat('#5b7fa3', { metalness: 0.3 });
+      g.add(cyl(1.6, 6, m, 0, 0, 1.8, 'x')); [-3, 3].forEach(x => { const e = new T.Mesh(new T.SphereGeometry(1.6, 20, 12), m); e.position.set(x, 0, 1.8); g.add(e); });
+      screw(g, '2', 1.2, 0.6, 3.4, false, 'p'); screw(g, '1', -1.2, 0.6, 3.4, false, 'p');
+      g.add(label(tag, 1.6, 0.6, 0, -0.6, 3.42, { size: 70, fg: '#fff', bg: '#5b7fa3' }));
+      return { w: 9.6, h: 3.6 };
+    },
+    filtro: (g, tag) => airUnit(g, tag, 'F', '#8f959a', true),
+    filtro_pm: (g, tag) => airUnit(g, tag, 'F', '#8f959a', true, 'm'),
+    filtro_pa: (g, tag) => airUnit(g, tag, 'F', '#8f959a', true, 'a'),
+    sep_m: (g, tag) => airUnit(g, tag, 'H₂O', '#6c8ead', true, 'm'),
+    sep_a: (g, tag) => airUnit(g, tag, 'H₂O', '#6c8ead', true, 'a'),
+    lubric: (g, tag) => airUnit(g, tag, 'L', '#c7a84a', true),
+    enfri(g, tag) {
+      g.add(box(4, 4, 2.2, MAT.alu, 0, 0, 1.1));
+      for (let i = 0; i < 9; i++) g.add(box(0.12, 3.6, 0.3, MAT.dark, -1.7 + i * 0.42, 0, 2.35));
+      screw(g, '2', 0, 2.6, 1.6, false, 'p'); screw(g, '1', 0, -2.6, 1.6, true, 'p');
+      g.add(box(1.2, 1.4, 1.6, MAT.alu, 0, 2.6, 0.8)); g.add(box(1.2, 1.4, 1.6, MAT.alu, 0, -2.6, 0.8));
+      g.add(label(tag, 1.6, 0.5, -2.8, 0, 0.1, { size: 60 }));
+      return { w: 6.4, h: 7.2 };
+    },
+    secador: (g, tag) => airUnit(g, tag, 'SEC', '#4c6f8f', false),
+    // ----- actuadores -----
+    cse_r: (g, tag) => cylinder(g, tag, 'r', 'p'),
+    cguia(g, tag) {
+      const r = cylinder(g, tag, true, 'p'), rod = g.userData.rod;
+      g.add(box(3.2, 4.4, 1.4, MAT.alu, -2 + 5.6, 0, 0.9));
+      [-1.6, 1.6].forEach(y => rod.add(cyl(0.3, 9, MAT.chrome, -3.5, y, -0.4, 'x')));
+      rod.add(box(0.7, 4.4, 3.2, MAT.dark, 1.2, 0, -0.2));
+      return r;
+    },
+    csv(g, tag) {
+      g.add(cyl(1.0, 18, MAT.alu, 0, 0, 1.3, 'x'));
+      g.add(box(1.2, 2.6, 2.6, MAT.dark, -9.4, 0, 1.3)); g.add(box(1.2, 2.6, 2.6, MAT.dark, 9.4, 0, 1.3));
+      const car = new T.Group(); car.position.set(-4, 0, 1.3); g.add(car);
+      car.add(box(3.4, 2.8, 3, mat('#3b6ea8'), 0, 0, 0.2)); car.add(box(3.6, 3.2, 0.3, MAT.alu, 0, 0, 1.85));
+      g.userData.rod = car;
+      screw(g, 'A', -9.4, 0, 2.6, false, 'p'); screw(g, 'B', 9.4, 0, 2.6, false, 'p');
+      g.add(label(tag, 2, 0.8, 0, -2.2, 0.05, { size: 70 }));
+      return { w: 20.4, h: 4.4 };
+    },
+    cmp(g, tag) {
+      const R = 1.3, body = MAT.alu;
+      g.add(cyl(R, 7, body, -10.5, 0, R + 0.3, 'x')); g.add(cyl(R, 9, body, -1, 0, R + 0.3, 'x'));
+      [-14.5, -6.5, 4.0].forEach(x => g.add(box(1.0, R * 2 + 0.4, R * 2 + 0.4, MAT.dark, x, 0, R + 0.3)));
+      const rod = new T.Group(); rod.position.set(4.0, 0, R + 0.3); g.add(rod);
+      rod.add(cyl(0.4, 9, MAT.chrome, -3.5, 0, 0, 'x')); rod.add(cyl(0.7, 0.8, MAT.dark, 1.2, 0, 0, 'x'));
+      g.userData.rod = rod;
+      screw(g, 'A2', -13.2, 0, R * 2 + 0.6, false, 'p'); screw(g, 'B2', -7.8, 0, R * 2 + 0.6, false, 'p');
+      screw(g, 'A1', -5.0, 0, R * 2 + 0.6, false, 'p'); screw(g, 'B1', 2.6, 0, R * 2 + 0.6, false, 'p');
+      g.add(label(tag, 2, 0.8, -4, -R - 0.9, 0.05, { size: 70 }));
+      return { w: 24, h: 4.4 };
+    },
+    semig(g, tag) {
+      g.add(box(5, 3.4, 2.4, mat('#5d6b76'), 0, 0, 1.2));
+      const rot = new T.Group(); rot.position.set(0, 0, 2.4); g.add(rot);
+      rot.add(cyl(0.9, 0.6, MAT.dark, 0, 0, 0.3, 'z')); rot.add(box(3.4, 0.6, 0.3, MAT.orange, 1.6, 0, 0.7));
+      g.userData.rot = rot;
+      screw(g, 'A', -1.8, -1.0, 2.4, true, 'p'); screw(g, 'B', 1.8, -1.0, 2.4, true, 'p');
+      g.add(label(tag, 1.6, 0.55, 0, 2.2, 0.05, { size: 70 }));
+      return { w: 8, h: 5.4 };
+    },
+    motp(g, tag) {
+      g.add(cyl(1.6, 4, mat('#3b6ea8'), -1, 0, 1.8, 'x')); g.add(box(1.2, 3.4, 3.4, MAT.dark, -3.4, 0, 1.8));
+      const sp = new T.Group(); sp.position.set(1.0, 0, 1.8); g.add(sp);
+      sp.add(cyl(0.3, 2.4, MAT.chrome, 1.2, 0, 0, 'x')); sp.add(box(0.3, 1.4, 0.3, MAT.orange, 2.2, 0, 0)); g.userData.spin = sp;
+      screw(g, '1', -2, 0, 3.4, false, 'p'); screw(g, '2', 0, 0, 3.4, false, 'p');
+      g.add(label(tag, 1.6, 0.55, -1, -2.2, 0.05, { size: 70 }));
+      return { w: 9, h: 4.4 };
+    },
+    tobera(g, tag) {
+      g.add(box(2.4, 4, 1.8, MAT.alu, 0, 0, 0.9));
+      g.add(cyl(0.6, 2.2, MAT.dark, 2.2, -0.6, 0.9, 'x'));
+      screw(g, 'V', 0, 1.1, 1.8, false, 'p'); screw(g, '1', 0, -1.1, 1.8, true, 'p');
+      g.add(label(tag, 1.4, 0.5, 0, 2.4, 0.05, { size: 60 }));
+      return { w: 5.4, h: 5 };
+    },
+    ventosa(g, tag) {
+      g.add(box(1.6, 1.6, 1.4, MAT.brass, 0, 1.4, 0.7)); screw(g, '1', 0, 1.4, 1.4, false, 'p');
+      const cup = new T.Mesh(new T.CylinderGeometry(0.5, 1.5, 1.0, 24), mat('#2f3337', { roughness: 0.9 })); cup.position.set(0, -0.6, 0.8); g.add(cup);
+      const pc = box(4, 0.5, 3, mat('#d9a441'), 0, -1.4, 1.5); pc.visible = false; g.add(pc); g.userData.hold = pc;
+      g.add(label(tag, 1.4, 0.5, 0, 2.8, 0.05, { size: 60 }));
+      return { w: 4.2, h: 5.4 };
+    },
     src_h(g, tag) {
       g.add(box(10, 6, 5, mat('#4c5a66'), 0, -1.5, 2.5));
       g.add(cyl(1.6, 4, mat('#3f6e8f'), -1.5, 3, 2.5, 'x'));
@@ -502,6 +609,27 @@
     g.add(label(tag, 1.6, 0.55, -0.9, -0.35, 1.61, { size: 76, fg: '#f1f3f5' }));
     return { w: 4.2, h: 6.4 };
   }
+  // unidades de tratamiento del aire: cuerpo con vaso, purga (m: manual, a: automática) y tomas 1 (abajo) y 2 (arriba)
+  function airUnit(g, tag, txt, col, bowl, drain) {
+    g.add(box(2.6, 2.6, 2.4, mat(col), 0, 1.0, 1.2));
+    if (bowl) g.add(cyl(0.9, 2.4, new T.MeshStandardMaterial({ color: '#cfe3f2', transparent: true, opacity: 0.55 }), 0, -1.5, 1.2));
+    else g.add(cyl(0.9, 2.4, mat(col), 0, -1.5, 1.2));
+    if (drain === 'm') g.add(box(0.5, 0.7, 0.5, MAT.brass, 0, -3.0, 1.2));
+    if (drain === 'a') g.add(cyl(0.5, 0.8, MAT.dark, 0, -3.0, 1.2));
+    screw(g, '2', -0.6, 1.7, 2.4, false, 'p'); screw(g, '1', -0.6, 0.3, 2.4, true, 'p');
+    g.add(label(txt, 1.0, 0.5, 0.75, 1.0, 2.41, { size: 60, fg: '#fff', bg: col }));
+    g.add(label(tag, 1.6, 0.5, 0, 2.6, 0.05, { size: 60 }));
+    return { w: 3.4, h: 7 };
+  }
+  function compressor(g, tag, adj) {
+    g.add(box(8, 5, 0.6, MAT.alu, 0, 0, 0.3));
+    g.add(cyl(1.6, 6, mat('#c0392b', { metalness: 0.3 }), 0, -0.8, 2.2, 'x'));
+    g.add(box(2.4, 2.2, 2.2, MAT.dark, -1.8, 1.4, 4.0)); g.add(cyl(0.9, 1.6, mat('#5d6b76'), 1.4, 1.4, 4.0, 'x'));
+    if (adj) { const k = cyl(0.45, 0.5, mat('#f2c200'), 3.2, 1.6, 1.2, 'z'); g.add(k); }
+    screw(g, '1', 3.2, -1.8, 0.6, true, 'p');
+    g.add(label(tag + (adj ? ' ⇗' : ''), 2.2, 0.7, -2.4, -2.0, 0.61, { size: 70 }));
+    return { w: 8, h: 5 };
+  }
   function cylinder(g, tag, double, dom) {
     const R = dom === 'h' ? 1.7 : 1.3, L = 14, body = dom === 'h' ? MAT.hred : MAT.alu;
     g.add(cyl(R, L, body, -2, 0, R + 0.3, 'x'));
@@ -509,7 +637,7 @@
     const rod = new T.Group(); rod.position.set(-2 + L / 2, 0, R + 0.3); g.add(rod);
     rod.add(cyl(dom === 'h' ? 0.55 : 0.4, 9, MAT.chrome, -3.5 + 0.0, 0, 0, 'x')); rod.add(cyl(0.7, 0.8, MAT.dark, 1.2, 0, 0, 'x'));
     g.userData.rod = rod;
-    screw(g, 'A', -2 - L / 2 + 1.6, 0, R * 2 + 0.6, false, dom);
+    if (double !== 'r') screw(g, 'A', -2 - L / 2 + 1.6, 0, R * 2 + 0.6, false, dom);
     if (double) screw(g, 'B', -2 + L / 2 - 1.6, 0, R * 2 + 0.6, false, dom);
     g.add(label(tag, 2, 0.8, -2, -R - 0.9, 0.05, { size: 70 }));
     return { w: 20, h: 4.4 };
@@ -881,6 +1009,7 @@
   function pieces() {
     const { devs } = S.devicesFromDoc(); const out = [];
     Object.entries(devs).forEach(([tag, d]) => {
+      if (S.DEV[d.type].noAsm) return;
       let build = d.type;
       if (d.type === 'kt') build = (S.asm.variant || {})[tag] === 'front' ? 'kt_front' : 'kt_din';
       out.push({ key: tag, tag, type: d.type, build, p: d.p });
@@ -1098,6 +1227,8 @@
       if (u.led14) u.led14.material.emissiveIntensity = st.y14 ? 1.5 : 0;
       if (u.led12) u.led12.material.emissiveIntensity = st.y12 ? 1.5 : 0;
       if (u.lens) u.lens.material.emissiveIntensity = m3.sim && m3.sim.lit[u.tag] ? 1.6 : 0.05;
+      if (u.rot) u.rot.rotation.z = (st.x || 0) * Math.PI;
+      if (u.hold) u.hold.visible = m3.mode === 'test' && !!st.hold;
       if (u.rod) u.rod.position.x = (u.rod.userData.x0 = u.rod.userData.x0 != null ? u.rod.userData.x0 : u.rod.position.x) + 8 * (st.x || 0);
     });
     const fb = document.getElementById('simInfo');

@@ -99,6 +99,11 @@
     ['sens', 'Fuente de sensores L+ M sin tensión', 'La CPU funciona, pero entre L+ y M de la fuente de sensores hay 0 V.', { noSrc: ['L+S', 'MS'], drop: ['L+-L+S'] }]
   ];
   CAT.q3m = CAT.q3;
+  // neumática: unidades de tratamiento obstruidas y actuadores con fugas o agarrotados
+  ['frl', 'fr', 'filtro', 'filtro_pm', 'filtro_pa', 'sep_m', 'sep_a', 'secador'].forEach(t => CAT[t] = [
+    ['obst', 'Cartucho colmatado', 'No sale aire por 2 aunque llega presión a 1: el filtro está tapado.', { drop: ['1-2'] }]]);
+  CAT.lubric = [['obst', 'Lubricador obstruido', 'No sale aire por 2 aunque llega presión a 1.', { drop: ['1-2'] }]];
+  CAT.tobera = [['noV', 'Tobera obstruida', 'Llega aire a 1 pero la tobera no hace vacío: la ventosa no sujeta la pieza.', { noSrc: ['V'] }]];
   ['sfe', 'sin', 'sca'].forEach(t => CAT[t] = [
     ['nodet', 'No detecta', 'Tiene 24 V en BN-BU pero la salida BK nunca da tensión.', { drop: ['BN-BK'] }],
     ['always', 'Siempre detecta', 'La salida BK da 24 V aunque no haya nada delante.', { add: [['BN', 'BK']] }]

@@ -3491,5 +3491,181 @@ window.SENH=window.SENH||{};SENH.i18nLoad({
 "Solo profesor: genera la solución de una cascada a partir de la secuencia": {
 "eu": "Irakaslea soilik: kaskada baten soluzioa sortzen du sekuentziatik",
 "en": "Teacher only: generates the solution of a cascade from the sequence"
+},
+"Compresor ajustable": {
+"eu": "Konpresore erregulagarria",
+"en": "Adjustable compressor"
+},
+"Unidad de mant. simplificada": {
+"eu": "Mantentze-unitate sinplifikatua",
+"en": "Simplified service unit"
+},
+"Simple efecto (muelle de avance)": {
+"eu": "Efektu bakuna (aurrera-malgukia)",
+"en": "Single-acting (spring extends)"
+},
+"Aire comprimido": {
+"eu": "Aire konprimitua",
+"en": "Compressed air"
+},
+"Actuadores neumáticos": {
+"eu": "Eragingailu pneumatikoak",
+"en": "Pneumatic actuators"
+},
+"Cilindro que acompaña": {
+"eu": "Lagundutako zilindroa",
+"en": "Associated cylinder"
+},
+"Actuador semigiratorio": {
+"eu": "Eragingailu erdibiragarria",
+"en": "Semi-rotary actuator"
+},
+"Cilindro con guía": {
+"eu": "Gidadun zilindroa",
+"en": "Guided cylinder"
+},
+"Cilindro de simple efecto (vástago fuera en reposo)": {
+"eu": "Efektu bakuneko zilindroa (zurtoina kanpoan atsedenean)",
+"en": "Single-acting cylinder (rod extended at rest)"
+},
+"Cilindro multiposición": {
+"eu": "Posizio anitzeko zilindroa",
+"en": "Multi-position cylinder"
+},
+"Cilindro simple efecto (muelle de avance)": {
+"eu": "Efektu bakuneko zilindroa (aurrera-malgukia)",
+"en": "Single-acting cylinder (spring extends)"
+},
+"Cilindro sin vástago": {
+"eu": "Zurtoinik gabeko zilindroa",
+"en": "Rodless cylinder"
+},
+"Compresor de caudal ajustable": {
+"eu": "Emari erregulagarriko konpresorea",
+"en": "Variable-flow compressor"
+},
+"Depósito de aire horizontal": {
+"eu": "Aire-depositu horizontala",
+"en": "Horizontal air receiver"
+},
+"Depósito de aire vertical": {
+"eu": "Aire-depositu bertikala",
+"en": "Vertical air receiver"
+},
+"Depósito horizontal": {
+"eu": "Depositu horizontala",
+"en": "Horizontal receiver"
+},
+"Depósito vertical": {
+"eu": "Depositu bertikala",
+"en": "Vertical receiver"
+},
+"Enfriador": {
+"eu": "Hozgailua",
+"en": "Cooler"
+},
+"Enfriador (refrigerador de aire)": {
+"eu": "Hozgailua (aire-hozgailua)",
+"en": "Cooler (aftercooler)"
+},
+"Filtro": {
+"eu": "Iragazkia",
+"en": "Filter"
+},
+"Filtro con purga automática": {
+"eu": "Purga automatikodun iragazkia",
+"en": "Filter with automatic drain"
+},
+"Filtro con purga manual": {
+"eu": "Eskuzko purgadun iragazkia",
+"en": "Filter with manual drain"
+},
+"Lubricador": {
+"eu": "Lubrifikatzailea",
+"en": "Lubricator"
+},
+"Motor neumático": {
+"eu": "Motor pneumatikoa",
+"en": "Pneumatic motor"
+},
+"Regla de distancia": {
+"eu": "Distantzia-erregela",
+"en": "Distance ruler"
+},
+"Secador": {
+"eu": "Lehorgailua",
+"en": "Dryer"
+},
+"Secador de aire": {
+"eu": "Aire-lehorgailua",
+"en": "Air dryer"
+},
+"Separador de agua automático": {
+"eu": "Ur-bereizgailu automatikoa",
+"en": "Automatic water separator"
+},
+"Separador de agua con purga automática": {
+"eu": "Purga automatikodun ur-bereizgailua",
+"en": "Water separator with automatic drain"
+},
+"Separador de agua con purga manual": {
+"eu": "Eskuzko purgadun ur-bereizgailua",
+"en": "Water separator with manual drain"
+},
+"Separador de agua manual": {
+"eu": "Eskuzko ur-bereizgailua",
+"en": "Manual water separator"
+},
+"Tobera de aspiración": {
+"eu": "Xurgatze-tobera",
+"en": "Vacuum ejector"
+},
+"Tobera de aspiración (vacío)": {
+"eu": "Xurgatze-tobera (hutsa)",
+"en": "Vacuum ejector (vacuum generator)"
+},
+"Unidad de mantenimiento": {
+"eu": "Mantentze-unitatea",
+"en": "Service unit"
+},
+"Unidad de mantenimiento (filtro, regulador y manómetro)": {
+"eu": "Mantentze-unitatea (iragazkia, erregulagailua eta manometroa)",
+"en": "Service unit (filter, regulator and gauge)"
+},
+"Unidad de mantenimiento (símbolo simplificado)": {
+"eu": "Mantentze-unitatea (ikur sinplifikatua)",
+"en": "Service unit (simplified symbol)"
+},
+"Unidad de mantenimiento simplificada": {
+"eu": "Mantentze-unitate sinplifikatua",
+"en": "Simplified service unit"
+},
+"Ventosa": {
+"eu": "Bentosa",
+"en": "Suction cup"
+},
+"Cartucho colmatado": {
+"eu": "Kartutxoa buxatuta",
+"en": "Clogged cartridge"
+},
+"No sale aire por 2 aunque llega presión a 1: el filtro está tapado.": {
+"eu": "2tik ez da airerik ateratzen 1era presioa iritsi arren: iragazkia buxatuta dago.",
+"en": "No air comes out of 2 although pressure reaches 1: the filter is clogged."
+},
+"Lubricador obstruido": {
+"eu": "Lubrifikatzailea buxatuta",
+"en": "Lubricator blocked"
+},
+"No sale aire por 2 aunque llega presión a 1.": {
+"eu": "2tik ez da airerik ateratzen 1era presioa iritsi arren.",
+"en": "No air comes out of 2 although pressure reaches 1."
+},
+"Tobera obstruida": {
+"eu": "Tobera buxatuta",
+"en": "Ejector blocked"
+},
+"Llega aire a 1 pero la tobera no hace vacío: la ventosa no sujeta la pieza.": {
+"eu": "Airea 1era iristen da, baina toberak ez du hutsik egiten: bentosak ez du pieza eusten.",
+"en": "Air reaches 1 but the ejector makes no vacuum: the suction cup does not hold the part."
 }
 });

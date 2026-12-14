@@ -1,0 +1,44 @@
+Compresor ajustable ||| Konpresore erregulagarria ||| Adjustable compressor
+Unidad de mant. simplificada ||| Mantentze-unitate sinplifikatua ||| Simplified service unit
+Simple efecto (muelle de avance) ||| Efektu bakuna (aurrera-malgukia) ||| Single-acting (spring extends)
+Aire comprimido ||| Aire konprimitua ||| Compressed air
+Actuadores neumáticos ||| Eragingailu pneumatikoak ||| Pneumatic actuators
+Cilindro que acompaña ||| Lagundutako zilindroa ||| Associated cylinder
+Actuador semigiratorio ||| Eragingailu erdibiragarria ||| Semi-rotary actuator
+Cilindro con guía ||| Gidadun zilindroa ||| Guided cylinder
+Cilindro de simple efecto (vástago fuera en reposo) ||| Efektu bakuneko zilindroa (zurtoina kanpoan atsedenean) ||| Single-acting cylinder (rod extended at rest)
+Cilindro multiposición ||| Posizio anitzeko zilindroa ||| Multi-position cylinder
+Cilindro simple efecto (muelle de avance) ||| Efektu bakuneko zilindroa (aurrera-malgukia) ||| Single-acting cylinder (spring extends)
+Cilindro sin vástago ||| Zurtoinik gabeko zilindroa ||| Rodless cylinder
+Compresor de caudal ajustable ||| Emari erregulagarriko konpresorea ||| Variable-flow compressor
+Depósito de aire horizontal ||| Aire-depositu horizontala ||| Horizontal air receiver
+Depósito de aire vertical ||| Aire-depositu bertikala ||| Vertical air receiver
+Depósito horizontal ||| Depositu horizontala ||| Horizontal receiver
+Depósito vertical ||| Depositu bertikala ||| Vertical receiver
+Enfriador ||| Hozgailua ||| Cooler
+Enfriador (refrigerador de aire) ||| Hozgailua (aire-hozgailua) ||| Cooler (aftercooler)
+Filtro ||| Iragazkia ||| Filter
+Filtro con purga automática ||| Purga automatikodun iragazkia ||| Filter with automatic drain
+Filtro con purga manual ||| Eskuzko purgadun iragazkia ||| Filter with manual drain
+Lubricador ||| Lubrifikatzailea ||| Lubricator
+Motor neumático ||| Motor pneumatikoa ||| Pneumatic motor
+Regla de distancia ||| Distantzia-erregela ||| Distance ruler
+Secador ||| Lehorgailua ||| Dryer
+Secador de aire ||| Aire-lehorgailua ||| Air dryer
+Separador de agua automático ||| Ur-bereizgailu automatikoa ||| Automatic water separator
+Separador de agua con purga automática ||| Purga automatikodun ur-bereizgailua ||| Water separator with automatic drain
+Separador de agua con purga manual ||| Eskuzko purgadun ur-bereizgailua ||| Water separator with manual drain
+Separador de agua manual ||| Eskuzko ur-bereizgailua ||| Manual water separator
+Tobera de aspiración ||| Xurgatze-tobera ||| Vacuum ejector
+Tobera de aspiración (vacío) ||| Xurgatze-tobera (hutsa) ||| Vacuum ejector (vacuum generator)
+Unidad de mantenimiento ||| Mantentze-unitatea ||| Service unit
+Unidad de mantenimiento (filtro, regulador y manómetro) ||| Mantentze-unitatea (iragazkia, erregulagailua eta manometroa) ||| Service unit (filter, regulator and gauge)
+Unidad de mantenimiento (símbolo simplificado) ||| Mantentze-unitatea (ikur sinplifikatua) ||| Service unit (simplified symbol)
+Unidad de mantenimiento simplificada ||| Mantentze-unitate sinplifikatua ||| Simplified service unit
+Ventosa ||| Bentosa ||| Suction cup
+Cartucho colmatado ||| Kartutxoa buxatuta ||| Clogged cartridge
+No sale aire por 2 aunque llega presión a 1: el filtro está tapado. ||| 2tik ez da airerik ateratzen 1era presioa iritsi arren: iragazkia buxatuta dago. ||| No air comes out of 2 although pressure reaches 1: the filter is clogged.
+Lubricador obstruido ||| Lubrifikatzailea buxatuta ||| Lubricator blocked
+No sale aire por 2 aunque llega presión a 1. ||| 2tik ez da airerik ateratzen 1era presioa iritsi arren. ||| No air comes out of 2 although pressure reaches 1.
+Tobera obstruida ||| Tobera buxatuta ||| Ejector blocked
+Llega aire a 1 pero la tobera no hace vacío: la ventosa no sujeta la pieza. ||| Airea 1era iristen da, baina toberak ez du hutsik egiten: bentosak ez du pieza eusten. ||| Air reaches 1 but the ejector makes no vacuum: the suction cup does not hold the part.

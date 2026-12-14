@@ -143,3 +143,9 @@ En el montaje 3D, el botón «Polímetro» abre un polímetro que hay que config
 - **Manómetros**: hay uno neumático (6 bar con aire) y otro hidráulico (60 bar). En el esquema la aguja y el valor cambian al simular; en 3D la aguja de la esfera gira en modo Probar. Sirven para ver qué línea tiene aire.
 - **Solución cascada** (solo con el modo profesor). El profesor escribe la secuencia y el asistente muestra los grupos y la tabla de fases, y dibuja la solución paso a paso. Al alumnado no le aparece.
 - Teoría: tema «Método cascada».
+
+## Neumática: aire comprimido y actuadores
+
+- Grupo de paleta **Aire comprimido**: fuente de aire, compresor fijo y ajustable, unidad de mantenimiento (FRL, con manómetro que marca 6 bar) y su símbolo simplificado, depósitos vertical y horizontal, filtro (sin purga, purga manual y automática), separadores de agua, lubricador, enfriador y secador. Todos dejan pasar el aire de 1 a 2.
+- Grupo **Actuadores neumáticos**: regla de distancia (solo esquema, marca los finales de carrera del cilindro elegido), simple efecto con muelle de retorno o de avance, doble efecto, sin vástago, con guía, multiposición (A1/B1 y A2/B2, 4 posiciones), motor neumático, actuador semigiratorio, tobera de aspiración (hace vacío en V) y ventosa (sujeta la pieza con vacío).
+- Todos tienen modelo 3D, simulación y, los de tratamiento, averías de filtro colmatado. Nuevo tema de teoría «Producción y tratamiento del aire. Actuadores».

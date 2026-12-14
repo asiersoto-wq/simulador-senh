@@ -19,6 +19,7 @@
     mando: { label: 'Mando' },
     ucfg: { label: 'Configuración [C]', options: [['C.01', 'C.01 · contactos equivalentes (2 NC / OSSD)'], ['C.02', 'C.02 · contactos antivalentes (NA + NC)'], ['C.03', 'C.03 · alfombra / borde sensible'], ['C.04', 'C.04 · mando bimanual']] },
     ureset: { label: 'Rearme [r]', options: [['r.01', 'r.01 · manual (X1, al soltar el pulsador)'], ['r.02', 'r.02 · automático']] },
+    cil: { label: 'Cilindro que acompaña', cylTag: true },
     tomas: { label: 'Número de tomas', options: [['4', '4 tomas'], ['6', '6 tomas'], ['8', '8 tomas'], ['10', '10 tomas'], ['12', '12 tomas']] },
     cpu: { label: 'Modelo de CPU', options: [['1214dc', 'CPU 1214C DC/DC/DC (6ES7214-1AG40-0XB0)'], ['1214ac', 'CPU 1214C AC/DC/Rly (6ES7214-1BG40-0XB0)'], ['1215dc', 'CPU 1215C DC/DC/DC (6ES7215-1AG40-0XB0)']] },
     udelay: { label: 'Retardo [d]', options: [['d.--', 'd.-- · sin retardo'], ['d.01', 'd.01 · retardo a la desconexión'], ['d.02', 'd.02 · retardo a la conexión'], ['d.03', 'd.03 · desvío de tiempo'], ['d.04', 'd.04 · reinicio de tiempo']] }
@@ -74,6 +75,7 @@
   S.usrFmtT = t => t >= 100 ? String(Math.round(t)) : t >= 10 ? (Math.round(t * 10) / 10).toFixed(1).replace(/\.0$/, '') : (Math.round(t * 10) / 10).toFixed(1);
   // texto de la pantalla en funcionamiento
   S.usrRunText = (st, p) => !st.pw ? '' : st.fault && st.fault !== 'dis' ? st.fault : st.timing ? S.usrFmtT(st.rem) : S.usrPresetOf(p);
+  const INLINE = name => ({ name, prefix: '0Z', dom: 'p', place: 'board', termsFor: () => ['1', '2'], conduct: () => [['1', '2']] });
   const sensor = (name, prefix) => ({ name, prefix, dom: 'e', place: 'free', sensor: true, termsFor: () => ['BN', 'BU', 'BK'], props: ['at'], action: () => 'toggle:det',
     conduct: s => s.pw && s.det ? [['BN', 'BK']] : [],
     update: (s, p, ctx, tag) => {
@@ -263,6 +265,39 @@
       update: (s, p, ctx, tag) => { const b = ctx.pr(tag + ':1') ? 60 : 0; if (b !== s.bar) { s.bar = b; return true; } return false; } },
     cse: { name: 'Cilindro de simple efecto', prefix: '1A', dom: 'p', place: 'board', termsFor: () => ['A'], cyl: 'single' },
     cda: { name: 'Cilindro de doble efecto', prefix: '1A', dom: 'p', place: 'board', termsFor: () => ['A', 'B'], cyl: 'double' },
+    // ----- neumática: producción y tratamiento del aire (pasan el aire de 1 a 2) -----
+    comp: { name: 'Compresor', prefix: '0Z', dom: 'p', place: 'board', termsFor: () => ['1'], src: () => (curWorld && curWorld.air === false ? {} : { 1: 'P' }) },
+    compv: { name: 'Compresor de caudal ajustable', prefix: '0Z', dom: 'p', place: 'board', termsFor: () => ['1'], src: () => (curWorld && curWorld.air === false ? {} : { 1: 'P' }) },
+    frl: Object.assign(INLINE('Unidad de mantenimiento (filtro, regulador y manómetro)'), {
+      update: (s, p, ctx, tag) => { const b = ctx.pr(tag + ':2') ? 6 : 0; if (b !== s.bar) { s.bar = b; return true; } return false; } }),
+    fr: INLINE('Unidad de mantenimiento (símbolo simplificado)'),
+    dep_v: INLINE('Depósito de aire vertical'),
+    dep_h: INLINE('Depósito de aire horizontal'),
+    filtro: INLINE('Filtro'),
+    filtro_pm: INLINE('Filtro con purga manual'),
+    filtro_pa: INLINE('Filtro con purga automática'),
+    sep_m: INLINE('Separador de agua con purga manual'),
+    sep_a: INLINE('Separador de agua con purga automática'),
+    lubric: INLINE('Lubricador'),
+    enfri: INLINE('Enfriador (refrigerador de aire)'),
+    secador: INLINE('Secador de aire'),
+    // ----- neumática: actuadores -----
+    // simple efecto con muelle de avance: el vástago está fuera en reposo y entra con aire por B
+    cse_r: { name: 'Cilindro de simple efecto (vástago fuera en reposo)', prefix: '1A', dom: 'p', place: 'board', termsFor: () => ['B'], cyl: 'single_r', init: { x: 1 } },
+    csv: { name: 'Cilindro sin vástago', prefix: '1A', dom: 'p', place: 'board', termsFor: () => ['A', 'B'], cyl: 'double' },
+    cguia: { name: 'Cilindro con guía', prefix: '1A', dom: 'p', place: 'board', termsFor: () => ['A', 'B'], cyl: 'double' },
+    // multiposición: dos cilindros unidos por la culata; carreras 1/3 y 2/3 → 4 posiciones
+    cmp: { name: 'Cilindro multiposición', prefix: '1A', dom: 'p', place: 'board', termsFor: () => ['A1', 'B1', 'A2', 'B2'], cyl: 'multi' },
+    semig: { name: 'Actuador semigiratorio', prefix: '1A', dom: 'p', place: 'board', termsFor: () => ['A', 'B'], cyl: 'double' },
+    motp: { name: 'Motor neumático', prefix: '1A', dom: 'p', place: 'board', termsFor: () => ['1', '2'] },
+    // tobera de aspiración (eyector): con aire en 1 hace vacío (V) en su toma V
+    tobera: { name: 'Tobera de aspiración (vacío)', prefix: '1Z', dom: 'p', place: 'board', termsFor: () => ['1', 'V'],
+      src: (p, s) => (s && s.on ? { V: 'V' } : {}),
+      update: (s, p, ctx, tag) => { const on = ctx.pr(tag + ':1'); if (on !== !!s.on) { s.on = on; return true; } return false; } },
+    ventosa: { name: 'Ventosa', prefix: '1Z', dom: 'p', place: 'board', termsFor: () => ['1'],
+      update: (s, p, ctx, tag) => { const n = tag + ':1', h = ctx.has(n, 'V') && !ctx.has(n, 'P') && !ctx.vent(n); if (h !== !!s.hold) { s.hold = h; return true; } return false; } },
+    // regla de distancia: solo dibujo, marca dónde actúan los finales de carrera de un cilindro
+    regla: { name: 'Regla de distancia', prefix: 'RG', dom: 'p', place: 'board', noAsm: true, termsFor: () => [], props: ['cil'] },
 
     // ----- hidráulica -----
     src_h: { name: 'Grupo hidráulico', prefix: '0P', dom: 'h', place: 'board', termsFor: () => ['P', 'T'], src: () => ({ P: 'P', T: 'T' }) },
@@ -391,6 +426,10 @@
     return L(-20, -40, -20, -18) + L(-20, 18, -20, 40) + L(20, 18, 20, 40) + `<rect x="-32" y="-18" width="64" height="36" class="coil${st.pw && st.det ? ' on' : ''}"/>` + mark +
       L(20, 18, 20, 10) + (st.pw && st.det ? L(20, 10, 20, -8, 'blade') : L(20, 10, 10, -8, 'blade')) + L(20, -8, 20, -12) + (p.at ? T(36, -6, S.atLabel(p.at), 'sm', 'start') : '') + (st.det ? T(36, 10, '●', 'sm', 'start') : '');
   };
+  // unidades de tratamiento del aire: rombo con la entrada 1 abajo y la salida 2 arriba
+  const DIA = (x, y, r) => P(`M${x},${y - r} L${x + r},${y} L${x},${y + r} L${x - r},${y} Z`);
+  const UNIT = inner => L(0, 40, 0, 16) + L(0, -40, 0, -16) + DIA(0, 0, 16) + inner;
+  const DRAIN = auto => L(16, 0, 26, 0) + L(26, 0, 26, 16) + (auto ? P('M21,8 L31,8 L26,16 Z') + L(21, 20, 31, 20) : L(20, 20, 32, 20) + L(26, 16, 26, 20));
   const cylDraw = (single) => (s, st) => {
     const x = st.x || 0, px = -56 + 82 * x;
     return `<rect x="-60" y="-14" width="100" height="28"/>` + L(px, -13, px, 13, 'thick') + L(px, -3, px + 104, -3) + L(px, 3, px + 104, 3) + L(px + 104, -3, px + 104, 3) +
@@ -523,6 +562,68 @@
     mano: { dev: 'mano', name: 'Manómetro', box: [-18, -22, 40, 40], terms: () => [['1', 0, 40]], draw: (s, st) => MANO(st.bar, 6) },
     manoh: { dev: 'manoh', name: 'Manómetro hidráulico', box: [-18, -22, 40, 40], terms: () => [['1', 0, 40]], draw: (s, st) => MANO(st.bar, 60) },
     cda: { dev: 'cda', name: 'Cilindro doble efecto', box: [-62, -16, 150, 40], terms: () => [['A', -40, 40], ['B', 20, 40]], draw: cylDraw(false) },
+    // ----- producción y tratamiento del aire (ISO 1219): 1 abajo, 2 arriba -----
+    src_tri: { dev: 'src_p', name: 'Fuente de aire comprimido', box: [-14, -20, 14, 14], terms: () => [['1', 0, -20]],
+      draw: () => P('M0,-6 L-10,10 L10,10 Z') + `<circle cx="0" cy="4" r="2" class="fill"/>` + L(0, -6, 0, -20) },
+    comp: { dev: 'comp', name: 'Compresor', box: [-24, -40, 24, 22], terms: () => [['1', 0, -40]],
+      draw: () => `<circle r="16"/>` + P('M0,-16 L-7,-4 L7,-4 Z', 'fill') + L(0, -16, 0, -40) + L(-16, 18, 16, 18) + L(-12, 16, -12, 20) + L(12, 16, 12, 20) },
+    compv: { dev: 'compv', name: 'Compresor de caudal ajustable', box: [-26, -40, 26, 26], terms: () => [['1', 0, -40]],
+      draw: () => `<circle r="16"/>` + P('M0,-16 L-7,-4 L7,-4 Z', 'fill') + L(0, -16, 0, -40) + ARR(-20, 20, 21, -21) },
+    frl: { dev: 'frl', name: 'Unidad de mantenimiento', box: [-28, -58, 56, 40], terms: () => TERMS2('2', '1'),
+      draw: (s, st) => `<rect x="-24" y="-34" width="64" height="68" class="dash"/>` + L(0, 40, 0, 28) + DIA(0, 18, 10) + L(-10, 18, 10, 18, 'dash') + L(0, 8, 0, 2) +
+        `<rect x="-9" y="-22" width="18" height="24"/>` + ARR(-5, -2, 5, -20) + L(0, -22, 0, -40) + L(0, -28, 22, -28) + `<g transform="translate(22,-48) scale(0.5)">${MANO(st.bar, 6)}</g>` },
+    fr: { dev: 'fr', name: 'Unidad de mantenimiento simplificada', box: [-20, -40, 20, 40], terms: () => TERMS2('2', '1'),
+      draw: () => L(0, 40, 0, 16) + L(0, -40, 0, -16) + `<rect x="-16" y="-16" width="32" height="32"/>` + DIA(0, 0, 9) + L(-9, 0, 9, 0, 'dash') + L(-12, 12, 12, -12) },
+    dep_v: { dev: 'dep_v', name: 'Depósito vertical', box: [-18, -40, 18, 40], terms: () => TERMS2('2', '1'),
+      draw: () => L(0, 40, 0, 26) + L(0, -40, 0, -26) + `<rect x="-14" y="-26" width="28" height="52" rx="12"/>` },
+    dep_h: { dev: 'dep_h', name: 'Depósito horizontal', box: [-32, -40, 32, 40], terms: () => TERMS2('2', '1'),
+      draw: () => L(0, 40, 0, 14) + L(0, -40, 0, -14) + `<rect x="-28" y="-14" width="56" height="28" rx="12"/>` },
+    filtro: { dev: 'filtro', name: 'Filtro', box: [-20, -40, 20, 40], terms: () => TERMS2('2', '1'), draw: () => UNIT('') + L(-16, 0, 16, 0, 'dash') },
+    filtro_pm: { dev: 'filtro_pm', name: 'Filtro con purga manual', box: [-20, -40, 36, 40], terms: () => TERMS2('2', '1'), draw: () => UNIT('') + L(-16, 0, 16, 0, 'dash') + DRAIN(false) },
+    filtro_pa: { dev: 'filtro_pa', name: 'Filtro con purga automática', box: [-20, -40, 36, 40], terms: () => TERMS2('2', '1'), draw: () => UNIT('') + L(-16, 0, 16, 0, 'dash') + DRAIN(true) },
+    sep_m: { dev: 'sep_m', name: 'Separador de agua manual', box: [-20, -40, 36, 40], terms: () => TERMS2('2', '1'), draw: () => UNIT('') + L(-9, 9, 9, 9) + DRAIN(false) },
+    sep_a: { dev: 'sep_a', name: 'Separador de agua automático', box: [-20, -40, 36, 40], terms: () => TERMS2('2', '1'), draw: () => UNIT('') + L(-9, 9, 9, 9) + DRAIN(true) },
+    lubric: { dev: 'lubric', name: 'Lubricador', box: [-20, -40, 20, 40], terms: () => TERMS2('2', '1'), draw: () => UNIT('') + L(-16, 0, 16, 0) + P('M-5,4 L0,12 L5,4') },
+    enfri: { dev: 'enfri', name: 'Enfriador', box: [-34, -40, 34, 40], terms: () => TERMS2('2', '1'), draw: () => UNIT('') + L(-16, 0, 16, 0) + ARR(-18, 0, -30, 0) + ARR(18, 0, 30, 0) },
+    secador: { dev: 'secador', name: 'Secador', box: [-20, -40, 20, 40], terms: () => TERMS2('2', '1'), draw: () => UNIT('') + L(-16, 0, 16, 0) + P('M-8,8 L8,8 L0,16 Z', 'fill') },
+    // ----- actuadores -----
+    regla: { dev: 'regla', name: 'Regla de distancia', noTn: true, box: [36, -18, 146, 18], terms: () => [], draw: (s, st, p) => {
+      const c = (p && p.cil) || '', sw = sign => c && S.doc ? [...new Set(S.doc.symbols.filter(o => o.p && o.p.at === c + sign && o.tag).map(o => o.tag))].join(' ') : '';
+      let h = L(40, 0, 140, 0); for (let i = 0; i <= 10; i++) h += L(40 + i * 10, 0, 40 + i * 10, i % 5 ? -4 : -8);
+      const a = sw('-'), b = sw('+');
+      return h + (a ? L(48, -12, 48, 12, 'blade') + T(48, 16, a, 'sm') : '') + (b ? L(130, -12, 130, 12, 'blade') + T(130, 16, b, 'sm') : '') + T(90, 14, c ? c : '', 'sm');
+    } },
+    cse_r: { dev: 'cse_r', name: 'Cilindro simple efecto (muelle de avance)', box: [-62, -16, 150, 40], terms: () => [['B', 20, 40]], draw: (s, st) => {
+      const x = st.x != null ? st.x : 1, px = -56 + 82 * x;
+      return `<rect x="-60" y="-14" width="100" height="28"/>` + L(px, -13, px, 13, 'thick') + L(px, -3, px + 104, -3) + L(px, 3, px + 104, 3) + L(px + 104, -3, px + 104, 3) +
+        P(`M-59,0 ${Array.from({ length: 6 }, (_, i) => `L${(-59 + (px - 3 + 59) * (i + 0.5) / 6).toFixed(1)},${i % 2 ? 8 : -8}`).join(' ')} L${px - 3},0`) + L(20, 14, 20, 40) + L(-40, 14, -40, 8) + `<circle cx="-40" cy="9" r="2" class="fill"/>`;
+    } },
+    csv: { dev: 'csv', name: 'Cilindro sin vástago', box: [-62, -28, 62, 40], terms: () => [['A', -40, 40], ['B', 40, 40]], draw: (s, st) => {
+      const px = -54 + 108 * (st.x || 0);
+      return `<rect x="-60" y="-12" width="120" height="24"/>` + L(px, -11, px, 11, 'thick') + `<rect x="${px - 12}" y="-26" width="24" height="10"/>` + L(px - 3, -16, px - 3, -11) + L(px + 3, -16, px + 3, -11) + L(-40, 12, -40, 40) + L(40, 12, 40, 40);
+    } },
+    cguia: { dev: 'cguia', name: 'Cilindro con guía', box: [-62, -22, 152, 40], terms: () => [['A', -40, 40], ['B', 20, 40]], draw: (s, st) => {
+      const px = -56 + 82 * (st.x || 0), e = px + 104;
+      return `<rect x="-60" y="-18" width="100" height="36"/>` + L(px, -17, px, 17, 'thick') + L(px, -12, e, -12) + L(px, -8, e, -8) + L(px, 8, e, 8) + L(px, 12, e, 12) +
+        `<rect x="${e}" y="-18" width="8" height="36" class="fill"/>` + L(-40, 18, -40, 40) + L(20, 18, 20, 40);
+    } },
+    cmp: { dev: 'cmp', name: 'Cilindro multiposición', box: [-164, -16, 150, 40], terms: () => [['A2', -130, 40], ['B2', -80, 40], ['A1', -40, 40], ['B1', 20, 40]], draw: (s, st) => {
+      const p2 = -146 + 72 * (st.x2 || 0), px = -56 + 82 * (st.x || 0);
+      return `<rect x="-150" y="-14" width="80" height="28"/>` + L(p2, -13, p2, 13, 'thick') + L(p2, 0, -150, 0) + L(-160, -8, -160, 8) + L(-160, 0, -150, 0) +
+        L(-70, 0, -60, 0) + `<rect x="-60" y="-14" width="100" height="28"/>` + L(px, -13, px, 13, 'thick') + L(px, -3, px + 104, -3) + L(px, 3, px + 104, 3) + L(px + 104, -3, px + 104, 3) +
+        L(-130, 14, -130, 40) + L(-80, 14, -80, 40) + L(-40, 14, -40, 40) + L(20, 14, 20, 40) + T(-110, -18, '2/3', 'sm') + T(-10, -18, '1/3', 'sm');
+    } },
+    semig: { dev: 'semig', name: 'Actuador semigiratorio', box: [-28, -30, 28, 40], terms: () => [['A', -14, 40], ['B', 14, 40]], draw: (s, st) => {
+      const a = Math.PI * (1 - (st.x || 0)), vx = (18 * Math.cos(a)).toFixed(1), vy = (12 - 18 * Math.sin(a)).toFixed(1);
+      return P('M-22,12 A22 22 0 0 1 22,12 Z') + L(0, 12, vx, vy, 'thick') + P('M-16,-18 A24 24 0 0 1 16,-18') + P('M-16,-18 l3,-6 m-3,6 l7,1') + P('M16,-18 l-3,-6 m3,6 l-7,1') + L(-14, 12, -14, 40) + L(14, 12, 14, 40);
+    } },
+    motp: { dev: 'motp', name: 'Motor neumático', box: [-22, -40, 44, 40], terms: () => TERMS2('2', '1'), draw: (s, st) =>
+      `<circle r="16" class="mot${st.run ? ' on' : ''}"/>` + P('M0,-4 L-6,-15 L6,-15 Z') + P('M0,4 L-6,15 L6,15 Z') + L(0, 16, 0, 40) + L(0, -16, 0, -40) + L(16, -2, 34, -2) + L(16, 2, 34, 2) +
+      (st.run ? `<g class="spin ${st.run < 0 ? 'rev' : ''}">${P('M-14,-22 A24 24 0 0 1 14,-22')}</g>` : '') },
+    tobera: { dev: 'tobera', name: 'Tobera de aspiración', box: [-26, -40, 40, 40], terms: () => [['V', 0, -40], ['1', 0, 40]], draw: (s, st) =>
+      `<rect x="-22" y="-16" width="44" height="32"/>` + L(0, 40, 0, 16) + L(0, 16, 0, 6) + P('M-7,6 L0,-4 L7,6') + L(0, -16, 0, -40) + L(22, 0, 30, 0) + P('M30,-6 L30,6 L38,0 Z') + L(-14, -8, 14, -8, st.on ? 'blade' : '') + T(-14, -2, st.on ? '−' : '', 'sm') },
+    ventosa: { dev: 'ventosa', name: 'Ventosa', box: [-22, -40, 22, 30], terms: () => [['1', 0, -40]], draw: (s, st) =>
+      L(0, -40, 0, 0) + P('M-18,14 L-6,0 L6,0 L18,14') + (st.hold ? `<rect x="-22" y="16" width="44" height="8" class="fill"/>` : '') },
     // hidráulica
     src_h: { dev: 'src_h', name: 'Grupo hidráulico', box: [-18, -40, 58, 40], terms: () => [['P', 0, -40], ['T', 40, -40]],
       draw: () => `<circle cx="0" cy="0" r="14"/>` + P('M0,-13 L-6,-3 L6,-3 Z', 'fill') + L(0, -40, 0, -14) + L(0, 14, 0, 30) + P('M-10,24 L-10,34 L50,34 L50,24') + L(40, -40, 40, 30) },
@@ -549,7 +650,9 @@
     ['Temporizador', [['kt_bob', 'Bobina TON', { mode: 'TON', T: 3 }], ['kt_bob', 'Bobina TOFF', { mode: 'TOFF', T: 3 }], ['kt_bob', 'Bobina TON/TOFF', { mode: 'TONOFF', T: 3 }], ['kt_na'], ['kt_nc']]],
     ['Receptores', [['h'], ['ha'], ['m3', 'Motor 3~ (U V W)'], ['m6', 'Motor 3~ de 6 bornes']]],
     ['Neumática', [['src_p'], ['pdist', 'Línea de presión con tomas'], ['mano', 'Manómetro'], ['v32', '3/2 NC pulsador', { mando: 'pulsador' }], ['v32', '3/2 NC rodillo', { mando: 'rodillo' }], ['v32', '3/2 NC pilotada', { mando: 'piloto' }],
-      ['v52', '5/2 pilotada', { mando: 'piloto' }], ['v52', '5/2 biestable', { mando: 'biestable-piloto' }], ['vor'], ['vand'], ['vrc'], ['cse'], ['cda']]],
+      ['v52', '5/2 pilotada', { mando: 'piloto' }], ['v52', '5/2 biestable', { mando: 'biestable-piloto' }], ['vor'], ['vand'], ['vrc']]],
+    ['Aire comprimido', [['src_tri', 'Fuente de aire'], ['comp'], ['compv', 'Compresor ajustable'], ['frl'], ['fr', 'Unidad de mant. simplificada'], ['dep_v'], ['dep_h'], ['filtro'], ['filtro_pm'], ['filtro_pa'], ['sep_m'], ['sep_a'], ['lubric'], ['enfri'], ['secador']]],
+    ['Actuadores neumáticos', [['regla'], ['cse', 'Cilindro simple efecto'], ['cse_r', 'Simple efecto (muelle de avance)'], ['cda'], ['csv'], ['cguia'], ['cmp'], ['motp'], ['semig'], ['tobera'], ['ventosa']]],
     ['Electroneumática', [['v32', '3/2 electroválvula', { mando: 'solenoide' }], ['v52', '5/2 electroválvula', { mando: 'solenoide' }], ['v52', '5/2 biestable eléctrica', { mando: 'biestable-solenoide' }],
       ['sol', 'Bobina Y14', { side: '14' }], ['sol', 'Bobina Y12', { side: '12' }]]],
     ['Hidráulica', [['src_h'], ['manoh', 'Manómetro'], ['hlp'], ['v42', '4/2 palanca', { mando: 'palanca' }], ['v43', '4/3 palanca', { mando: 'palanca' }], ['v43', '4/3 electroválvula', { mando: 'solenoide' }], ['hcv'], ['hcd']]]
@@ -663,9 +766,20 @@
         d.st.run = res.run[tag]; d.st.conn = conn; res.conn = res.conn || {}; res.conn[tag] = conn;
       }
       if (def.sensor) res.en[tag] = !!(d.st.pw && d.st.det);
-      if (def.cyl) {
-        const A = tag + ':A', B = tag + ':B';
-        const dir = def.cyl === 'single' ? (ctx.pr(A) ? 1 : ctx.vent(A) ? -1 : 0) : (ctx.pr(A) && ctx.vent(B) ? 1 : ctx.pr(B) && ctx.vent(A) ? -1 : 0);
+      if (d.type === 'motp') { const a = ctx.pr(tag + ':1'), b = ctx.pr(tag + ':2'); res.run[tag] = a && !b ? 1 : b && !a ? -1 : 0; d.st.run = res.run[tag]; }
+      if (def.cyl === 'multi') {
+        // dos cilindros en serie: el trasero (A2/B2) da 2/3 de la carrera y el delantero (A1/B1) 1/3
+        const part = (a, b, key, len) => {
+          const pa = tag + ':' + a, pb = tag + ':' + b, dir = ctx.pr(pa) && ctx.vent(pb) ? 1 : ctx.pr(pb) && ctx.vent(pa) ? -1 : 0, x0 = d.st[key] || 0;
+          d.st[key] = Math.min(1, Math.max(0, x0 + dir * dt / len));
+          if ((dir > 0 && x0 < 1) || (dir < 0 && x0 > 0)) res.pending = true;
+          return dir;
+        };
+        const d1 = part('A1', 'B1', 'x1', 0.6), d2 = part('A2', 'B2', 'x2', 1.0);
+        d.st.x = (d.st.x1 || 0) / 3 + 2 * (d.st.x2 || 0) / 3; d.st.dir = d1 || d2; d.st.speed = 1;
+      } else if (def.cyl) {
+        const A = tag + ':A', B = tag + ':B', rev = def.cyl === 'single_r', single = def.cyl === 'single' || rev;
+        const dir = def.cyl === 'single' ? (ctx.pr(A) ? 1 : ctx.vent(A) ? -1 : 0) : rev ? (ctx.pr(B) ? -1 : ctx.vent(B) ? 1 : 0) : (ctx.pr(A) && ctx.vent(B) ? 1 : ctx.pr(B) && ctx.vent(A) ? -1 : 0);
         const x0 = d.st.x || 0, stroke = d.type === 'hcd' ? 2.2 : 1.4;
         // reguladores de caudal en el camino de entrada o de salida del aire
         const apOf = v => { const t = devices[v]; return t.st.ap != null ? t.st.ap : +(t.p.ap != null ? t.p.ap : 100); };
@@ -680,10 +794,8 @@
         };
         let speed = 1;
         if (dir && devices && lastG) {
-          const inP = def.cyl === 'single' ? A : dir > 0 ? A : B, outP = def.cyl === 'single' ? null : dir > 0 ? B : A;
-          speed = vrcFactor(inP.split(':')[1], dir > 0 || def.cyl !== 'single');
-          if (def.cyl === 'single' && dir < 0) speed = vrcFactor('A', false);
-          if (outP) speed = Math.min(speed, vrcFactor(outP.split(':')[1], false));
+          if (single) speed = vrcFactor(rev ? 'B' : 'A', rev ? dir < 0 : dir > 0);
+          else speed = Math.min(vrcFactor(dir > 0 ? 'A' : 'B', true), vrcFactor(dir > 0 ? 'B' : 'A', false));
         }
         d.st.speed = speed;
         d.st.x = Math.min(1, Math.max(0, x0 + dir * speed * dt / stroke));

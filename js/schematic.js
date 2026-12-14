@@ -231,6 +231,7 @@
         if (k === 'mando') f += `<label>${spec.label} ${sel('pp_mando', dev.mandos.map(m => [m, S.MANDO[m]]), p.mando, locked)}</label>`;
         else if (spec.num) f += `<label>${spec.label} <input id="pp_${k}" type="number" min="0.1" step="0.5" value="${esc(p[k])}" ${locked ? 'disabled' : ''}></label>`;
         else if (spec.range) f += `<label>${spec.label} <span class="rng"><input id="pp_${k}" type="range" min="${spec.range[0]}" max="${spec.range[1]}" step="1" value="${esc(p[k])}" ${locked ? 'disabled' : ''}><input id="pq_${k}" type="number" min="${spec.range[0]}" max="${spec.range[1]}" step="1" value="${esc(p[k])}" ${locked ? 'disabled' : ''}></span></label>`;
+        else if (spec.cylTag) { const cs = [...new Set(S.doc.symbols.filter(o => o.tag && S.DEV[S.SYM[o.k].dev] && S.DEV[S.SYM[o.k].dev].cyl).map(o => o.tag))]; f += `<label>${spec.label} ${sel('pp_' + k, [['', '(sin asignar)'], ...cs.map(t => [t, t])], p[k] || '', locked)}</label>`; }
         else if (spec.cyl) f += `<label>${spec.label} ${sel('pp_at', cylOptions(), p.at || '', locked)}</label>`;
         else f += `<label>${spec.label} ${sel('pp_' + k, spec.options, p[k], locked)}</label>`;
       });

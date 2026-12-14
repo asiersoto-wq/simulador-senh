@@ -288,6 +288,40 @@
       ]
     },
     {
+      id: 'aire', g: 'n',
+      t: { es: 'Producción y tratamiento del aire. Actuadores', eu: 'Airearen ekoizpena eta tratamendua. Eragingailuak', en: 'Air production and treatment. Actuators' },
+      b: {
+        es: `<ul><li><b>Producción</b>: el <b>compresor</b> (círculo con triángulo hacia fuera) aspira aire y lo comprime; el <b>depósito</b> lo almacena y amortigua los picos de consumo. Tras él, el <b>enfriador</b> y el <b>secador</b> quitan calor y humedad.</li>
+<li>Los aparatos de tratamiento se dibujan con un <b>rombo</b>: <b>filtro</b> (línea discontinua), <b>separador de agua</b> (con purga), <b>lubricador</b>, <b>enfriador</b> (flechas de calor hacia fuera) y <b>secador</b> (triángulo relleno).</li>
+<li>La <b>purga</b> puede ser <b>manual</b> (hay que abrirla a mano) o <b>automática</b> (con flotador).</li>
+<li>La <b>unidad de mantenimiento</b> (FRL) agrupa filtro, regulador con manómetro y lubricador dentro de un recuadro discontinuo. Tiene también un símbolo simplificado.</li>
+<li><b>Actuadores lineales</b>: simple efecto (el muelle puede recoger o sacar el vástago), doble efecto, <b>sin vástago</b> (carro que se desliza), <b>con guía</b> (no gira y aguanta cargas laterales) y <b>multiposición</b> (dos cilindros unidos: 4 posiciones).</li>
+<li><b>Actuadores giratorios</b>: el <b>motor neumático</b> gira sin parar (el sentido depende de la toma que recibe aire); el <b>semigiratorio</b> gira un ángulo limitado (p. ej. 180°).</li>
+<li><b>Vacío</b>: la <b>tobera de aspiración</b> (efecto Venturi) hace vacío en su toma V mientras recibe aire; la <b>ventosa</b> conectada a V sujeta la pieza.</li>
+<li>La <b>regla de distancia</b> se coloca bajo un cilindro y marca dónde están sus finales de carrera.</li></ul>`,
+        eu: `<ul><li><b>Ekoizpena</b>: <b>konpresoreak</b> (kanporantz begiratzen duen triangeludun zirkulua) airea xurgatu eta konprimitzen du; <b>deposituak</b> gordetzen du eta kontsumo-gailurrak leuntzen ditu. Ondoren, <b>hozgailuak</b> eta <b>lehorgailuak</b> beroa eta hezetasuna kentzen dituzte.</li>
+<li>Tratamendu-gailuak <b>erronbo</b> batekin marrazten dira: <b>iragazkia</b> (marra etena), <b>ur-bereizgailua</b> (purgarekin), <b>lubrifikatzailea</b>, <b>hozgailua</b> (bero-geziak kanporantz) eta <b>lehorgailua</b> (triangelu betea).</li>
+<li><b>Purga</b> <b>eskuzkoa</b> (eskuz ireki behar da) edo <b>automatikoa</b> (flotagailuarekin) izan daiteke.</li>
+<li><b>Mantentze-unitateak</b> (FRL) iragazkia, manometrodun erregulagailua eta lubrifikatzailea biltzen ditu koadro eten baten barruan. Ikur sinplifikatua ere badu.</li>
+<li><b>Eragingailu linealak</b>: efektu bakunekoa (malgukiak zurtoina bildu edo atera dezake), efektu bikoitzekoa, <b>zurtoinik gabea</b> (orga irristakorra), <b>gidaduna</b> (ez du biratzen eta alboko kargak jasaten ditu) eta <b>posizio anitzekoa</b> (bi zilindro elkartuta: 4 posizio).</li>
+<li><b>Eragingailu birakariak</b>: <b>motor pneumatikoak</b> etengabe biratzen du (noranzkoa airea jasotzen duen hartunearen araberakoa da); <b>erdibiragarriak</b> angelu mugatu bat biratzen du (adib. 180°).</li>
+<li><b>Hutsa</b>: <b>xurgatze-toberak</b> (Venturi efektua) hutsa sortzen du bere V hartunean airea jasotzen duen bitartean; V-ra konektatutako <b>bentosak</b> pieza eusten du.</li>
+<li><b>Distantzia-erregela</b> zilindro baten azpian jartzen da eta bere ibilbide-amaierak non dauden adierazten du.</li></ul>`,
+        en: `<ul><li><b>Production</b>: the <b>compressor</b> (circle with an outward triangle) draws in air and compresses it; the <b>air receiver</b> stores it and smooths consumption peaks. After it, the <b>cooler</b> and the <b>dryer</b> remove heat and moisture.</li>
+<li>Air treatment devices are drawn with a <b>diamond</b>: <b>filter</b> (dashed line), <b>water separator</b> (with drain), <b>lubricator</b>, <b>cooler</b> (heat arrows pointing out) and <b>dryer</b> (filled triangle).</li>
+<li>The <b>drain</b> can be <b>manual</b> (opened by hand) or <b>automatic</b> (float operated).</li>
+<li>The <b>service unit</b> (FRL) groups filter, regulator with gauge and lubricator inside a dashed box. It also has a simplified symbol.</li>
+<li><b>Linear actuators</b>: single-acting (the spring may retract or extend the rod), double-acting, <b>rodless</b> (sliding carriage), <b>guided</b> (anti-rotation, takes side loads) and <b>multi-position</b> (two cylinders joined: 4 positions).</li>
+<li><b>Rotary actuators</b>: the <b>air motor</b> turns continuously (direction depends on which port gets air); the <b>semi-rotary actuator</b> turns a limited angle (e.g. 180°).</li>
+<li><b>Vacuum</b>: the <b>vacuum ejector</b> (Venturi effect) makes vacuum at its port V while it gets air; the <b>suction cup</b> connected to V holds the part.</li>
+<li>The <b>distance ruler</b> is placed under a cylinder and shows where its limit switches are.</li></ul>`
+      },
+      q: [
+        { q: { es: '¿Qué diferencia hay entre el símbolo de un filtro y el de un lubricador?', eu: 'Zer desberdintasun dago iragazkiaren eta lubrifikatzailearen ikurren artean?', en: 'What is the difference between the filter and lubricator symbols?' }, a: { es: 'Los dos son un rombo; el filtro lleva una línea discontinua y el lubricador una línea continua con una gota.', eu: 'Biak erronboak dira; iragazkiak marra etena du eta lubrifikatzaileak marra jarraitua tanta batekin.', en: 'Both are diamonds; the filter has a dashed line and the lubricator a solid line with a drop.' } },
+        { q: { es: '¿Cuántas posiciones tiene un cilindro multiposición de dos cilindros con carreras distintas?', eu: 'Zenbat posizio ditu ibilbide desberdineko bi zilindroko posizio anitzeko zilindro batek?', en: 'How many positions does a two-cylinder multi-position cylinder with different strokes have?' }, a: { es: 'Cuatro.', eu: 'Lau.', en: 'Four.' } }
+      ]
+    },
+    {
       id: 'eneu', g: 'n',
       t: { es: 'Electroneumática y sensores', eu: 'Elektropneumatika eta sentsoreak', en: 'Electropneumatics and sensors' },
       b: {
