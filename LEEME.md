@@ -160,3 +160,4 @@ En el montaje 3D, el botón «Polímetro» abre un polímetro que hay que config
 - Esquema: además de **Girar (R)**, los símbolos se pueden **Voltear (F)** en espejo para poner el rodillo al otro lado.
 - Montaje 3D: **Girar pieza** (o tecla R, o botón Girar en VR) gira 90° la última pieza tocada de la placa de fluidos.
 - En modo Probar, una válvula de rodillo solo conmuta cuando el vástago de un cilindro toca de verdad su rodillo, y la palanca se mueve. Comprobar avisa si un final de carrera no queda en el recorrido del vástago del cilindro que tiene asignado.
+- En Montar aparece un **recuadro naranja discontinuo** junto a cada cilindro en el sitio de cada final de carrera que tiene asignado (por ejemplo «1S2 · 1A1+»). Al hacer clic en el recuadro, o al acercar la válvula, encaja sola con la posición y el giro correctos, y el recuadro se pone verde.

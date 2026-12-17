@@ -1081,6 +1081,7 @@
     scene.updateMatrixWorld();
     m3.screwIdx = new Map();
     Object.values(m3.groups).forEach(g => Object.entries(g.userData.screws).forEach(([t, s]) => m3.screwIdx.set(g.userData.tag + ':' + t, s)));
+    if (typeof buildSlots === 'function') buildSlots();
   }
   function dimOf(k) {
     const d = m3.groups[k] ? m3.groups[k].userData.dim : { w: 4, h: 4 }, p = S.asm.pos[k];
@@ -1121,6 +1122,49 @@
       if (!mounted(u.key)) { d[u.tag].st.phys = false; return; }
       const W = wheelWorld(g); d[u.tag].st.phys = tips.some(t => touches(W, t.T, t.ax, t.hw));
     });
+  }
+  // huecos para los finales de carrera: dónde tiene que ir cada válvula de rodillo para que la toque el vástago de su cilindro
+  function slotsFor() {
+    const tips = rodTips(), out = {};
+    pieces().forEach(pc => {
+      const g = m3.groups[pc.key]; if (!g || !g.userData.wheel || !pc.p.at || pc.p.at[0] === '@') return;
+      const cylTag = pc.p.at.slice(0, -1), sign = pc.p.at.slice(-1), t = tips.find(t => t.tag === cylTag); if (!t) return;
+      const rc = (S.asm.pos[t.key] && S.asm.pos[t.key].r) || 0, rv = (sign === '+' ? rc : rc + 90) % 360, a = rv * Math.PI / 180;
+      world.updateMatrixWorld(true);
+      const W = world.worldToLocal(t.at(sign === '+' ? 1 : 0).add(sign === '+' ? t.ax.clone().multiplyScalar(0.3) : _v()));
+      const wl = g.userData.wheel, x = W.x - (wl.x * Math.cos(a) - wl.y * Math.sin(a)), y = W.y - (wl.x * Math.sin(a) + wl.y * Math.cos(a));
+      out[pc.key] = { x: +x.toFixed(2), y: +y.toFixed(2), r: rv, tag: pc.tag, at: pc.p.at, wx: W.x, wy: W.y };
+    });
+    return out;
+  }
+  m3.slotsFor = slotsFor;
+  let slotGroup = null;
+  function buildSlots() {
+    if (slotGroup) { world.remove(slotGroup); slotGroup.traverse(o => { if (o.geometry) o.geometry.dispose(); }); slotGroup = null; }
+    if (m3.mode !== 'mount') return;
+    const sl = slotsFor(); if (!Object.keys(sl).length) return;
+    slotGroup = new T.Group(); world.add(slotGroup);
+    Object.entries(sl).forEach(([key, q]) => {
+      const p = S.asm.pos[key], ok = p && Math.abs(p.x - q.x) < 0.05 && Math.abs(p.y - q.y) < 0.05 && ((p.r || 0) === q.r);
+      const g = new T.Group(); g.position.set(q.x, q.y, 0.08); g.rotation.z = q.r * Math.PI / 180; slotGroup.add(g);
+      const d = m3.groups[key].userData.dim, w = 5.6, h = d.h + 0.4, col = ok ? '#2f9e44' : '#f08c00';
+      const pts = [[-w / 2, -h / 2], [w / 2, -h / 2], [w / 2, h / 2], [-w / 2, h / 2], [-w / 2, -h / 2]].map(([x, y]) => new T.Vector3(x, y, 0));
+      const wx = g.userData && m3.groups[key].userData.wheel.x;
+      pts.push(new T.Vector3(-w / 2, 0, 0), new T.Vector3(wx, 0, 0));
+      const ln = new T.Line(new T.BufferGeometry().setFromPoints(pts), new T.LineDashedMaterial({ color: col, dashSize: 0.45, gapSize: 0.3 })); ln.computeLineDistances(); g.add(ln);
+      const c = new T.Mesh(new T.RingGeometry(0.35, 0.5, 20), new T.MeshBasicMaterial({ color: col })); c.position.set(wx, 0, 0); g.add(c);
+      const hit = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: col, transparent: true, opacity: ok ? 0.0 : 0.22, depthWrite: false })); hit.userData.slot = key; g.add(hit);
+      if (!ok) { const lb = label(`${q.tag} · ${q.at}`, 5, 1.2, 0, 0, 0.05, { size: 90, fg: '#fff', bg: 'rgba(240,140,0,0.95)' }); lb.rotation.z = -q.r * Math.PI / 180; lb.userData.slot = key; g.add(lb); }
+    });
+  }
+  m3.buildSlots = buildSlots;
+  m3.toScreen = (x, y, z) => { const v = world.localToWorld(new T.Vector3(x, y, z || 0)).project(camera), r = renderer.domElement.getBoundingClientRect(); return [r.left + (v.x + 1) / 2 * r.width, r.top + (1 - v.y) / 2 * r.height]; };
+  function placeInSlot(key) {
+    const q = slotsFor()[key], p = S.asm.pos[key]; if (!q || !p) return false;
+    p.x = q.x; p.y = q.y; if (q.r) p.r = q.r; else delete p.r;
+    placeAll(); rebuildConns(); refreshState(); S.emit('asm');
+    S.toast(`${q.tag} colocado en su sitio: lo acciona ${q.at}.`); if (renderer && renderer.xr.isPresenting) m3.vrSay(`${q.tag} colocado en su sitio`);
+    return true;
   }
   // aviso de Comprobar: finales de carrera que el vástago de su cilindro no llega a tocar
   m3.rollerIssues = () => {
@@ -1312,7 +1356,7 @@
     if (mode !== 'mount' && m3.ductMode) m3.setDuctMode(false);
     m3.mode = mode; if (renderer && renderer.xr.isPresenting) setTimeout(drawMenu); m3.st = {}; m3.t0 = performance.now(); cancelPending();
     document.querySelectorAll('[data-mmode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mmode === mode));
-    refreshState();
+    refreshState(); buildSlots();
   };
 
   // ---------- interacción ----------
@@ -1363,7 +1407,12 @@
       else { const d = ductFrom(m3.ductStart, p); m3.ductStart = null; ductPreview(null); if (d.x1 - d.x0 + d.y1 - d.y0 >= 2) m3.addDuct(d); }
       return true;
     }
-    const o = pick(); if (!o) { if (m3.pending) cancelPending(); return false; }
+    const o = pick();
+    if (!o && m3.mode === 'mount' && slotGroup && !m3.pending) { // clic en un hueco: la válvula va sola a su sitio
+      const sh = ray.intersectObject(slotGroup, true).find(h => h.object.userData.slot);
+      if (sh) { placeInSlot(sh.object.userData.slot); return true; }
+    }
+    if (!o) { if (m3.pending) cancelPending(); return false; }
     const key = o.userData.dev;
     if (m3.mode === 'test') {
       if (!key) return false;
@@ -1421,6 +1470,11 @@
         else if (place === 'board' && x < BOARD.x1 + 3) y = Math.round((y - BOARD.y0 - 1.5) / 2.5) * 2.5 + BOARD.y0 + 1.5;
         else y = Math.round(y * 2) / 2;
         x = +x.toFixed(2);
+        const q = g.userData.wheel && slotsFor()[key];
+        if (q && Math.hypot(q.x - x, q.y - y) < 3) { // cerca de su hueco: encaja con la posición y el giro justos
+          const r0 = pos.r; pos.r = q.r; if (overlaps(key, q.x, q.y, dimOf(key))) { pos.r = r0; return; }
+          if (!pos.r) delete pos.r; pos.x = q.x; pos.y = q.y; m3.drag.moved = true; placeAll(); rebuildConns(); return;
+        }
         if (overlaps(key, x, y, dim)) return;
         pos.x = x; pos.y = y;
       }
