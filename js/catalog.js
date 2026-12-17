@@ -403,7 +403,7 @@
     const r = m === 'biestable-piloto' ? 'piloto' : m === 'biestable-solenoide' ? 'solenoide' : 'muelle';
     return VALVE(80, [x => ARR(x + 40, 20, x + 20, -20) + ARR(x + 60, -20, x + 60, 20), x => ARR(x + 40, 20, x + 60, -20) + ARR(x + 20, -20, x + 20, 20)], 1, i,
       e => ACT(l, e, -1), e => r === 'muelle' ? SPRING(e, 1) : ACT(r, e, 1), [[20, -1], [60, -1], [40, 1]], [20, 60]) +
-      (l === 'piloto' ? PILOTLINE(-120, -96 + sh) : '') + (r === 'piloto' ? PILOTLINE(180, 176 + sh) : '') +
+      (l === 'piloto' ? PILOTLINE(-120, -96 + sh) : '') + (r === 'piloto' ? PILOTLINE(180, 96 + sh) : '') +
       (l === 'solenoide' ? T(-86 + sh, -14, '14', 'sm') : '') + (r === 'solenoide' ? T(166 + sh, -14, '12', 'sm') : '');
   };
   const v42draw = (s, st, p) => {
@@ -437,6 +437,8 @@
   };
 
   S.SYM = {
+    // empalme: punto donde un cable o tubo se une a otro (no es un aparato)
+    nodo: { dev: null, name: 'Empalme', noTn: true, box: [-6, -6, 6, 6], terms: () => [['1', 0, 0]], draw: () => `<circle r="4" class="fill"/>` },
     red: { dev: 'red', name: 'Línea de alimentación', box: [-14, -14, 14, 20], sprops: ['term'],
       terms: s => [[s.p.term || 'L1', 0, 20]],
       draw: (s) => `<circle r="12" class="src src-${s.p.term}"/>` + L(0, 12, 0, 20) + `<text class="srct" y="4" text-anchor="middle">${s.p.term}</text>` },
@@ -739,6 +741,7 @@
       if (d.type === 'kt') { res.en[tag] = !!d.st.en; if (d.st.timing) res.pending = true; }
       if (d.type === 'h' || d.type === 'ha') d.st.lit = res.lit[tag] = !res.short && ctx.energ(tag, 'X1', 'X2');
       if (['v32', 'v52', 'v42', 'v43'].includes(d.type)) { d.st.y14 = ctx.energ(tag, 'A1', 'A2'); d.st.y12 = ctx.energ(tag, 'B1', 'B2'); }
+      if (d.type === 'v52' && d.p.mando === 'biestable-piloto' && ctx.pr(tag + ':14') && ctx.pr(tag + ':12')) res.notes.push(`${tag}: tiene presión en los dos pilotajes (14 y 12) a la vez y se queda donde estaba. Quita una de las dos señales (método cascada o paso a paso).`);
       if (d.type === 'vrc' && d.st.ap == null) d.st.ap = +(d.p.ap != null ? d.p.ap : 100);
       if (d.type === 'vor') d.st.xon = ctx.pr(tag + ':X');
       if (d.type === 'vor') d.st.side = !ctx.pr(tag + ':X') && ctx.pr(tag + ':Y');
@@ -814,7 +817,18 @@
   }
   S.UF = UF;
   // ref: conexiones del esquema [[a,b]]   got: conexiones del montaje [{a,b,id}]
+  // los empalmes del esquema (nodos «#…») no existen en el montaje: se sustituyen por uniones entre los bornes que juntan
+  S.flatJ = ref => {
+    const isJ = n => n[0] === '#';
+    if (!ref.some(([a, b]) => isJ(a) || isJ(b))) return ref;
+    const u = UF(), out = [], groups = new Map();
+    ref.forEach(([a, b]) => { if (isJ(a) || isJ(b)) u.union(a, b); else out.push([a, b]); });
+    ref.forEach(([a, b]) => [a, b].forEach(n => { if (!isJ(n) && u.has(n)) { const r = u.find(n), g = groups.get(r) || groups.set(r, []).get(r); if (!g.includes(n)) g.push(n); } }));
+    groups.forEach(ns => { for (let i = 1; i < ns.length; i++) out.push([ns[0], ns[i]]); });
+    return out;
+  };
   S.compare = function (ref, got) {
+    ref = S.flatJ(ref);
     const u = UF(); ref.forEach(([a, b]) => u.union(a, b));
     const net = n => u.has(n) ? u.find(n) : '·' + n;
     const wrong = [], good = [];

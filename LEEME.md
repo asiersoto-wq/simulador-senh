@@ -149,3 +149,8 @@ En el montaje 3D, el botón «Polímetro» abre un polímetro que hay que config
 - Grupo de paleta **Aire comprimido**: fuente de aire, compresor fijo y ajustable, unidad de mantenimiento (FRL, con manómetro que marca 6 bar) y su símbolo simplificado, depósitos vertical y horizontal, filtro (sin purga, purga manual y automática), separadores de agua, lubricador, enfriador y secador. Todos dejan pasar el aire de 1 a 2.
 - Grupo **Actuadores neumáticos**: regla de distancia (solo esquema, marca los finales de carrera del cilindro elegido), simple efecto con muelle de retorno o de avance, doble efecto, sin vástago, con guía, multiposición (A1/B1 y A2/B2, 4 posiciones), motor neumático, actuador semigiratorio, tobera de aspiración (hace vacío en V) y ventosa (sujeta la pieza con vacío).
 - Todos tienen modelo 3D, simulación y, los de tratamiento, averías de filtro colmatado. Nuevo tema de teoría «Producción y tratamiento del aire. Actuadores».
+
+## Empalmes en el esquema
+
+- Un cable o tubo puede terminar sobre otro cable: se crea un **empalme** (punto negro). También se puede sacar un cable desde uno existente: clic para elegirlo y otro clic en el punto de donde sale.
+- Al borrar un empalme que une dos tramos, vuelven a ser un solo cable. En el montaje 3D no hace falta empalme: basta con unir los aparatos que quedan conectados.

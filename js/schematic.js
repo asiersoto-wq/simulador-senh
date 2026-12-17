@@ -37,9 +37,51 @@
 
   S.symTerms = s => S.SYM[s.k].terms(s, propsOf(s.tag)).map(([t, x, y]) => { const [rx, ry] = rot(x, y, s.r || 0); return { t, x: s.x + rx, y: s.y + ry, lx: x, ly: y }; });
   const symBox = s => { const b = typeof S.SYM[s.k].box === 'function' ? S.SYM[s.k].box(s) : S.SYM[s.k].box; const pts = [rot(b[0], b[1], s.r), rot(b[2], b[3], s.r)]; return [Math.min(pts[0][0], pts[1][0]) + s.x, Math.min(pts[0][1], pts[1][1]) + s.y, Math.max(pts[0][0], pts[1][0]) + s.x, Math.max(pts[0][1], pts[1][1]) + s.y]; };
-  S.nodeOf = (s, t) => `${s.tag}:${t}`;
+  S.nodeOf = (s, t) => s.k === 'nodo' ? '#' + s.id : `${s.tag}:${t}`;
   const termPos = end => { const s = symById(end[0]); if (!s) return null; const t = S.symTerms(s).find(t => t.t === end[1]); return t ? [t.x, t.y] : null; };
-  const domOf = end => { const s = symById(end[0]); const ty = s && typeOf(s); return ty ? S.termDom(ty, end[1]) : (S.SYM[s.k].dev === '*' ? 'e' : null); };
+  const domOf = (end, seen) => {
+    const s = symById(end[0]); if (!s) return null;
+    if (s.k === 'nodo') { // un empalme toma el tipo de lo que tiene conectado
+      seen = seen || new Set(); if (seen.has(s.id)) return null; seen.add(s.id);
+      for (const w of S.doc.wires) { const o = w.a[0] === s.id ? w.b : w.b[0] === s.id ? w.a : null; if (o) { const d = domOf(o, seen); if (d) return d; } }
+      return null;
+    }
+    const ty = typeOf(s); return ty ? S.termDom(ty, end[1]) : (S.SYM[s.k].dev === '*' ? 'e' : null);
+  };
+  // ---------- empalmes: unir un cable o tubo a otro ----------
+  // punto del cable más cercano a p (ajustado a la rejilla) y tramo en el que cae
+  function wirePoint(w, p) {
+    const pts = route(termPos(w.a), termPos(w.b), w.wp); let best = null;
+    for (let i = 0; i < pts.length - 1; i++) {
+      const [a, b] = [pts[i], pts[i + 1]], hz = a[1] === b[1];
+      const lo = hz ? Math.min(a[0], b[0]) : Math.min(a[1], b[1]), hi = hz ? Math.max(a[0], b[0]) : Math.max(a[1], b[1]);
+      const v = Math.min(hi, Math.max(lo, snap(hz ? p[0] : p[1]))), q = hz ? [v, a[1]] : [a[0], v], dd = Math.hypot(q[0] - p[0], q[1] - p[1]);
+      if (!best || dd < best.d) best = { d: dd, q, i, pts };
+    }
+    return best;
+  }
+  // parte el cable w en p con un empalme y devuelve el extremo [empalme, '1']
+  function splitWire(w, p) {
+    const hit = wirePoint(w, p); if (!hit) return null;
+    const j = { id: uid('s'), k: 'nodo', x: hit.q[0], y: hit.q[1], r: 0, tag: '', p: {} };
+    S.doc.symbols.push(j);
+    const w2 = { id: uid('w'), a: [j.id, '1'], b: w.b, wp: hit.pts.slice(hit.i + 1, -1) }; if (w.c) w2.c = w.c;
+    w.b = [j.id, '1']; w.wp = hit.pts.slice(1, hit.i + 1);
+    S.doc.wires.push(w2);
+    return [j.id, '1'];
+  }
+  // quita un empalme: si une dos tramos vuelve a ser un solo cable; si no, se borran sus cables
+  function dropJunction(id) {
+    const ws = S.doc.wires.filter(w => w.a[0] === id || w.b[0] === id);
+    S.doc.symbols = S.doc.symbols.filter(s => s.id !== id);
+    if (ws.length === 2) {
+      const j = termPos([id, '1']);
+      const [w1, w2] = ws, o1 = w1.a[0] === id ? w1.b : w1.a, o2 = w2.a[0] === id ? w2.b : w2.a;
+      const p1 = w1.a[0] === id ? (w1.wp || []).slice().reverse() : (w1.wp || []), p2 = w2.a[0] === id ? (w2.wp || []) : (w2.wp || []).slice().reverse();
+      w1.a = o1; w1.b = o2; w1.wp = [...p1, ...(j ? [j] : []), ...p2]; if (!w1.c && w2.c) w1.c = w2.c;
+      S.doc.wires = S.doc.wires.filter(w => w !== w2);
+    } else S.doc.wires = S.doc.wires.filter(w => !ws.includes(w));
+  }
 
   function route(a, b, wp) {
     if (!wp || !wp.length) {
@@ -58,12 +100,14 @@
     const devs = {}, errors = [], used = new Map();
     S.doc.symbols.forEach(s => {
       const d = S.SYM[s.k].dev;
+      if (!d) return;
       if (!s.tag) { errors.push(`Hay un símbolo "${S.SYM[s.k].name}" sin etiqueta.`); return; }
       if (d === '*') return;
       if (devs[s.tag] && devs[s.tag].type !== d) { errors.push(`La etiqueta ${s.tag} se usa para dos aparatos distintos (${S.DEV[devs[s.tag].type].name} y ${S.DEV[d].name}).`); return; }
       if (!devs[s.tag]) devs[s.tag] = { type: d, p: propsOf(s.tag) };
     });
     S.doc.symbols.forEach(s => {
+      if (!S.SYM[s.k].dev) return;
       const type = devs[s.tag] && devs[s.tag].type; if (!type) { if (S.SYM[s.k].dev === '*' && s.tag) errors.push(`La bobina ${s.tag} no corresponde a ninguna electroválvula del esquema.`); return; }
       if (type === 'red') return;
       const valid = S.DEV[type].termsFor(devs[s.tag].p);
@@ -127,7 +171,7 @@
   // ---------- render ----------
   function wireClass(w) {
     const a = symById(w.a[0]); if (!a) return '';
-    const dom = domOf(w.a) || 'e';
+    const dom = domOf(w.a) || domOf(w.b) || 'e';
     if (!sch.sim) return 'd' + dom;
     const set = sch.sim.pot.get(S.nodeOf(a, w.a[1]));
     if (!set || !set.size) return 'd' + dom + ' dead';
@@ -160,7 +204,7 @@
       h += `<g class="sym${sel ? ' sel' : ''}${act ? ' act' : ''}" data-sym="${s.id}">` +
         `<rect class="hitbox" x="${bx[0] - 4}" y="${bx[1] - 4}" width="${bx[2] - bx[0] + 8}" height="${bx[3] - bx[1] + 8}"/>` +
         `<g transform="translate(${s.x},${s.y}) rotate(${s.r || 0})">${def.draw(s, st, p)}</g>` +
-        (s.k === 'red' ? '' : `<text class="tag" x="${bx[0] - 6}" y="${s.y + 4}" text-anchor="end">${esc(s.tag || '?')}</text>`);
+        (s.k === 'red' || s.k === 'nodo' ? '' : `<text class="tag" x="${bx[0] - 6}" y="${s.y + 4}" text-anchor="end">${esc(s.tag || '?')}</text>`);
       S.symTerms(s).forEach(t => {
         const [ox, oy] = rot(t.lx < 0 ? -5 : 5, t.ly < 0 ? 13 : -5, s.r || 0);
         if (s.k !== 'red' && s.k !== 'xb' && !def.noTn) h += `<text class="tn" x="${t.x + ox}" y="${t.y + oy}" text-anchor="${(t.lx < 0) !== (((s.r || 0) % 360) === 180) ? 'end' : 'start'}">${esc(t.t)}</text>`;
@@ -168,6 +212,7 @@
       });
       h += '</g>';
     });
+    S.doc.symbols.forEach(s => { if (s.k === 'nodo') h += `<circle class="junc" cx="${s.x}" cy="${s.y}" r="4.5" style="pointer-events:none"/>`; });
     if (sch.wire) { const a = termPos(sch.wire.a); if (a) h += `<polyline class="rubber" points="${route(a, sch.mouse, sch.wire.wp).map(p => p.join(',')).join(' ')}"/>`; }
     if (sch.place) {
       const def = S.SYM[sch.place.k]; const p = Object.assign({ term: 'L1' }, def.dev !== '*' ? S.devProps(def.dev, sch.place.p) : {}, sch.place.p);
@@ -180,8 +225,9 @@
       `${S.doc.symbols.length} símbolos · ${S.doc.wires.length} conexiones`);
     hint.textContent = sch.mode === 'sim' ? 'Mantén el clic en pulsadores; clic en selectores, palancas, magnetotérmicos, diferenciales y térmicos para cambiarlos; clic en un sensor simula que detecta; clic en un regulador de caudal cambia su apertura.'
       : sch.place ? 'Haz clic para colocar el símbolo. Esc para cancelar.'
-        : sch.wire ? 'Haz clic en otro borne o vía para terminar. Clic en el fondo añade un codo. Esc cancela.'
-          : 'Arrastra símbolos desde la izquierda. Clic en un borne o vía para empezar una conexión. R gira, Supr borra, Ctrl+C y Ctrl+V copian y pegan.';
+        : sch.wire ? 'Haz clic en otro borne, vía o cable para terminar (sobre un cable se crea un empalme). Clic en el fondo añade un codo. Esc cancela.'
+          : sch.sel && sch.sel.w ? 'Vuelve a hacer clic sobre el cable elegido para sacar de ahí un cable o tubo nuevo (empalme). Supr lo borra.'
+            : 'Arrastra símbolos desde la izquierda. Clic en un borne o vía para empezar una conexión. R gira, Supr borra, Ctrl+C y Ctrl+V copian y pegan.';
   }
   S.renderSchematic = render;
   // copia del esquema para verlo en el montaje 3D (ventana flotante y lámina en la escena)
@@ -215,6 +261,12 @@
     refreshProps();
     if (sch.sel && sch.sel.s) {
       const s = symById(sch.sel.s); if (!s) { sch.sel = null; return renderProps(); }
+      if (s.k === 'nodo') {
+        el.innerHTML = `<h3>${esc(S.tr('Empalme'))}</h3><p class="muted">${esc(S.tr('Punto donde un cable o tubo se une a otro. Haz clic en él para sacar otra conexión. Al borrarlo, si une dos tramos vuelven a ser un solo cable.'))}</p>` +
+          (locked ? '' : `<div class="row"><button id="pDel" class="danger">${esc(S.tr('Borrar'))}</button></div>`);
+        const b = el.querySelector('#pDel'); if (b) b.onclick = deleteSel;
+        return;
+      }
       const def = S.SYM[s.k], type = typeOf(s), dev = type && S.DEV[type], p = propsOf(s.tag);
       const others = S.doc.symbols.filter(o => o.tag === s.tag && o.id !== s.id).map(o => S.SYM[o.k].name);
       let f = '';
@@ -257,7 +309,7 @@
       const d = el.querySelector('#pDel'); if (d) d.onclick = deleteSel;
     } else if (sch.sel && sch.sel.w) {
       const w = S.doc.wires.find(x => x.id === sch.sel.w), isE = w && (domOf(w.a) || 'e') === 'e';
-      el.innerHTML = `<h3>Conexión</h3><p class="muted">Une dos bornes o vías. Puedes borrarla con Supr.</p>${isE ? `<h4>Color del cable</h4><div class="colors">${wireSwatches(w.c, 'pc')}</div>` : ''}${locked ? '' : '<div class="row"><button id="pDel" class="danger">Borrar</button></div>'}`;
+      el.innerHTML = `<h3>Conexión</h3><p class="muted">Une dos bornes o vías. Puedes borrarla con Supr.</p><p class="muted small">Vuelve a hacer clic sobre el cable para sacar de ahí otro cable o tubo (empalme).</p>${isE ? `<h4>Color del cable</h4><div class="colors">${wireSwatches(w.c, 'pc')}</div>` : ''}${locked ? '' : '<div class="row"><button id="pDel" class="danger">Borrar</button></div>'}`;
       el.querySelectorAll('[data-pc]').forEach(b => b.onclick = () => setWireColor(w, b.dataset.pc));
       const d = el.querySelector('#pDel'); if (d) d.onclick = deleteSel;
     } else {
@@ -315,12 +367,14 @@
   function rotateSel() { if (S.isLocked() || !sch.sel || !sch.sel.s) return; const s = symById(sch.sel.s); snapDoc(); s.r = ((s.r || 0) + 90) % 360; changed(); }
   function deleteSel() {
     if (S.isLocked() || !sch.sel) return; snapDoc();
-    if (sch.sel.s) { S.doc.symbols = S.doc.symbols.filter(s => s.id !== sch.sel.s); S.doc.wires = S.doc.wires.filter(w => w.a[0] !== sch.sel.s && w.b[0] !== sch.sel.s); }
+    const js = sch.sel.s && symById(sch.sel.s);
+    if (js && js.k === 'nodo') dropJunction(js.id);
+    else if (sch.sel.s) { S.doc.symbols = S.doc.symbols.filter(s => s.id !== sch.sel.s); S.doc.wires = S.doc.wires.filter(w => w.a[0] !== sch.sel.s && w.b[0] !== sch.sel.s); }
     if (sch.sel.w) S.doc.wires = S.doc.wires.filter(w => w.id !== sch.sel.w);
     sch.sel = null; changed(); renderProps();
   }
   sch.setMode = m => {
-    sch.mode = m; sch.wire = null; sch.place = null; sch.st = {}; sch.t0 = sch.last = performance.now();
+    sch.mode = m; cancelWire(); sch.place = null; sch.st = {}; sch.t0 = sch.last = performance.now();
     document.querySelectorAll('[data-smode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.smode === m));
     document.getElementById('view-esq').classList.toggle('simulating', m === 'sim');
     render();
@@ -348,9 +402,13 @@
     S.applyAction(a, st, true);
     render(); return true;
   }
+  function cancelWire() {
+    const j = sch.wire && sch.wire.fromJ; sch.wire = null;
+    if (j && S.doc.wires.filter(w => w.a[0] === j || w.b[0] === j).length === 2) { dropJunction(j); S.emit('doc'); }
+  }
   function onDown(e) {
     sch.lastPt = [e.clientX, e.clientY];
-    if (e.button === 2) { if (sch.wire) { sch.wire = null; render(); } return; }
+    if (e.button === 2) { if (sch.wire) { cancelWire(); render(); } return; }
     const p = world(e); sch.mouse = [snap(p[0]), snap(p[1])];
     const t = e.target.closest('[data-term]'), sy = e.target.closest('[data-sym]'), wi = e.target.closest('[data-wire]');
     if (sch.mode === 'sim') {
@@ -362,11 +420,21 @@
     if (t && !locked) {
       const end = [t.dataset.sym, t.dataset.term];
       if (!sch.wire) { sch.wire = { a: end, wp: [] }; render(); return; }
-      if (end.join('|') !== sch.wire.a.join('|')) {
+      if (end.join('|') === sch.wire.a.join('|')) { cancelWire(); render(); return; }
+      {
         const da = domOf(sch.wire.a), db = domOf(end);
         if (da && db && da !== db) { S.toast('No se puede unir un borne eléctrico con una vía neumática o hidráulica, ni neumática con hidráulica.'); return; }
         snapDoc(); const w = { id: uid('w'), a: sch.wire.a, b: end, wp: sch.wire.wp }; if (sch.wireColor && (da || 'e') === 'e') w.c = sch.wireColor; S.doc.wires.push(w); sch.sel = { w: w.id };
       }
+      sch.wire = null; changed(); renderProps(); return;
+    }
+    if (sch.wire && wi && !locked) { // termina sobre otro cable o tubo: se crea un empalme
+      const w0 = S.doc.wires.find(x => x.id === wi.dataset.wire);
+      const da = domOf(sch.wire.a), db = w0 && (domOf(w0.a) || domOf(w0.b));
+      if (da && db && da !== db) { S.toast('No se puede unir un borne eléctrico con una vía neumática o hidráulica, ni neumática con hidráulica.'); return; }
+      if (w0 && !sch.wire.snap) snapDoc();
+      const end = w0 && splitWire(w0, p);
+      if (end) { const w = { id: uid('w'), a: sch.wire.a, b: end, wp: sch.wire.wp }; if (sch.wireColor && (da || db || 'e') === 'e') w.c = sch.wireColor; S.doc.wires.push(w); sch.sel = { w: w.id }; }
       sch.wire = null; changed(); renderProps(); return;
     }
     if (sch.wire) { sch.wire.wp.push([snap(p[0]), snap(p[1])]); render(); return; }
@@ -374,6 +442,10 @@
       const s = symById(sy.dataset.sym); sch.sel = { s: s.id }; renderProps();
       if (!locked) { sch.drag = { s, ox: p[0] - s.x, oy: p[1] - s.y, moved: false }; svg.setPointerCapture(e.pointerId); }
       render(); return;
+    }
+    if (wi && !locked && sch.sel && sch.sel.w === wi.dataset.wire) { // segundo clic en un cable ya elegido: sale un cable nuevo desde ahí
+      const w0 = S.doc.wires.find(x => x.id === wi.dataset.wire);
+      if (w0) { snapDoc(); const end = splitWire(w0, p); if (end) { sch.wire = { a: end, wp: [], fromJ: end[0], snap: true }; sch.sel = null; changed(); renderProps(); return; } }
     }
     if (wi) { sch.sel = { w: wi.dataset.wire }; renderProps(); render(); return; }
     if (sch.sel) { sch.sel = null; renderProps(); }
@@ -402,7 +474,7 @@
   }
   function onKey(e) {
     if (S.activeTab !== 'esq' || e.target.closest('input,select,textarea') || !document.getElementById('modal').hidden) return;
-    if (e.key === 'Escape') { sch.wire = null; sch.place = null; render(); }
+    if (e.key === 'Escape') { cancelWire(); sch.place = null; render(); }
     else if ((e.key === 'Delete' || e.key === 'Backspace') && sch.mode === 'edit') { e.preventDefault(); deleteSel(); }
     else if ((e.key === 'r' || e.key === 'R') && sch.mode === 'edit' && !e.ctrlKey && !e.metaKey) rotateSel();
     else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); if (!S.isLocked()) sch.undoAct(); }
@@ -411,7 +483,7 @@
   }
   // copiar y pegar símbolos (Ctrl+C / Ctrl+V): la copia es un aparato nuevo con las mismas propiedades
   function copySel(e) {
-    const s = sch.sel && sch.sel.s && symById(sch.sel.s); if (!s) return;
+    const s = sch.sel && sch.sel.s && symById(sch.sel.s); if (!s || s.k === 'nodo') return;
     if (window.getSelection && String(window.getSelection())) return; // deja copiar texto seleccionado
     e.preventDefault();
     const p = Object.assign({}, s.p); delete p.pair; delete p.num;
@@ -436,7 +508,7 @@
     }).join('')}</div></details>`).join('');
     document.querySelectorAll('[data-place]').forEach(b => {
       const it = items[+b.dataset.place];
-      b.onclick = () => { if (S.isLocked()) return S.toast('El esquema está bloqueado por el profesor.'); if (sch.mode === 'sim') sch.setMode('edit'); sch.place = it; sch.wire = null; render(); };
+      b.onclick = () => { if (S.isLocked()) return S.toast('El esquema está bloqueado por el profesor.'); if (sch.mode === 'sim') sch.setMode('edit'); sch.place = it; cancelWire(); render(); };
       b.ondragstart = e => { e.dataTransfer.setData('text/plain', b.dataset.place); };
     });
     svg.addEventListener('dragover', e => e.preventDefault());
