@@ -402,10 +402,12 @@
     if (!S.schemWires().length) { fb.className = 'feedback bad on'; fb.innerHTML = '<b>No hay esquema con el que comparar.</b> Dibuja o abre un esquema en la pestaña 1.'; return; }
     if (r.schemErrors.length) { fb.className = 'feedback bad on'; fb.innerHTML = `<b>El esquema tiene errores.</b> ${esc(r.schemErrors[0])}`; return; }
     if (S.averias.hidden()) { const n = S.averias.active().length; fb.className = 'feedback bad on'; fb.innerHTML = `<b>Montaje con averías.</b> ${n === 1 ? 'Queda 1 avería por encontrar.' : `Quedan ${n} averías por encontrar.`} Búscalas con el polímetro y anótalas en <button id="fbFault" class="mini">Averías</button>`; document.getElementById('fbFault').onclick = () => S.averias.diag(); S.m3.clearHelp(); return; }
-    if (r.ok && !S.asm.covered) { fb.className = 'feedback good on'; fb.innerHTML = '<b>El cableado es correcto.</b> Último paso: tapa las canaletas.'; S.m3.clearHelp(); return; }
-    if (r.ok) { fb.className = 'feedback good on'; fb.innerHTML = '<b>Correcto.</b> El montaje coincide con el esquema y las canaletas están tapadas.'; S.m3.clearHelp(); return; }
+    const rw = (r.rollers || []).map(([v, c, sg]) => `<br><small>⚠ ${esc(S.tr(`${v}: el vástago de ${c} no lo toca con el cilindro ${sg === '+' ? 'fuera (+)' : 'dentro (−)'}. Colócalo en el recorrido del vástago (gíralo con R si hace falta).`))}</small>`).join('');
+    if (r.ok && !S.asm.covered) { fb.className = 'feedback good on'; fb.innerHTML = '<b>El cableado es correcto.</b> Último paso: tapa las canaletas.' + rw; S.m3.clearHelp(); return; }
+    if (r.ok) { fb.className = 'feedback good on'; fb.innerHTML = '<b>Correcto.</b> El montaje coincide con el esquema y las canaletas están tapadas.' + rw; S.m3.clearHelp(); return; }
     fb.className = 'feedback bad on';
     fb.innerHTML = `<b>El montaje no coincide con el esquema.</b> ${S.settings.showCount || S.teacher ? `${r.total} ${r.total === 1 ? 'diferencia' : 'diferencias'}.` : ''} ${canHelp ? '<button id="fbHelp" class="mini">Ver qué está mal</button>' : 'Revisa tu cableado.'}`;
+    fb.innerHTML += rw;
     const h = document.getElementById('fbHelp'); if (h) h.onclick = () => S.m3.showHelp(r);
     S.m3.clearHelp();
   }
@@ -423,6 +425,7 @@
     document.getElementById('btnNew').onclick = newDialog;
     document.getElementById('fileIn').onchange = e => { const f = e.target.files[0]; if (!f) return; f.text().then(tryOpen); e.target.value = ''; };
     document.querySelectorAll('[data-mmode]').forEach(b => b.onclick = () => S.m3.setMode(b.dataset.mmode));
+    document.getElementById('btnRot3d').onclick = () => S.m3.rotatePiece();
     document.querySelectorAll('[data-view]').forEach(b => b.onclick = () => S.m3.ready && S.m3.view(b.dataset.view));
     document.getElementById('btnMeter').onclick = () => { if (!S.m3.ready) return; S.meter.show(!S.meter.on); };
     document.getElementById('pmX').onclick = () => S.meter.show(false);

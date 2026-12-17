@@ -154,3 +154,9 @@ En el montaje 3D, el botón «Polímetro» abre un polímetro que hay que config
 
 - Un cable o tubo puede terminar sobre otro cable: se crea un **empalme** (punto negro). También se puede sacar un cable desde uno existente: clic para elegirlo y otro clic en el punto de donde sale.
 - Al borrar un empalme que une dos tramos, vuelven a ser un solo cable. En el montaje 3D no hace falta empalme: basta con unir los aparatos que quedan conectados.
+
+## Finales de carrera: girar y detección real en 3D
+
+- Esquema: además de **Girar (R)**, los símbolos se pueden **Voltear (F)** en espejo para poner el rodillo al otro lado.
+- Montaje 3D: **Girar pieza** (o tecla R, o botón Girar en VR) gira 90° la última pieza tocada de la placa de fluidos.
+- En modo Probar, una válvula de rodillo solo conmuta cuando el vástago de un cilindro toca de verdad su rodillo, y la palanca se mueve. Comprobar avisa si un final de carrera no queda en el recorrido del vástago del cilindro que tiene asignado.

@@ -35,8 +35,8 @@
   const propsOf = tag => PM.get(tag) || {};
   const typeOf = s => { const d = S.SYM[s.k].dev; return d === '*' ? (sch.types && sch.types.get(s.tag)) : d; };
 
-  S.symTerms = s => S.SYM[s.k].terms(s, propsOf(s.tag)).map(([t, x, y]) => { const [rx, ry] = rot(x, y, s.r || 0); return { t, x: s.x + rx, y: s.y + ry, lx: x, ly: y }; });
-  const symBox = s => { const b = typeof S.SYM[s.k].box === 'function' ? S.SYM[s.k].box(s) : S.SYM[s.k].box; const pts = [rot(b[0], b[1], s.r), rot(b[2], b[3], s.r)]; return [Math.min(pts[0][0], pts[1][0]) + s.x, Math.min(pts[0][1], pts[1][1]) + s.y, Math.max(pts[0][0], pts[1][0]) + s.x, Math.max(pts[0][1], pts[1][1]) + s.y]; };
+  S.symTerms = s => S.SYM[s.k].terms(s, propsOf(s.tag)).map(([t, x, y]) => { const fx = s.f ? -x : x, [rx, ry] = rot(fx, y, s.r || 0); return { t, x: s.x + rx, y: s.y + ry, lx: fx, ly: y }; });
+  const symBox = s => { const b = typeof S.SYM[s.k].box === 'function' ? S.SYM[s.k].box(s) : S.SYM[s.k].box; const bx0 = s.f ? -b[2] : b[0], bx1 = s.f ? -b[0] : b[2], pts = [rot(bx0, b[1], s.r), rot(bx1, b[3], s.r)]; return [Math.min(pts[0][0], pts[1][0]) + s.x, Math.min(pts[0][1], pts[1][1]) + s.y, Math.max(pts[0][0], pts[1][0]) + s.x, Math.max(pts[0][1], pts[1][1]) + s.y]; };
   S.nodeOf = (s, t) => s.k === 'nodo' ? '#' + s.id : `${s.tag}:${t}`;
   const termPos = end => { const s = symById(end[0]); if (!s) return null; const t = S.symTerms(s).find(t => t.t === end[1]); return t ? [t.x, t.y] : null; };
   const domOf = (end, seen) => {
@@ -203,7 +203,7 @@
       const bx = symBox(s); const sel = sch.sel && sch.sel.s === s.id;
       h += `<g class="sym${sel ? ' sel' : ''}${act ? ' act' : ''}" data-sym="${s.id}">` +
         `<rect class="hitbox" x="${bx[0] - 4}" y="${bx[1] - 4}" width="${bx[2] - bx[0] + 8}" height="${bx[3] - bx[1] + 8}"/>` +
-        `<g transform="translate(${s.x},${s.y}) rotate(${s.r || 0})">${def.draw(s, st, p)}</g>` +
+        `<g transform="translate(${s.x},${s.y}) rotate(${s.r || 0})${s.f ? ' scale(-1,1)' : ''}">${s.f ? unflipText(def.draw(s, st, p)) : def.draw(s, st, p)}</g>` +
         (s.k === 'red' || s.k === 'nodo' ? '' : `<text class="tag" x="${bx[0] - 6}" y="${s.y + 4}" text-anchor="end">${esc(s.tag || '?')}</text>`);
       S.symTerms(s).forEach(t => {
         const [ox, oy] = rot(t.lx < 0 ? -5 : 5, t.ly < 0 ? 13 : -5, s.r || 0);
@@ -227,7 +227,7 @@
       : sch.place ? 'Haz clic para colocar el símbolo. Esc para cancelar.'
         : sch.wire ? 'Haz clic en otro borne, vía o cable para terminar (sobre un cable se crea un empalme). Clic en el fondo añade un codo. Esc cancela.'
           : sch.sel && sch.sel.w ? 'Vuelve a hacer clic sobre el cable elegido para sacar de ahí un cable o tubo nuevo (empalme). Supr lo borra.'
-            : 'Arrastra símbolos desde la izquierda. Clic en un borne o vía para empezar una conexión. R gira, Supr borra, Ctrl+C y Ctrl+V copian y pegan.';
+            : 'Arrastra símbolos desde la izquierda. Clic en un borne o vía para empezar una conexión. R gira, F voltea, Supr borra, Ctrl+C y Ctrl+V copian y pegan.';
   }
   S.renderSchematic = render;
   // copia del esquema para verlo en el montaje 3D (ventana flotante y lámina en la escena)
@@ -293,7 +293,7 @@
         ${f}
         ${dev ? `<p class="muted small">Bornes y vías de ${esc(s.tag)}: ${dev.termsFor(p).join(', ')}</p>` : ''}
         ${others.length ? `<p class="muted small">También dibujado como: ${others.map(esc).join(', ')}</p>` : ''}
-        ${locked ? '' : `<div class="row"><button id="pRot">Girar (R)</button><button id="pDel" class="danger">Borrar</button></div>`}`;
+        ${locked ? '' : `<div class="row"><button id="pRot">Girar (R)</button><button id="pFlip" title="Espejo: pasa el accionamiento al otro lado">Voltear (F)</button><button id="pDel" class="danger">Borrar</button></div>`}`;
       const tag = el.querySelector('#pTag');
       if (tag) { tag.addEventListener('focus', snapDoc); tag.addEventListener('input', () => { s.tag = tag.value.toUpperCase().replace(/[^A-Z0-9_-]/g, ''); changed(); }); tag.addEventListener('change', renderProps); }
       el.querySelectorAll('select[id^=pp_],input[id^=pp_]').forEach(inp => inp.addEventListener('change', () => {
@@ -306,6 +306,7 @@
       el.querySelectorAll('input[id^=pq_]').forEach(nb => nb.addEventListener('change', () => { const rg = el.querySelector('#pp_' + nb.id.slice(3)); rg.value = Math.max(+rg.min, Math.min(+rg.max, Math.round(+nb.value || 0))); rg.dispatchEvent(new Event('change')); }));
       el.querySelectorAll('input[type=range][id^=pp_]').forEach(rg => rg.addEventListener('input', () => { const nb = el.querySelector('#pq_' + rg.id.slice(3)); if (nb) nb.value = rg.value; }));
       const r = el.querySelector('#pRot'); if (r) r.onclick = rotateSel;
+      const fl = el.querySelector('#pFlip'); if (fl) fl.onclick = flipSel;
       const d = el.querySelector('#pDel'); if (d) d.onclick = deleteSel;
     } else if (sch.sel && sch.sel.w) {
       const w = S.doc.wires.find(x => x.id === sch.sel.w), isE = w && (domOf(w.a) || 'e') === 'e';
@@ -364,6 +365,16 @@
     }
     S.doc.symbols.push(s); sch.sel = { s: s.id }; changed(); renderProps();
   }
+  // símbolo volteado (espejo): los textos se vuelven a poner al derecho
+  function unflipText(svg) {
+    return svg.replace(/<text([^>]*)>/g, (m, a) => {
+      const x = /\bx="([-\d.]+)"/.exec(a), an = /text-anchor="(\w+)"/.exec(a);
+      let b = a.replace(/\bx="[-\d.]+"/, `x="${x ? -x[1] : 0}"`);
+      if (an) b = b.replace(/text-anchor="\w+"/, `text-anchor="${an[1] === 'start' ? 'end' : an[1] === 'end' ? 'start' : 'middle'}"`);
+      return `<text transform="scale(-1,1)"${b}>`;
+    });
+  }
+  function flipSel() { if (S.isLocked() || !sch.sel || !sch.sel.s) return; const s = symById(sch.sel.s); if (!s || s.k === 'nodo') return; snapDoc(); if (s.f) delete s.f; else s.f = true; changed(); }
   function rotateSel() { if (S.isLocked() || !sch.sel || !sch.sel.s) return; const s = symById(sch.sel.s); snapDoc(); s.r = ((s.r || 0) + 90) % 360; changed(); }
   function deleteSel() {
     if (S.isLocked() || !sch.sel) return; snapDoc();
@@ -477,6 +488,7 @@
     if (e.key === 'Escape') { cancelWire(); sch.place = null; render(); }
     else if ((e.key === 'Delete' || e.key === 'Backspace') && sch.mode === 'edit') { e.preventDefault(); deleteSel(); }
     else if ((e.key === 'r' || e.key === 'R') && sch.mode === 'edit' && !e.ctrlKey && !e.metaKey) rotateSel();
+    else if ((e.key === 'f' || e.key === 'F') && sch.mode === 'edit' && !e.ctrlKey && !e.metaKey) flipSel();
     else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); if (!S.isLocked()) sch.undoAct(); }
     else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'c' && sch.mode === 'edit') copySel(e);
     else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'v' && sch.mode === 'edit') pasteClip(e);
@@ -487,7 +499,7 @@
     if (window.getSelection && String(window.getSelection())) return; // deja copiar texto seleccionado
     e.preventDefault();
     const p = Object.assign({}, s.p); delete p.pair; delete p.num;
-    sch.clip = { k: s.k, x: s.x, y: s.y, r: s.r || 0, p };
+    sch.clip = { k: s.k, x: s.x, y: s.y, r: s.r || 0, f: !!s.f, p };
     S.toast(S.tr(`${s.tag} copiado. Pulsa Ctrl+V para pegarlo.`));
   }
   function pasteClip(e) {
@@ -495,7 +507,7 @@
     if (S.isLocked()) { S.toast(S.tr('El esquema está bloqueado por el profesor.')); return; }
     const c = sch.clip; c.x += 40; c.y += 40;
     addSymbol(c.k, c.x, c.y, c.p);
-    const s = symById(sch.sel.s); if (s && c.r) { s.r = c.r; changed(); }
+    const s = symById(sch.sel.s); if (s && (c.r || c.f)) { s.r = c.r; if (c.f) s.f = true; changed(); }
   }
 
   // ---------- paleta ----------

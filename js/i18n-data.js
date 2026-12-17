@@ -680,6 +680,58 @@ window.SENH=window.SENH||{};SENH.i18nLoad({
 "eu": "(esleitu gabe)",
 "en": "(not assigned)"
 },
+"Girar pieza": {
+"eu": "Biratu pieza",
+"en": "Rotate part"
+},
+"Gira 90° la última pieza que has tocado (tecla R). Sirve para orientar los finales de carrera hacia el vástago": {
+"eu": "Ukitu duzun azken pieza 90° biratzen du (R tekla). Ibilbide-amaierak zurtoinera orientatzeko balio du",
+"en": "Rotates the last part you touched by 90° (R key). Use it to point limit valves at the rod"
+},
+"Voltear (F)": {
+"eu": "Irauli (F)",
+"en": "Flip (F)"
+},
+"Espejo: pasa el accionamiento al otro lado": {
+"eu": "Ispilua: eragingailua beste aldera eramaten du",
+"en": "Mirror: moves the actuator to the other side"
+},
+"Arrastra símbolos desde la izquierda. Clic en un borne o vía para empezar una conexión. R gira, F voltea, Supr borra, Ctrl+C y Ctrl+V copian y pegan.": {
+"eu": "Arrastatu ikurrak ezkerretik. Egin klik borne edo bide batean konexio bat hasteko. R-k biratu, F-k irauli, Supr-ek ezabatu, Ctrl+C eta Ctrl+V-k kopiatu eta itsatsi.",
+"en": "Drag symbols from the left. Click a terminal or port to start a connection. R rotates, F flips, Del deletes, Ctrl+C and Ctrl+V copy and paste."
+},
+"Haz clic primero en la pieza que quieres girar.": {
+"eu": "Egin klik lehenik biratu nahi duzun piezan.",
+"en": "First click the part you want to rotate."
+},
+"Solo se pueden girar las piezas de la placa de fluidos y las que van sueltas.": {
+"eu": "Fluido-plakako piezak eta solteko piezak bakarrik biratu daitezke.",
+"en": "Only parts on the fluid board and loose parts can be rotated."
+},
+"{0}: girada no cabe aquí. Apártala un poco y vuelve a girarla.": {
+"eu": "{0}: biratuta ez da hemen sartzen. Apartatu pixka bat eta biratu berriro.",
+"en": "{0}: it does not fit here rotated. Move it a little and rotate it again."
+},
+"{0} girada {1}°": {
+"eu": "{0} {1}° biratuta",
+"en": "{0} rotated {1}°"
+},
+"{0}: el vástago de {1} no lo toca con el cilindro {2}. Colócalo en el recorrido del vástago (gíralo con R si hace falta).": {
+"eu": "{0}: {1}(r)en zurtoinak ez du ukitzen zilindroa {2} dagoenean. Jarri zurtoinaren ibilbidean (biratu R-rekin behar bada).",
+"en": "{0}: the rod of {1} does not touch it with the cylinder {2}. Place it in the rod's path (rotate it with R if needed)."
+},
+"fuera (+)": {
+"eu": "kanpoan (+)",
+"en": "extended (+)"
+},
+"dentro (−)": {
+"eu": "barruan (−)",
+"en": "retracted (−)"
+},
+"Girar": {
+"eu": "Biratu",
+"en": "Rotate"
+},
 "Red de alimentación": {
 "eu": "Elikatze-sarea",
 "en": "Mains supply"

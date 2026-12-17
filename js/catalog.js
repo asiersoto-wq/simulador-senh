@@ -232,7 +232,7 @@
       action: p => p.mando === 'pulsador' ? 'press' : p.mando === 'palanca' ? 'toggle' : null,
       src: () => ({ 3: 'R' }), conduct: s => s.act ? [['1', '2']] : [['2', '3']],
       update: (s, p, ctx, tag) => {
-        const m = p.mando; const a = m === 'pulsador' ? !!s.pressed : m === 'palanca' ? !!s.on : m === 'rodillo' ? atPos(ctx, p.at) : m === 'piloto' ? ctx.pr(tag + ':12') : energ(ctx, tag, 'A1', 'A2');
+        const m = p.mando; const a = m === 'pulsador' ? !!s.pressed : m === 'palanca' ? !!s.on : m === 'rodillo' ? (s.phys != null ? s.phys : atPos(ctx, p.at)) : m === 'piloto' ? ctx.pr(tag + ':12') : energ(ctx, tag, 'A1', 'A2');
         if (a !== !!s.act) { s.act = a; return true; } return false;
       } },
     v52: { name: 'Válvula 5/2', prefix: '1V', dom: 'p', place: 'board', props: ['mando'], mandos: ['pulsador', 'palanca', 'piloto', 'solenoide', 'biestable-piloto', 'biestable-solenoide'], defaults: { mando: 'piloto' },

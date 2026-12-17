@@ -94,7 +94,7 @@
     const d = side;
     if (kind === 'pulsador') { g.add(cyl(0.35, 1.2, MAT.dark, x + d * 0.6, 0, z, 'x')); const b = cyl(0.8, 0.5, mat('#2f9e44'), x + d * 1.4, 0, z, 'x'); g.add(b); g.userData.btn = b; return 1.7; }
     if (kind === 'palanca') { g.add(box(1, 1.4, 1.4, MAT.dark, x + d * 0.5, 0, z)); const l = new T.Group(); l.position.set(x + d * 0.5, 0.7, z); l.add(box(0.3, 3, 0.3, MAT.dark, 0, 1.5, 0)); l.add(cyl(0.45, 0.6, mat('#d22d2d'), 0, 3.1, 0)); g.add(l); g.userData.lev = l; return 1; }
-    if (kind === 'rodillo') { g.add(box(1.2, 1, 1, MAT.dark, x + d * 0.6, 0, z)); const l = new T.Group(); l.position.set(x + d * 1.1, 0, z); l.add(box(1.8, 0.3, 0.3, MAT.alu, d * 0.9, 0, 0)); l.add(cyl(0.45, 0.4, MAT.dark, d * 1.8, 0, 0, 'z')); g.add(l); g.userData.roller = l; return 2.8; }
+    if (kind === 'rodillo') { g.add(box(1.2, 1, 1, MAT.dark, x + d * 0.6, 0, z)); const l = new T.Group(); l.position.set(x + d * 1.1, 0, z); l.add(box(1.8, 0.3, 0.3, MAT.alu, d * 0.9, 0, 0)); l.add(cyl(0.45, 0.4, MAT.dark, d * 1.8, 0, 0, 'z')); g.add(l); g.userData.roller = l; g.userData.wheel = new T.Vector3(x + d * 2.9, 0, z); return 2.8; }
     if (kind === 'piloto') { g.add(box(1, 2, 2, MAT.alu, x + d * 0.5, 0, z)); return 1; }
     if (kind === 'solenoide') { solenoid(g, d, x + d * 1.2, z); return 2.4; }
     if (kind === 'muelle') { g.add(cyl(0.7, 1.2, MAT.alu, x + d * 0.6, 0, z, 'x')); return 1.2; }
@@ -435,7 +435,7 @@
       const r = cylinder(g, tag, true, 'p'), rod = g.userData.rod;
       g.add(box(3.2, 4.4, 1.4, MAT.alu, -2 + 5.6, 0, 0.9));
       [-1.6, 1.6].forEach(y => rod.add(cyl(0.3, 9, MAT.chrome, -3.5, y, -0.4, 'x')));
-      rod.add(box(0.7, 4.4, 3.2, MAT.dark, 1.2, 0, -0.2));
+      rod.add(box(0.7, 4.4, 3.2, MAT.dark, 1.2, 0, -0.2)); rod.userData.hw = 2.3;
       return r;
     },
     csv(g, tag) {
@@ -443,7 +443,7 @@
       g.add(box(1.2, 2.6, 2.6, MAT.dark, -9.4, 0, 1.3)); g.add(box(1.2, 2.6, 2.6, MAT.dark, 9.4, 0, 1.3));
       const car = new T.Group(); car.position.set(-4, 0, 1.3); g.add(car);
       car.add(box(3.4, 2.8, 3, mat('#3b6ea8'), 0, 0, 0.2)); car.add(box(3.6, 3.2, 0.3, MAT.alu, 0, 0, 1.85));
-      g.userData.rod = car;
+      g.userData.rod = car; car.userData.tip = 1.8; car.userData.hw = 1.5;
       screw(g, 'A', -9.4, 0, 2.6, false, 'p'); screw(g, 'B', 9.4, 0, 2.6, false, 'p');
       g.add(label(tag, 2, 0.8, 0, -2.2, 0.05, { size: 70 }));
       return { w: 20.4, h: 4.4 };
@@ -454,7 +454,7 @@
       [-14.5, -6.5, 4.0].forEach(x => g.add(box(1.0, R * 2 + 0.4, R * 2 + 0.4, MAT.dark, x, 0, R + 0.3)));
       const rod = new T.Group(); rod.position.set(4.0, 0, R + 0.3); g.add(rod);
       rod.add(cyl(0.4, 9, MAT.chrome, -3.5, 0, 0, 'x')); rod.add(cyl(0.7, 0.8, MAT.dark, 1.2, 0, 0, 'x'));
-      g.userData.rod = rod;
+      g.userData.rod = rod; rod.userData.tip = 1.6; rod.userData.hw = 0.8;
       screw(g, 'A2', -13.2, 0, R * 2 + 0.6, false, 'p'); screw(g, 'B2', -7.8, 0, R * 2 + 0.6, false, 'p');
       screw(g, 'A1', -5.0, 0, R * 2 + 0.6, false, 'p'); screw(g, 'B1', 2.6, 0, R * 2 + 0.6, false, 'p');
       g.add(label(tag, 2, 0.8, -4, -R - 0.9, 0.05, { size: 70 }));
@@ -636,7 +636,7 @@
     g.add(box(1.2, R * 2 + 0.4, R * 2 + 0.4, MAT.dark, -2 - L / 2, 0, R + 0.3)); g.add(box(1.2, R * 2 + 0.4, R * 2 + 0.4, MAT.dark, -2 + L / 2, 0, R + 0.3));
     const rod = new T.Group(); rod.position.set(-2 + L / 2, 0, R + 0.3); g.add(rod);
     rod.add(cyl(dom === 'h' ? 0.55 : 0.4, 9, MAT.chrome, -3.5 + 0.0, 0, 0, 'x')); rod.add(cyl(0.7, 0.8, MAT.dark, 1.2, 0, 0, 'x'));
-    g.userData.rod = rod;
+    g.userData.rod = rod; rod.userData.tip = 1.6; rod.userData.hw = 0.8;
     if (double !== 'r') screw(g, 'A', -2 - L / 2 + 1.6, 0, R * 2 + 0.6, false, dom);
     if (double) screw(g, 'B', -2 + L / 2 - 1.6, 0, R * 2 + 0.6, false, dom);
     g.add(label(tag, 2, 0.8, -2, -R - 0.9, 0.05, { size: 70 }));
@@ -813,6 +813,7 @@
     window.addEventListener('keydown', e => {
       if (S.activeTab !== 'm3d' || e.target.closest('input,select,textarea') || !document.getElementById('modal').hidden) return;
       if (e.key === 'Escape') { if (m3.ductMode && !m3.ductStart) m3.setDuctMode(false); else if (m3.ductStart) { m3.ductStart = null; ductPreview(null); } cancelPending(); }
+      if ((e.key === 'r' || e.key === 'R') && m3.mode === 'mount' && !e.ctrlKey && !e.metaKey) m3.rotatePiece();
       if ((e.key === 'Delete' || e.key === 'Backspace') && m3.selConn) { e.preventDefault(); m3.deleteConn(m3.selConn); }
       else if ((e.key === 'Delete' || e.key === 'Backspace') && m3.selDuct) { e.preventDefault(); m3.deleteDuct(m3.selDuct); }
     });
@@ -953,7 +954,7 @@
     btn('exit', 'Salir VR', 1050, 10, 220, 110, false);
     Object.entries(S.CABLE).forEach(([k, c], i) => btn('col:' + k, k.split('-')[0], 10 + i * 148, 135, 140, 90, m3.color === k, c));
     btn('duct', 'Canaleta', 900, 135, 95, 90, !!m3.ductMode); btn('cover', 'Tapas', 1000, 135, 95, 90, !!S.asm.covered);
-    btn('del', 'Borrar', 1100, 135, 170, 90, !!(m3.selConn || m3.selDuct));
+    btn('del', 'Borrar', 1100, 135, 80, 90, !!(m3.selConn || m3.selDuct)); btn('rot', 'Girar', 1185, 135, 85, 90, false);
     g.fillStyle = '#f1f3f5'; g.font = '500 38px Arial'; g.textAlign = 'left'; g.textBaseline = 'middle';
     const xt = String(S.tr(xr.text)); g.fillText(xt.slice(0, 62), 16, 290); if (xt.length > 62) g.fillText(xt.slice(62, 124), 16, 335);
     xr.menu.material.map.needsUpdate = true;
@@ -978,6 +979,7 @@
     else if (b.id === 'help') { el('btnHelp').click(); m3.vrSay(m3.last ? `${m3.last.wrong.length} conexiones mal (en rojo), ${m3.last.missing.length} que faltan (en naranja), ${m3.last.unmounted.length} aparatos sin montar.` : ''); }
     else if (b.id === 'exit') { const s = renderer.xr.getSession(); if (s) s.end(); }
     else if (b.id === 'del') { if (m3.selConn) m3.deleteConn(m3.selConn); else if (m3.selDuct) m3.deleteDuct(m3.selDuct); }
+    else if (b.id === 'rot') m3.rotatePiece();
     else if (b.id === 'duct') m3.setDuctMode(!m3.ductMode);
     else if (b.id === 'cover') m3.setCovered(!S.asm.covered);
     else if (b.id === 'meter') S.meter.show(!S.meter.on);
@@ -1074,16 +1076,70 @@
       const p = S.asm.pos[k]; if (!p) return;
       if (p.host && S.asm.pos[p.host]) { const h = S.asm.pos[p.host]; g.position.set(h.x, h.y, 9.35); }
       else g.position.set(p.x, p.y, 0);
+      g.rotation.z = p.host ? 0 : (p.r || 0) * Math.PI / 180;
     });
     scene.updateMatrixWorld();
     m3.screwIdx = new Map();
     Object.values(m3.groups).forEach(g => Object.entries(g.userData.screws).forEach(([t, s]) => m3.screwIdx.set(g.userData.tag + ':' + t, s)));
   }
-  function dimOf(k) { return m3.groups[k] ? m3.groups[k].userData.dim : { w: 4, h: 4 }; }
+  function dimOf(k) {
+    const d = m3.groups[k] ? m3.groups[k].userData.dim : { w: 4, h: 4 }, p = S.asm.pos[k];
+    return p && p.r && p.r % 180 ? { w: d.h, h: d.w } : d; // pieza girada 90°: ancho y alto se cambian
+  }
+  const canRotate = k => m3.groups[k] && ['board', 'free'].includes(placeOf(m3.groups[k].userData.build));
+  m3.rotatePiece = key => {
+    key = key || m3.lastKey;
+    const say = t => { S.toast(t); if (renderer && renderer.xr.isPresenting) m3.vrSay(t); };
+    if (!key || !m3.groups[key] || !S.asm.pos[key]) return say('Haz clic primero en la pieza que quieres girar.');
+    if (!canRotate(key)) return say('Solo se pueden girar las piezas de la placa de fluidos y las que van sueltas.');
+    const p = S.asm.pos[key], r0 = p.r || 0; p.r = (r0 + 90) % 360;
+    if (mounted(key) && overlaps(key, p.x, p.y, dimOf(key))) { p.r = r0; return say(`${m3.groups[key].userData.tag}: girada no cabe aquí. Apártala un poco y vuelve a girarla.`); }
+    if (!p.r) delete p.r;
+    placeAll(); rebuildConns(); refreshState(); S.emit('asm');
+    say(`${m3.groups[key].userData.tag} girada ${p.r || 0}°`);
+  };
+  // ---------- finales de carrera: el vástago acciona el rodillo si lo toca de verdad ----------
+  const _v = () => new T.Vector3();
+  function rodTips() {
+    const out = [];
+    Object.entries(m3.groups).forEach(([k, g]) => {
+      const rod = g.userData.rod; if (!rod || !mounted(k)) return;
+      g.updateMatrixWorld(true);
+      const tip = rod.userData.tip || 1.6, T0 = rod.localToWorld(_v().set(tip, 0, 0)), ax = rod.localToWorld(_v().set(tip + 1, 0, 0)).sub(T0).normalize();
+      const x0 = rod.userData.x0 != null ? rod.userData.x0 : rod.position.x;
+      const at = x => { const w = g.localToWorld(_v().set(x0 + 8 * x + tip, rod.position.y, rod.position.z)); return w; };
+      out.push({ key: k, tag: g.userData.tag, T: T0, ax, hw: rod.userData.hw || 0.8, at });
+    });
+    return out;
+  }
+  const touches = (W, T, ax, hw) => { const d = W.clone().sub(T), al = d.dot(ax), lat = d.clone().sub(ax.clone().multiplyScalar(al)); return al >= -1.0 && al <= 0.9 && Math.hypot(lat.x, lat.y) < hw + 0.6 && Math.abs(lat.z) < 2.5; };
+  function wheelWorld(g) { g.updateMatrixWorld(true); return g.localToWorld(g.userData.wheel.clone()); }
+  function physRollers(d) {
+    const tips = rodTips();
+    Object.values(m3.groups).forEach(g => {
+      const u = g.userData; if (!u.wheel || !d[u.tag]) return;
+      if (!mounted(u.key)) { d[u.tag].st.phys = false; return; }
+      const W = wheelWorld(g); d[u.tag].st.phys = tips.some(t => touches(W, t.T, t.ax, t.hw));
+    });
+  }
+  // aviso de Comprobar: finales de carrera que el vástago de su cilindro no llega a tocar
+  m3.rollerIssues = () => {
+    const tips = rodTips(), out = [];
+    pieces().forEach(pc => {
+      const g = m3.groups[pc.key]; if (!g || !g.userData.wheel || !pc.p.at || pc.p.at[0] === '@') return;
+      const cylTag = pc.p.at.slice(0, -1), sign = pc.p.at.slice(-1), t = tips.find(t => t.tag === cylTag);
+      if (!t || !mounted(pc.key)) return;
+      const W = wheelWorld(g), T = t.at(sign === '+' ? 1 : 0);
+      if (!touches(W, T, t.ax, t.hw)) out.push([pc.tag, cylTag, sign]);
+    });
+    return out;
+  };
   function overlaps(key, x, y, dim) {
     if (placeOf(m3.groups[key] ? m3.groups[key].userData.build : '') === 'front' && S.asm.pos[key] && S.asm.pos[key].host) return false;
     return Object.entries(S.asm.pos).some(([k, p]) => {
       if (k === key || !m3.groups[k] || p.host) return false; const d = dimOf(k);
+      const ua = m3.groups[key] && m3.groups[key].userData, ub = m3.groups[k].userData;
+      if (ua && ((ua.wheel && ub.rod) || (ua.rod && ub.wheel))) return false; // el rodillo de un final de carrera puede quedar sobre el recorrido del vástago
       return Math.abs(p.x - x) < (d.w + dim.w) / 2 + 0.1 && Math.abs(p.y - y) < (d.h + dim.h) / 2 + 0.1;
     });
   }
@@ -1096,7 +1152,7 @@
   function inside(r, p, d) { return p.x - d.w / 2 >= r.x0 - 0.01 && p.x + d.w / 2 <= r.x1 + 0.01 && p.y - d.h / 2 >= r.y0 - 0.01 && p.y + d.h / 2 <= r.y1 + 0.01; }
   function mounted(key) {
     const p = S.asm.pos[key], g = m3.groups[key]; if (!p || !g) return false;
-    const place = placeOf(g.userData.build), d = g.userData.dim;
+    const place = placeOf(g.userData.build), d = dimOf(key);
     if (place === 'free') return true;
     if (place === 'front') return !!(p.host && m3.groups[p.host] && mounted(p.host));
     if (place === 'board') return inside(BOARD, p, d);
@@ -1185,6 +1241,7 @@
       list.forEach(pc => { if (pc.build !== 'kmaux') d[pc.tag] = { type: pc.type, st: stOf(pc.tag, pc.type), p: simP(pc) }; });
       const pw0 = {}; list.forEach(pc => { if (pc.type === 'usr') pw0[pc.tag] = !!stOf(pc.tag).pw; });
       Object.entries(d).forEach(([tag, v]) => { if (v.type === 'km') v.st.noAux = !(S.asm.pos[tag + '+aux'] && mounted(tag + '+aux')); });
+      physRollers(d);
       const now = (performance.now() - (m3.t0 || 0)) / 1000;
       m3.sim = S.simulate(d, simWires(now), now, dt || 0, null, S.averias && S.averias.fx(now)); m3.simDevs = d;
       // un USR10 que se acaba de guardar arranca con la nueva configuración al volver a darle tensión
@@ -1341,7 +1398,7 @@
     if (key) {
       const p = planePoint(), pos = S.asm.pos[key];
       const ref = pos.host ? S.asm.pos[pos.host] : pos;
-      m3.drag = { key, ox: p ? p.x - ref.x : 0, oy: p ? p.y - ref.y : 0, moved: false };
+      m3.drag = { key, ox: p ? p.x - ref.x : 0, oy: p ? p.y - ref.y : 0, moved: false }; m3.lastKey = key;
       if (m3.selConn) { m3.selConn = null; rebuildConns(); m3.renderSide(); }
     }
     return true;
@@ -1352,7 +1409,7 @@
     if (m3.ductMode) { hover(null); if (m3.ductStart) { const p = planePoint(); if (p) ductPreview(ductFrom(m3.ductStart, p)); } return; }
     if (m3.drag) {
       const p = planePoint(); if (!p) return;
-      const key = m3.drag.key, g = m3.groups[key], dim = g.userData.dim, place = placeOf(g.userData.build), pos = S.asm.pos[key];
+      const key = m3.drag.key, g = m3.groups[key], dim = dimOf(key), place = placeOf(g.userData.build), pos = S.asm.pos[key];
       let x = Math.round((p.x - m3.drag.ox) / 0.9) * 0.9, y = p.y - m3.drag.oy;
       if (place === 'front') {
         const hostKey = Object.keys(m3.groups).find(k => m3.groups[k].userData.build === 'km' && Math.abs(S.asm.pos[k].x - x) < 3 && Math.abs(S.asm.pos[k].y - y) < 4 &&
@@ -1403,6 +1460,7 @@
     const unmounted = Object.keys(m3.groups).filter(k => !mounted(k));
     const r = S.compare(S.schemWires(), S.asm.cables.concat(virtualConns()).map(c => Object.assign({}, c, { a: normNode(c.a), b: normNode(c.b) })));
     r.unmounted = unmounted; r.schemErrors = errors;
+    r.rollers = m3.rollerIssues();
     r.cfg = pieces().filter(pc => pc.type === 'usr').map(pc => [pc.tag, S.usrFw.diff(pc.tag, pc.p)]).filter(x => x[1]);
     r.total = r.wrong.length + r.missing.length + unmounted.length + r.cfg.length;
     r.ok = r.total === 0 && !errors.length && S.schemWires().length > 0;
