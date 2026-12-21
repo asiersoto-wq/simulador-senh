@@ -1116,12 +1116,17 @@
   const touches = (W, T, ax, hw) => { const d = W.clone().sub(T), al = d.dot(ax), lat = d.clone().sub(ax.clone().multiplyScalar(al)); return al >= -1.0 && al <= 0.9 && Math.hypot(lat.x, lat.y) < hw + 0.6 && Math.abs(lat.z) < 2.5; };
   function wheelWorld(g) { g.updateMatrixWorld(true); return g.localToWorld(g.userData.wheel.clone()); }
   function physRollers(d) {
-    const tips = rodTips();
+    const tips = rodTips(), sl = slotsFor(), loose = [];
     Object.values(m3.groups).forEach(g => {
       const u = g.userData; if (!u.wheel || !d[u.tag]) return;
       if (!mounted(u.key)) { d[u.tag].st.phys = false; return; }
-      const W = wheelWorld(g); d[u.tag].st.phys = tips.some(t => touches(W, t.T, t.ax, t.hw));
+      const W = wheelWorld(g), hit = tips.some(t => touches(W, t.T, t.ax, t.hw));
+      // en su recuadro (o tocando un vástago): lo acciona el vástago de verdad; si no, se usa la posición del cilindro y se avisa
+      const q = sl[u.key], p = S.asm.pos[u.key], inSlot = q && p && Math.hypot(p.x - q.x, p.y - q.y) < 0.6 && (p.r || 0) === q.r;
+      if (hit || inSlot) d[u.tag].st.phys = hit;
+      else { delete d[u.tag].st.phys; if (q) loose.push(u.tag); }
     });
+    m3.looseRollers = loose;
   }
   // huecos para los finales de carrera: dónde tiene que ir cada válvula de rodillo para que la toque el vástago de su cilindro
   function slotsFor() {
@@ -1288,6 +1293,7 @@
       physRollers(d);
       const now = (performance.now() - (m3.t0 || 0)) / 1000;
       m3.sim = S.simulate(d, simWires(now), now, dt || 0, null, S.averias && S.averias.fx(now)); m3.simDevs = d;
+      if (m3.looseRollers && m3.looseRollers.length) m3.sim.notes.push(S.tr(`Finales de carrera fuera de su recuadro: ${m3.looseRollers.join(', ')}. Funcionan según la posición del cilindro; colócalos en su recuadro para que los toque el vástago.`));
       // un USR10 que se acaba de guardar arranca con la nueva configuración al volver a darle tensión
       if (Object.keys(pw0).filter(tag => { const now = !!stOf(tag).pw; if (now !== pw0[tag]) { S.usrFw.power(tag, now); return true; } }).length) setTimeout(() => m3.renderSide());
     } else m3.sim = null;

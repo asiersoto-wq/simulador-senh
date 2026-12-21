@@ -732,6 +732,10 @@ window.SENH=window.SENH||{};SENH.i18nLoad({
 "eu": "Biratu",
 "en": "Rotate"
 },
+"Finales de carrera fuera de su recuadro: {0}. Funcionan según la posición del cilindro; colócalos en su recuadro para que los toque el vástago.": {
+"eu": "Ibilbide-amaierak beren laukitik kanpo: {0}. Zilindroaren posizioaren arabera dabiltza; jarri beren laukian zurtoinak uki ditzan.",
+"en": "Limit valves outside their box: {0}. They work from the cylinder position; place them in their box so the rod touches them."
+},
 "Red de alimentación": {
 "eu": "Elikatze-sarea",
 "en": "Mains supply"

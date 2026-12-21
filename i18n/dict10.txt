@@ -11,3 +11,4 @@ Solo se pueden girar las piezas de la placa de fluidos y las que van sueltas. ||
 fuera (+) ||| kanpoan (+) ||| extended (+)
 dentro (−) ||| barruan (−) ||| retracted (−)
 Girar ||| Biratu ||| Rotate
+Finales de carrera fuera de su recuadro: {0}. Funcionan según la posición del cilindro; colócalos en su recuadro para que los toque el vástago. ||| Ibilbide-amaierak beren laukitik kanpo: {0}. Zilindroaren posizioaren arabera dabiltza; jarri beren laukian zurtoinak uki ditzan. ||| Limit valves outside their box: {0}. They work from the cylinder position; place them in their box so the rod touches them.
