@@ -12,3 +12,4 @@ fuera (+) ||| kanpoan (+) ||| extended (+)
 dentro (−) ||| barruan (−) ||| retracted (−)
 Girar ||| Biratu ||| Rotate
 Finales de carrera fuera de su recuadro: {0}. Funcionan según la posición del cilindro; colócalos en su recuadro para que los toque el vástago. ||| Ibilbide-amaierak beren laukitik kanpo: {0}. Zilindroaren posizioaren arabera dabiltza; jarri beren laukian zurtoinak uki ditzan. ||| Limit valves outside their box: {0}. They work from the cylinder position; place them in their box so the rod touches them.
+{0}: la vía {1} está sin tubo y el aire sale directo a la atmósfera. ||| {0}: {1} bideak ez du hodirik eta airea zuzenean atmosferara ateratzen da. ||| {0}: port {1} has no tube and the air exhausts straight to atmosphere.

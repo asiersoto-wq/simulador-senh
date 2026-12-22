@@ -726,6 +726,8 @@
     if (fx && fx.pending) res.pending = true;
     if (it >= 60) { res.osc = true; res.notes.push('El circuito oscila: revisa los enclavamientos.'); }
     const ctx = ctxOf(res.pot);
+    // una vía de un actuador sin ningún tubo está abierta a la atmósfera: escapa como si fuese a escape
+    const vent = n => ctx.vent(n) || !base.has(n);
     for (const [n, set] of res.pot) if (set.has('P') && set.has('R')) res.leak = n;
     if (res.leak) res.notes.push(`Escape de aire en ${res.leak.split(':')[0]}: la presión sale directa a escape.`);
     for (const [tag, d] of Object.entries(devices)) {
@@ -769,11 +771,11 @@
         d.st.run = res.run[tag]; d.st.conn = conn; res.conn = res.conn || {}; res.conn[tag] = conn;
       }
       if (def.sensor) res.en[tag] = !!(d.st.pw && d.st.det);
-      if (d.type === 'motp') { const a = ctx.pr(tag + ':1'), b = ctx.pr(tag + ':2'); res.run[tag] = a && !b ? 1 : b && !a ? -1 : 0; d.st.run = res.run[tag]; }
+      if (d.type === 'motp') { const a = ctx.pr(tag + ':1') && vent(tag + ':2'), b = ctx.pr(tag + ':2') && vent(tag + ':1'); res.run[tag] = a ? 1 : b ? -1 : 0; d.st.run = res.run[tag]; }
       if (def.cyl === 'multi') {
         // dos cilindros en serie: el trasero (A2/B2) da 2/3 de la carrera y el delantero (A1/B1) 1/3
         const part = (a, b, key, len) => {
-          const pa = tag + ':' + a, pb = tag + ':' + b, dir = ctx.pr(pa) && ctx.vent(pb) ? 1 : ctx.pr(pb) && ctx.vent(pa) ? -1 : 0, x0 = d.st[key] || 0;
+          const pa = tag + ':' + a, pb = tag + ':' + b, dir = ctx.pr(pa) && vent(pb) ? 1 : ctx.pr(pb) && vent(pa) ? -1 : 0, x0 = d.st[key] || 0;
           d.st[key] = Math.min(1, Math.max(0, x0 + dir * dt / len));
           if ((dir > 0 && x0 < 1) || (dir < 0 && x0 > 0)) res.pending = true;
           return dir;
@@ -782,7 +784,7 @@
         d.st.x = (d.st.x1 || 0) / 3 + 2 * (d.st.x2 || 0) / 3; d.st.dir = d1 || d2; d.st.speed = 1;
       } else if (def.cyl) {
         const A = tag + ':A', B = tag + ':B', rev = def.cyl === 'single_r', single = def.cyl === 'single' || rev;
-        const dir = def.cyl === 'single' ? (ctx.pr(A) ? 1 : ctx.vent(A) ? -1 : 0) : rev ? (ctx.pr(B) ? -1 : ctx.vent(B) ? 1 : 0) : (ctx.pr(A) && ctx.vent(B) ? 1 : ctx.pr(B) && ctx.vent(A) ? -1 : 0);
+        const dir = def.cyl === 'single' ? (ctx.pr(A) ? 1 : vent(A) ? -1 : 0) : rev ? (ctx.pr(B) ? -1 : vent(B) ? 1 : 0) : (ctx.pr(A) && vent(B) ? 1 : ctx.pr(B) && vent(A) ? -1 : 0);
         const x0 = d.st.x || 0, stroke = d.type === 'hcd' ? 2.2 : 1.4;
         // reguladores de caudal en el camino de entrada o de salida del aire
         const apOf = v => { const t = devices[v]; return t.st.ap != null ? t.st.ap : +(t.p.ap != null ? t.p.ap : 100); };
@@ -803,6 +805,7 @@
         d.st.speed = speed;
         d.st.x = Math.min(1, Math.max(0, x0 + dir * speed * dt / stroke));
         d.st.dir = dir;
+        if (!single && dir && !base.has(dir > 0 ? B : A)) res.notes.push(`${tag}: la vía ${dir > 0 ? 'B' : 'A'} está sin tubo y el aire sale directo a la atmósfera.`);
         if (speed > 0 && ((dir > 0 && x0 < 1) || (dir < 0 && x0 > 0))) res.pending = true;
       }
     }

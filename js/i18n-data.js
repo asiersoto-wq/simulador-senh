@@ -736,6 +736,10 @@ window.SENH=window.SENH||{};SENH.i18nLoad({
 "eu": "Ibilbide-amaierak beren laukitik kanpo: {0}. Zilindroaren posizioaren arabera dabiltza; jarri beren laukian zurtoinak uki ditzan.",
 "en": "Limit valves outside their box: {0}. They work from the cylinder position; place them in their box so the rod touches them."
 },
+"{0}: la vía {1} está sin tubo y el aire sale directo a la atmósfera.": {
+"eu": "{0}: {1} bideak ez du hodirik eta airea zuzenean atmosferara ateratzen da.",
+"en": "{0}: port {1} has no tube and the air exhausts straight to atmosphere."
+},
 "Red de alimentación": {
 "eu": "Elikatze-sarea",
 "en": "Mains supply"
