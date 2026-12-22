@@ -196,41 +196,56 @@
     usr(g, tag) { return usr10(g, tag); },
     // Siemens S7-1200 (1214C: 110 × 100 × 75 mm; 1215C: 130 mm de ancho). Se dibuja algo más ancho que el real para que se puedan
     // cablear con comodidad sus 20 bornes de arriba (alimentación, fuente de sensores, 1M e I0.0-I1.5) y los 12 de abajo (comunes y Q0.0-Q1.1)
-    plc(g, tag, p) {
-      p = p || {}; const cpu = p.cpu || '1214dc', W = cpu === '1215dc' ? 15.5 : 14, H = 10, D = 7.5;
-      const body = mat('#40464c'), front = mat('#596067'), strip = mat('#2c3035'), flap = mat('#7b858e');
-      g.add(box(W, H, D - 0.6, body, 0, 0, (D - 0.6) / 2));
-      g.add(box(W - 0.3, H - 3.6, 0.7, front, 0, 0, D - 0.25));
-      g.add(box(W - 0.3, 1.55, 0.5, strip, 0, 4.0, D - 0.6)); g.add(box(W - 0.3, 1.55, 0.5, strip, 0, -4.0, D - 0.6));
-      g.add(box(W - 0.3, 0.25, 0.9, flap, 0, 4.95, D - 0.75)); g.add(box(W - 0.3, 0.25, 0.9, flap, 0, -4.95, D - 0.75));
-      const lbl = (t, x, y, lw, opt) => { const l = label(t, lw, 0.34, x, y, D + 0.11, Object.assign({ size: 76, fg: '#f1f3f5', pw: Math.round(128 * lw / 0.34), ph: 128 }, opt || {})); l.raycast = () => { }; g.add(l); return l; };
+    plc(g, tag, p) { // SIMATIC S7-1200: carcasa gris azulada, bornes extraíbles arriba y abajo, franja de LEDs y tapa central
+      p = p || {}; const cpu = p.cpu || '1214dc', W = cpu === '1215dc' ? 15.5 : 14, H = 10.4, D = 7.5;
+      const shell = mat('#8e9aa3', { roughness: 0.75 }), shellD = mat('#7b868f', { roughness: 0.75 }), band = mat('#a3adb5', { roughness: 0.6 }),
+        conn = mat('#3b4045', { roughness: 0.7 }), groove = mat('#5d666e'), vent = mat('#2d3237');
+      // cuerpo y frente escalonado (la parte de los bornes queda más atrás)
+      g.add(box(W, H, D - 1.4, shellD, 0, 0, (D - 1.4) / 2));
+      g.add(box(W - 0.2, 6.2, 1.4, shell, 0, 0, D - 0.7));
+      // rejilla de ventilación en la cara superior
+      for (let k = 0; k < 14; k++) g.add(box(0.28, 0.08, D - 2.2, vent, -W / 2 + 0.9 + k * (W - 1.8) / 13, H / 2 + 0.01, (D - 1.4) / 2));
+      // franja de LEDs (con tapa abatible) y franja de la tarjeta de memoria
+      g.add(box(W - 0.15, 1.45, 0.18, band, 0, 0.55, D + 0.09));
+      g.add(box(W - 0.15, 0.06, 0.22, groove, 0, 1.28, D + 0.1)); g.add(box(W - 0.15, 0.06, 0.22, groove, 0, -0.18, D + 0.1));
+      g.add(box(W - 0.15, 0.06, 0.22, groove, 0, -1.55, D + 0.1));
+      g.add(box(3.6, 2.75, 0.12, band, -W / 2 + 3.9, -0.1, D + 0.13)); // tapa de la tarjeta SD
+      g.add(box(0.06, 2.75, 0.2, groove, -W / 2 + 2.1, -0.1, D + 0.12)); g.add(box(0.06, 2.75, 0.2, groove, -W / 2 + 5.7, -0.1, D + 0.12));
+      // bornes extraíbles: regleta oscura arriba y abajo con los tornillos de frente
+      const strip = y => { g.add(box(W - 0.5, 1.6, 1.0, conn, 0, y, D - 1.45)); g.add(box(W - 0.5, 0.35, 1.2, shell, 0, y + (y > 0 ? 0.95 : -0.95), D - 1.35)); };
+      strip(4.05); strip(-4.05);
+      const lbl = (t, x, y, lw, opt, z) => { const l = label(t, lw, 0.34, x, y, z || D + 0.23, Object.assign({ size: 76, fg: '#1d2226', pw: Math.round(128 * lw / 0.34), ph: 128 }, opt || {})); l.raycast = () => { }; g.add(l); return l; };
       const row = (terms, y, below) => {
         const pitch = (W - 1.2) / (terms.length - 1), x0 = -(W - 1.2) / 2, xs = {};
         terms.forEach((t, k) => {
-          const x = x0 + k * pitch; xs[t] = x; screwSmall(g, t, x, y, D - 0.35);
+          const x = x0 + k * pitch; xs[t] = x; screwSmall(g, t, x, y, D - 0.95);
           const shown = t === 'L+S' ? 'L+' : t === 'MS' ? 'M' : t;
-          lbl(shown, x, y + (below ? 1 : -1) * (k % 2 ? 1.25 : 0.82), Math.max(0.5, 0.2 * shown.length + 0.14), { bg: 'rgba(20,22,25,0.85)' });
+          lbl(shown, x, y + (k % 2 ? -0.55 : 0.55), Math.max(0.5, 0.2 * shown.length + 0.14), { fg: '#f1f3f5', bg: 'rgba(20,22,25,0.9)' }, D - 0.93);
         });
         return xs;
       };
       const top = row([...S.plcPower(cpu), 'L+S', 'MS', '1M', ...S.PLC_DI], 4.05, false);
       const bot = row([...S.plcCommons(cpu), ...S.PLC_DQ], -4.05, true);
-      // LED de entradas y salidas sobre su borne
-      const ledM = c => mat('#1b1e21', { emissive: c, emissiveIntensity: 0 });
+      // logotipo y modelo
+      lbl('SIEMENS', -W / 2 + 1.7, 2.55, 2.4, { size: 80, fg: '#ffffff', bg: '#009999' });
+      lbl('SIMATIC', W / 2 - 1.6, 2.75, 2.4, { size: 70, fg: '#2b3238' }); lbl('S7-1200', W / 2 - 1.6, 2.35, 2.4, { size: 70, fg: '#2b3238' });
+      lbl((S.PLC_NAME[cpu] || '').replace(/\s*\(.*$/, ''), W / 2 - 2.6, -1.0, 4.0, { size: 70, fg: '#2b3238' });
+      lbl(tag, -W / 2 + 3.9, -0.9, 1.6, { size: 90, fg: '#1b1e21', bg: '#e9ecef' });
+      // LED de entradas y salidas en la franja, con su número
+      const ledM = c => mat('#30363b', { emissive: c, emissiveIntensity: 0 });
       g.userData.plcI = {}; g.userData.plcQ = {};
-      S.PLC_DI.forEach(a => { const l = box(0.34, 0.22, 0.12, ledM('#2bd94a'), top[a], 2.2, D + 0.13); g.add(l); g.userData.plcI[a] = l; });
-      S.PLC_DQ.forEach(a => { const l = box(0.34, 0.22, 0.12, ledM('#2bd94a'), bot[a], -2.2, D + 0.13); g.add(l); g.userData.plcQ[a] = l; });
-      lbl('DI a', (top['I0.0'] + top['I0.7']) / 2, 1.75, 1.1, { fg: '#cfd4d9' }); lbl('DI b', (top['I1.0'] + top['I1.5']) / 2, 1.75, 1.1, { fg: '#cfd4d9' });
-      lbl(S.plcAC(cpu) ? 'DQ a  (relé)' : 'DQ a  24 VDC', (bot[S.PLC_DQ[0]] + bot[S.PLC_DQ[7]]) / 2, -1.75, 2.6, { fg: '#cfd4d9' });
-      // estado de la CPU
-      const x0 = -W / 2 + 0.9;
-      g.userData.plcRun = box(0.42, 0.26, 0.12, ledM('#2bd94a'), x0, 0.9, D + 0.13); g.add(g.userData.plcRun);
-      g.userData.plcErr = box(0.42, 0.26, 0.12, ledM('#ff3b30'), x0, 0.35, D + 0.13); g.add(g.userData.plcErr);
-      lbl('RUN/STOP', x0 + 1.15, 0.9, 1.6, { fg: '#cfd4d9' }); lbl('ERROR', x0 + 0.95, 0.35, 1.2, { fg: '#cfd4d9' });
-      lbl('SIMATIC S7-1200', 0.9, 0.95, 4.6, { size: 84, fg: '#ffffff' });
-      lbl(S.PLC_NAME[cpu] || '', 0.9, 0.35, 4.6, { fg: '#e9ecef' });
-      lbl(tag, 0.9, -0.45, 1.4, { size: 90, fg: '#1b1e21', bg: '#e9ecef' });
-      // puerto PROFINET (abajo)
+      const lx0 = -W / 2 + 6.4, lp = (W / 2 - 0.6 - lx0) / 14;
+      S.PLC_DI.forEach((a, k) => { const x = lx0 + (k + (k > 7 ? 0.6 : 0)) * lp * 0.95; const l = box(0.26, 0.16, 0.1, ledM('#2bd94a'), x, 1.0, D + 0.24); g.add(l); g.userData.plcI[a] = l; lbl(a.slice(-1), x, 0.72, 0.3, { size: 60 }); });
+      S.PLC_DQ.forEach((a, k) => { const x = lx0 + (k + (k > 7 ? 0.6 : 0)) * lp * 0.95; const l = box(0.26, 0.16, 0.1, ledM('#2bd94a'), x, -1.85, D + 0.24); g.add(l); g.userData.plcQ[a] = l; lbl(a.slice(-1), x, -2.13, 0.3, { size: 60 }); });
+      lbl('DI a', lx0 + 3.3 * lp, 0.32, 1.0, { size: 60 }); lbl('DI b', lx0 + 10.6 * lp, 0.32, 1.0, { size: 60 });
+      lbl(S.plcAC(cpu) ? 'DQ a (relé)' : 'DQ a', lx0 + 3.3 * lp, -2.55, 1.6, { size: 60 }); lbl('DQ b', lx0 + 8.9 * lp, -2.55, 1.0, { size: 60 });
+      // estado de la CPU: RUN/STOP, ERROR, MAINT
+      const sx = -W / 2 + 0.9;
+      g.userData.plcRun = box(0.3, 0.18, 0.1, ledM('#2bd94a'), sx, 1.0, D + 0.24); g.add(g.userData.plcRun);
+      g.userData.plcErr = box(0.3, 0.18, 0.1, ledM('#ff3b30'), sx + 0.45, 1.0, D + 0.24); g.add(g.userData.plcErr);
+      g.add(box(0.3, 0.18, 0.1, ledM('#ffb000'), sx + 0.9, 1.0, D + 0.24));
+      lbl('RUN  ERR  MAINT', sx + 0.45, 0.55, 1.9, { size: 54 });
+      // puerto PROFINET (abajo, a la derecha)
       g.add(box(1.4, 0.5, 1.4, mat('#15171a'), W / 2 - 1.8, -H / 2 - 0.05, 3.2));
       return { w: W, h: H };
     },
@@ -858,6 +873,7 @@
     camera.position.set(cx, cy - d * 0.05, d); controls.target.set(cx, cy, 0); camera.lookAt(cx, cy, 0);
   };
   m3.front = () => m3.view('all');
+  m3.zoomTo = (key, d) => { const g = m3.groups[key]; if (!g) return; const v = new T.Vector3(); g.getWorldPosition(v); camera.position.set(v.x, v.y - (d || 30) * 0.12, v.z + (d || 30)); controls.target.copy(v); camera.lookAt(v); };
   let lastT = performance.now(), simAcc = 0;
   function loop() {
     const xr = renderer.xr.isPresenting;
